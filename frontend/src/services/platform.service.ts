@@ -19,6 +19,11 @@ export const platformService = {
     return api.get(`/platforms/all?userId=${userId}`);
   },
 
+  // Used for public profile views — no auth required, returns public platform data
+  getPublicPlatformStats: async (userId: string) => {
+    return api.get(`/platforms/public?userId=${userId}`);
+  },
+
   disconnectPlatform: async (platform: string, userId: string) => {
     return api.post('/platforms/disconnect', { platform, userId });
   }

@@ -12,8 +12,10 @@ import {
   RefreshCw
 } from "lucide-react";
 import Link from "next/link";
+import { useAuth } from "@clerk/nextjs";
 
 export default function AdminDashboardPage() {
+  const { getToken } = useAuth();
   const [stats, setStats] = useState({
     users: 0,
     projects: 0,
@@ -60,9 +62,13 @@ export default function AdminDashboardPage() {
     setIsSyncing(true);
     setSyncResult(null);
     try {
+      const token = await getToken();
       const res = await fetch('http://localhost:5005/api/admin/force-sync', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
       });
       const data = await res.json();
       setSyncResult(data.message || 'Sync started!');

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Check } from 'lucide-react';
-import axios from 'axios';
+import { api } from '@/lib/api';
 
 interface AddUniversityModalProps {
   isOpen: boolean;
@@ -28,16 +28,16 @@ export default function AddUniversityModal({ isOpen, onClose, onSuccess, initial
     setSimilarInstitutions([]);
 
     try {
-      const response = await axios.post(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5005/api'}/universities`, {
+      const response: any = await api.post('/universities', {
         name,
         shortName,
         city,
         state,
         country
-      }, { withCredentials: true });
+      });
 
-      if (response.data.success) {
-        onSuccess(response.data.data.name);
+      if (response.success) {
+        onSuccess(response.data.name);
         onClose();
       }
     } catch (err: any) {

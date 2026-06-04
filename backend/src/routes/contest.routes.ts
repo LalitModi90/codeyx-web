@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { getGlobalContests, getUpcomingContests } from '../controllers/contest.controller';
 import { createReminder, getReminders, deleteReminder, exportContestICS } from '../controllers/reminder.controller';
+import { protectRoute } from '../middlewares/clerk.middleware';
 
 const router = Router();
 
@@ -11,9 +12,9 @@ router.get('/global', getGlobalContests);
 router.get('/', getUpcomingContests);
 
 // Reminders Routes
-router.post('/reminders', createReminder);
-router.get('/reminders/:userId', getReminders);
-router.delete('/reminders/:id', deleteReminder);
+router.post('/reminders', protectRoute, createReminder);
+router.get('/reminders/:userId', protectRoute, getReminders);
+router.delete('/reminders/:id', protectRoute, deleteReminder);
 
 // Export Event Route
 router.get('/export/ics/:contestId', exportContestICS);

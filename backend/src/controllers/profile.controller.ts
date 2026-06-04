@@ -128,7 +128,7 @@ export const getProfile = async (req: Request, res: Response) => {
 
     // Strip email for non-authorized requesters
     if (!isAuthorized) {
-      delete profileData.email;
+      delete (profileData as any).email;
     }
 
     return res.status(200).json(new ApiResponse(200, profileData, 'Fetched profile'));

@@ -47,14 +47,51 @@ export default function UsersPage() {
     user.username?.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
-  const handleToggleStatus = (id: string) => {
+  const handleToggleStatus = async (id: string, currentlyBanned: boolean) => {
     // Optimistic UI update for banning/suspending
-    setUsers(users.map(u => {
+    setUsers(prev => prev.map(u => {
       if (u.userId === id) {
-        return { ...u, isBanned: !u.isBanned };
+        return { ...u, isBanned: !currentlyBanned };
       }
       return u;
     }));
+
+    try {
+      const token = await getToken();
+      const res = await fetch("http://localhost:5005/api/admin/ban-user", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${token}`
+        },
+        body: JSON.stringify({
+          targetUserId: id,
+          action: currentlyBanned ? 'unban' : 'ban'
+        })
+      });
+      const data = await res.json();
+      if (data.success) {
+        showToast(currentlyBanned ? "User restored successfully!" : "User suspended successfully!", "success");
+      } else {
+        // Rollback on failure
+        setUsers(prev => prev.map(u => {
+          if (u.userId === id) {
+            return { ...u, isBanned: currentlyBanned };
+          }
+          return u;
+        }));
+        showToast("Failed to update status: " + data.message, "error");
+      }
+    } catch (err) {
+      // Rollback on failure
+      setUsers(prev => prev.map(u => {
+        if (u.userId === id) {
+          return { ...u, isBanned: currentlyBanned };
+        }
+        return u;
+      }));
+      showToast("Error updating status", "error");
+    }
   };
 
   const toggleSelectUser = (id: string) => {
@@ -244,7 +281,7 @@ export default function UsersPage() {
                           <ExternalLink size={16} />
                         </a>
                         <button 
-                          onClick={() => handleToggleStatus(user.userId)}
+                          onClick={() => handleToggleStatus(user.userId, user.isBanned || false)}
                           className={`p-2 rounded-lg transition-colors ${
                             !user.isBanned 
                               ? 'text-muted-foreground hover:text-red-500 hover:bg-red-500/10' 

@@ -57,7 +57,11 @@ export const getUniversities = async (req: Request, res: Response) => {
 export const addUniversity = async (req: Request, res: Response) => {
   try {
     const { name, shortName, city, state, country } = req.body;
-    const userId = (req as any).auth?.userId || req.body.userId;
+    const userId = (req as any).auth?.userId;
+
+    if (!userId) {
+      return res.status(401).json({ success: false, message: 'Unauthorized' });
+    }
 
     if (!name) {
       return res.status(400).json({ success: false, message: 'Name is required' });

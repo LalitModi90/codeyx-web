@@ -4,8 +4,12 @@ import { normalizeUniversityName } from './university.controller';
 
 export const addCustomSuggestion = async (req: Request, res: Response) => {
   try {
+    const userId = (req as any).auth?.userId;
     const { category, name } = req.body;
-    const userId = (req as any).auth?.userId || req.body.userId;
+
+    if (!userId) {
+      return res.status(401).json({ success: false, message: 'Unauthorized' });
+    }
 
     if (!category || !name) {
       return res.status(400).json({ success: false, message: 'Category and name are required' });

@@ -7,10 +7,11 @@ import { ApiResponse } from '../utils/ApiResponse';
 
 export const followUser = async (req: Request, res: Response) => {
   try {
-    const followerId = (req as any).auth?.userId || req.body.userId;
+    const followerId = (req as any).auth?.userId;
     const { followingId } = req.body;
 
-    if (!followerId || !followingId) return res.status(400).json({ success: false, message: 'Missing IDs' });
+    if (!followerId) return res.status(401).json({ success: false, message: 'Unauthorized' });
+    if (!followingId) return res.status(400).json({ success: false, message: 'Missing IDs' });
 
     await Follower.create({ followerId, followingId });
 

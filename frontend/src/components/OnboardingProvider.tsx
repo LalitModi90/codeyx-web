@@ -92,8 +92,13 @@ export function OnboardingProvider({ children }: { children: React.ReactNode }) 
 
   // Load from localStorage on mount — merge with defaults for new fields
   useEffect(() => {
+    if (!isClerkLoaded) return;
+    if (!user?.id) {
+      setIsInitialized(true);
+      return;
+    }
     try {
-      const saved = localStorage.getItem('coderyx_profile');
+      const saved = localStorage.getItem(`coderyx_profile_${user.id}`);
       if (saved) {
         const parsed = JSON.parse(saved);
         setProfile({
@@ -104,12 +109,14 @@ export function OnboardingProvider({ children }: { children: React.ReactNode }) 
             ...(parsed.platformHandles || {}),
           },
         });
+      } else {
+        setProfile(defaultProfile);
       }
     } catch (e) {
       console.error('Failed to load profile', e);
     }
     setIsInitialized(true);
-  }, []);
+  }, [user?.id, isClerkLoaded]);
 
   // Fetch and verify database profile to bypass onboarding for existing users
   useEffect(() => {
@@ -187,14 +194,43 @@ export function OnboardingProvider({ children }: { children: React.ReactNode }) 
     checkDatabaseProfile();
   }, [user?.id, isClerkLoaded]);
 
+  // Synchronize legacy/generic localStorage keys to match active Clerk user session
+  useEffect(() => {
+    if (!isClerkLoaded) return;
+
+    if (user?.id) {
+      // User is signed in: Ensure legacy 'codeyx_username' matches their username
+      const activeUsername = user.username || user.primaryEmailAddress?.emailAddress?.split('@')[0] || user.firstName?.toLowerCase() || '';
+      const savedUserSpecific = localStorage.getItem(`codeyx_username_${user.id}`);
+      const finalUsername = savedUserSpecific || activeUsername;
+
+      localStorage.setItem('codeyx_username', finalUsername);
+      localStorage.setItem(`codeyx_username_${user.id}`, finalUsername);
+      
+      // Load user-specific profile to legacy key for compatibility with components/extensions
+      const savedProfile = localStorage.getItem(`coderyx_profile_${user.id}`);
+      if (savedProfile) {
+        localStorage.setItem('coderyx_profile', savedProfile);
+      }
+    } else {
+      // User is signed out: Completely clear legacy/generic localStorage keys
+      try {
+        localStorage.removeItem('codeyx_username');
+        localStorage.removeItem('coderyx_profile');
+      } catch (e) {}
+    }
+  }, [user?.id, isClerkLoaded]);
+
   // Sync to localStorage
   const updateProfile = (data: Partial<UserProfile>) => {
     setProfile((prev) => {
       const updated = { ...prev, ...data };
-      try {
-        localStorage.setItem('coderyx_profile', JSON.stringify(updated));
-      } catch (e) {
-        console.error('Failed to save profile', e);
+      if (user?.id) {
+        try {
+          localStorage.setItem(`coderyx_profile_${user.id}`, JSON.stringify(updated));
+        } catch (e) {
+          console.error('Failed to save profile', e);
+        }
       }
       return updated;
     });
@@ -220,10 +256,12 @@ export function OnboardingProvider({ children }: { children: React.ReactNode }) 
 
   const resetOnboarding = () => {
     setProfile(defaultProfile);
-    try {
-      localStorage.removeItem('coderyx_profile');
-    } catch (e) {
-      console.error(e);
+    if (user?.id) {
+      try {
+        localStorage.removeItem(`coderyx_profile_${user.id}`);
+      } catch (e) {
+        console.error(e);
+      }
     }
     router.push('/dashboard/onboarding');
   };
