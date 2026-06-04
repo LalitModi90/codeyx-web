@@ -220,7 +220,7 @@ export default function CodeyxDashboard() {
       try {
         const token = await getToken();
         if (!token) return;
-        const res = await fetch(`http://localhost:5005/api/notifications`, {
+        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5005/api'}/notifications`, {
           headers: { "Authorization": `Bearer ${token}` }
         });
         const data = await res.json();
@@ -518,7 +518,7 @@ export default function CodeyxDashboard() {
                       setAdminNotification(null);
                       try {
                         const token = await getToken();
-                        await fetch(`http://localhost:5005/api/notifications/read`, { method: "PUT", headers: { "Authorization": `Bearer ${token}` }});
+                        await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5005/api'}/notifications/read`, { method: "PUT", headers: { "Authorization": `Bearer ${token}` }});
                       } catch(err) {}
                     }}
                     className="shrink-0 bg-white/5 hover:bg-red-500/20 text-gray-400 hover:text-red-400 p-2 rounded-xl transition-all z-20"
@@ -922,7 +922,7 @@ export default function CodeyxDashboard() {
                   setAdminNotification(null); // Also remove from dashboard
                   try {
                     const token = await getToken();
-                    await fetch(`http://localhost:5005/api/notifications/read`, { method: "PUT", headers: { "Authorization": `Bearer ${token}` }});
+                    await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5005/api'}/notifications/read`, { method: "PUT", headers: { "Authorization": `Bearer ${token}` }});
                   } catch(e) {}
                 }}
                 className="bg-[#FF8A00] hover:bg-orange-500 text-black font-black uppercase py-3 px-8 rounded-xl text-xs transition-all shadow-[0_4px_15px_rgba(255,138,0,0.3)]"

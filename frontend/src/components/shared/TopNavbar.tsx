@@ -60,7 +60,7 @@ export default function TopNavbar() {
     try {
       const token = await getToken();
       if (!token) return;
-      const res = await fetch(`http://localhost:5005/api/notifications`, {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5005/api'}/notifications`, {
         headers: { 
           "Content-Type": "application/json",
           "Authorization": `Bearer ${token}`
@@ -103,7 +103,7 @@ export default function TopNavbar() {
     setNotifications(notifications.map(n => ({ ...n, read: true })));
     try {
       const token = await getToken();
-      await fetch(`http://localhost:5005/api/notifications/read`, { 
+      await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5005/api'}/notifications/read`, { 
         method: "PUT",
         headers: { "Authorization": `Bearer ${token}` }
       });
@@ -114,7 +114,7 @@ export default function TopNavbar() {
     setNotifications([]);
     try {
       const token = await getToken();
-      await fetch(`http://localhost:5005/api/notifications`, { 
+      await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5005/api'}/notifications`, { 
         method: "DELETE",
         headers: { "Authorization": `Bearer ${token}` }
       });
