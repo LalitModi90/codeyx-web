@@ -48,6 +48,20 @@ export default function TopNavbar() {
   const profileMenuRef = React.useRef<HTMLDivElement>(null);
   const [isDarkMode, setIsDarkMode] = React.useState(true);
 
+  const [showConnectModal, setShowConnectModal] = React.useState(false);
+
+  React.useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const dismissed = sessionStorage.getItem('dismissed_connect_platform_modal') === 'true';
+      setShowConnectModal(!dismissed);
+    }
+  }, []);
+
+  const handleDismissModal = () => {
+    setShowConnectModal(false);
+    sessionStorage.setItem('dismissed_connect_platform_modal', 'true');
+  };
+
   const [isMobileMenuOpen, setIsMobileMenuOpen] = React.useState(false);
   const [showNotifications, setShowNotifications] = React.useState(false);
   const notifRef = React.useRef<HTMLDivElement>(null);
@@ -736,7 +750,7 @@ export default function TopNavbar() {
       </AnimatePresence>
 
       {/* GLOBAL MODAL FOR CONNECTING PLATFORMS */}
-      {isLoaded && user && hasCheckedPlatforms && realPlatforms.filter(p => p.platform !== 'codeyx').length === 0 && !pathname.startsWith('/settings') && (
+      {showConnectModal && isLoaded && user && hasCheckedPlatforms && realPlatforms.filter(p => p.platform !== 'codeyx').length === 0 && !pathname.startsWith('/settings') && (
         <div className="fixed inset-0 z-[9999999] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
           <motion.div 
             initial={{ opacity: 0, scale: 0.95 }}
@@ -745,6 +759,15 @@ export default function TopNavbar() {
           >
             <div className="absolute top-0 right-0 w-32 h-32 bg-[#FF8A00]/10 rounded-full blur-2xl pointer-events-none" />
             
+            {/* Close button (X) */}
+            <button 
+              onClick={handleDismissModal}
+              className="absolute top-4 right-4 text-gray-500 hover:text-white transition-colors cursor-pointer"
+              aria-label="Close"
+            >
+              <X size={18} />
+            </button>
+
             <div className="w-16 h-16 bg-[#FF8A00]/10 border border-[#FF8A00]/20 rounded-full flex items-center justify-center mx-auto mb-6 text-[#FF8A00]">
               <Globe size={32} />
             </div>
@@ -756,10 +779,16 @@ export default function TopNavbar() {
             
             <div className="flex flex-col gap-3">
               <Link href="/settings/integrations">
-                <button className="w-full bg-[#FF8A00] hover:bg-orange-500 text-[#101014] font-black uppercase py-3 px-6 rounded-xl text-xs transition-all shadow-[0_4px_15px_rgba(255,138,0,0.3)]">
+                <button className="w-full bg-[#FF8A00] hover:bg-orange-500 text-[#101014] font-black uppercase py-3 px-6 rounded-xl text-xs transition-all shadow-[0_4px_15px_rgba(255,138,0,0.3)] cursor-pointer">
                   Connect Platform Now
                 </button>
               </Link>
+              <button 
+                onClick={handleDismissModal}
+                className="w-full bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white font-bold py-2.5 px-6 rounded-xl text-xs transition-all cursor-pointer"
+              >
+                Maybe Later
+              </button>
             </div>
           </motion.div>
         </div>
