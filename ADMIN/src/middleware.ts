@@ -16,7 +16,8 @@ export default clerkMiddleware(async (auth, request) => {
 
     try {
       // Fetch user email server-side via Clerk API
-      const user = await clerkClient.users.getUser(userId);
+      const client = await clerkClient();
+      const user = await client.users.getUser(userId);
       const email = user.emailAddresses?.[0]?.emailAddress?.toLowerCase()?.trim();
 
       if (!email || !ADMIN_WHITELIST.includes(email)) {

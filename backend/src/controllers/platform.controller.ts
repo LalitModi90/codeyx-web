@@ -2,7 +2,10 @@ import { Request, Response } from 'express';
 import { ApiResponse } from '../utils/ApiResponse';
 import { PlatformStats } from '../models/platformStats.model';
 import { FallbackManager } from '../services/fallbackManager';
+import { Profile } from '../models/profile.model';
+import { User } from '../models/user.model';
 import * as fs from 'fs';
+
 
 // Direct sync using the high-resilience FallbackManager (bypasses Cloudflare & implements multi-tier fallback)
 export const triggerPlatformSync = async (req: Request, res: Response) => {
@@ -211,6 +214,26 @@ export const getPublicPlatformStats = async (req: Request, res: Response) => {
       return res.status(400).json({ success: false, message: 'userId is required' });
     }
 
+    // Enforce profile privacy settings
+    const profile = await Profile.findOne({ userId: userId as string });
+    if (profile && profile.publicSettings?.isPublic === false) {
+      const requesterId = (req as any).auth?.userId;
+      let isAuthorized = false;
+      if (requesterId) {
+        if (requesterId === userId) {
+          isAuthorized = true;
+        } else {
+          const requester = await User.findOne({ clerkUserId: requesterId });
+          if (requester?.role === 'admin') {
+            isAuthorized = true;
+          }
+        }
+      }
+      if (!isAuthorized) {
+        return res.status(403).json({ success: false, message: 'This developer profile is set to private by the owner.' });
+      }
+    }
+
     const stats = await PlatformStats.find(
       { userId: userId as string },
       { userId: 0, __v: 0 } // exclude internal fields
@@ -230,11 +253,16 @@ export const disconnectPlatform = async (req: Request, res: Response) => {
     let { platform, userId } = req.body;
     const authUserId = (req as any).auth?.userId;
     if (!authUserId) return res.status(401).json({ success: false, message: 'Unauthorized' });
-    if (userId && userId !== authUserId) {
+
+    // Enforce that userId matches the authenticated user ID
+    if (!userId) {
+      userId = authUserId;
+    } else if (userId !== authUserId) {
       return res.status(403).json({ success: false, message: 'Forbidden' });
     }
-    if (!platform || !userId) {
-      return res.status(400).json({ success: false, message: 'Platform and userId are required' });
+
+    if (!platform) {
+      return res.status(400).json({ success: false, message: 'Platform is required' });
     }
 
     platform = platform.toLowerCase();
@@ -251,3 +279,4 @@ export const disconnectPlatform = async (req: Request, res: Response) => {
     return res.status(500).json({ success: false, message: error.message });
   }
 };
+

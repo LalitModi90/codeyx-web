@@ -1,6 +1,6 @@
 import cron from 'node-cron';
 import { Contest } from '../models/Contest';
-import { clerkClient } from '@clerk/clerk-sdk-node';
+import { clerkClient } from '@clerk/express';
 import { sendContestNotificationEmail } from '../services/mail.service';
 
 // Store already notified contests to prevent duplicate emails
