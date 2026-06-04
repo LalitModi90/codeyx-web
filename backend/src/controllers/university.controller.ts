@@ -1,6 +1,10 @@
 import { Request, Response } from 'express';
 import { University } from '../models/university.model';
 import { Profile } from '../models/profile.model';
+import { User } from '../models/user.model';
+import { sendUniversityRejectionEmail } from '../services/mail.service';
+import { redisClient } from '../config/redis.config';
+
 
 // Normalization Helper
 export const normalizeUniversityName = (name: string): string => {
@@ -23,17 +27,19 @@ export const normalizeUniversityName = (name: string): string => {
 
 export const getUniversities = async (req: Request, res: Response) => {
   try {
-    const { query } = req.query;
+    const { query, all } = req.query;
     
-    let filter = {};
-    if (query && typeof query === 'string') {
-      filter = {
-        name: { $regex: query, $options: 'i' }
-      };
+    let filter: any = { verified: true };
+    if (all === 'true') {
+      filter = {};
     }
     
-    // We can use Fuse.js in memory if we fetch all (with limit) or rely on regex
-    const universities = await University.find(filter).limit(100).sort({ verified: -1, name: 1 });
+    if (query && typeof query === 'string') {
+      filter.name = { $regex: query, $options: 'i' };
+    }
+    
+    // Sort unverified/pending (false) first, then verified (true). Show newest first.
+    const universities = await University.find(filter).limit(100).sort({ verified: 1, createdAt: -1 });
     
     if (query && typeof query === 'string' && universities.length > 0) {
       const FuseModule = await import('fuse.js');
@@ -120,12 +126,59 @@ export const verifyUniversity = async (req: Request, res: Response) => {
     const { id } = req.params;
     const { verified } = req.body;
     
-    const university = await University.findByIdAndUpdate(id, { verified }, { new: true });
-    if (!university) {
+    const existingUni = await University.findById(id);
+    if (!existingUni) {
       return res.status(404).json({ success: false, message: 'University not found' });
     }
+
+    const university = await University.findByIdAndUpdate(id, { verified }, { new: true });
     
-    res.status(200).json({ success: true, data: university });
+    // If approved, update all user profiles from "Pending Approval: [Name]" to "[Name]"
+    if (verified) {
+      const targetCollege = `Pending Approval: ${existingUni.name}`;
+      const affectedProfiles = await Profile.find({ college: targetCollege }, 'userId').lean();
+      
+      await Profile.updateMany(
+        { college: targetCollege },
+        { $set: { college: existingUni.name } }
+      );
+
+      // Invalidate cache for all affected users
+      for (const p of affectedProfiles) {
+        if (p.userId) {
+          await redisClient.del(`profile:${p.userId}`).catch(() => {});
+        }
+      }
+    } else {
+      // If rejected (verified: false)
+      if (existingUni.createdBy) {
+        const creatorProfile = await Profile.findOneAndUpdate(
+          { userId: existingUni.createdBy, college: { $in: [`Pending Approval: ${existingUni.name}`, existingUni.name] } },
+          { $set: { college: `Rejected: ${existingUni.name}` } },
+          { new: true }
+        );
+        
+        // Invalidate cache for creator profile
+        await redisClient.del(`profile:${existingUni.createdBy}`).catch(() => {});
+        
+        let emailToNotify = creatorProfile?.email;
+        if (!emailToNotify && existingUni.createdBy) {
+          const userRec = await User.findOne({ clerkUserId: existingUni.createdBy });
+          if (userRec) {
+            emailToNotify = userRec.email;
+          }
+        }
+        
+        if (emailToNotify) {
+          sendUniversityRejectionEmail(emailToNotify, creatorProfile?.name || 'Developer', existingUni.name)
+            .catch(err => console.error('[SMTP Error] Failed to send rejection email:', err));
+        }
+      }
+      // Delete rejected university to prevent clutter
+      await University.findByIdAndDelete(id);
+    }
+    
+    res.status(200).json({ success: true, data: { ...existingUni.toObject(), verified: false } });
   } catch (error: any) {
     res.status(500).json({ success: false, message: 'Server error' });
   }
@@ -150,10 +203,19 @@ export const updateUniversity = async (req: Request, res: Response) => {
     
     // Cascade update to user profiles if the name changed
     if (updateData.name && existingUni.name !== updateData.name) {
+      const affectedProfiles = await Profile.find({ college: existingUni.name }, 'userId').lean();
+
       await Profile.updateMany(
         { college: existingUni.name },
         { $set: { college: updateData.name } }
       );
+
+      // Invalidate cache for all affected users
+      for (const p of affectedProfiles) {
+        if (p.userId) {
+          await redisClient.del(`profile:${p.userId}`).catch(() => {});
+        }
+      }
     }
     
     res.status(200).json({ success: true, data: university });
@@ -166,12 +228,56 @@ export const updateUniversity = async (req: Request, res: Response) => {
 export const deleteUniversity = async (req: Request, res: Response) => {
   try {
     const { id } = req.params;
-    const university = await University.findByIdAndDelete(id);
-    if (!university) {
+    const existingUni = await University.findById(id);
+    if (!existingUni) {
       return res.status(404).json({ success: false, message: 'University not found' });
     }
+
+    await University.findByIdAndDelete(id);
+
+    // If unverified/pending, reject it and update creator profile
+    if (!existingUni.verified && existingUni.createdBy) {
+      const creatorProfile = await Profile.findOneAndUpdate(
+        { userId: existingUni.createdBy, college: { $in: [`Pending Approval: ${existingUni.name}`, existingUni.name] } },
+        { $set: { college: `Rejected: ${existingUni.name}` } },
+        { new: true }
+      );
+      
+      // Invalidate cache for creator profile
+      await redisClient.del(`profile:${existingUni.createdBy}`).catch(() => {});
+      
+      let emailToNotify = creatorProfile?.email;
+      if (!emailToNotify && existingUni.createdBy) {
+        const userRec = await User.findOne({ clerkUserId: existingUni.createdBy });
+        if (userRec) {
+          emailToNotify = userRec.email;
+        }
+      }
+      
+      if (emailToNotify) {
+        sendUniversityRejectionEmail(emailToNotify, creatorProfile?.name || 'Developer', existingUni.name)
+          .catch(err => console.error('[SMTP Error] Failed to send rejection email:', err));
+      }
+    } else {
+      const affectedProfiles = await Profile.find({ college: existingUni.name }, 'userId').lean();
+
+      // Just clear from all profiles
+      await Profile.updateMany(
+        { college: existingUni.name },
+        { $set: { college: '' } }
+      );
+
+      // Invalidate cache for all affected users
+      for (const p of affectedProfiles) {
+        if (p.userId) {
+          await redisClient.del(`profile:${p.userId}`).catch(() => {});
+        }
+      }
+    }
+
     res.status(200).json({ success: true, message: 'University deleted successfully' });
   } catch (error: any) {
     res.status(500).json({ success: false, message: 'Server error' });
   }
 };
+

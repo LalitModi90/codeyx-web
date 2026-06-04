@@ -31,6 +31,7 @@ export interface UserProfile {
   platformHandles: PlatformHandles;
   bio?: string;
   portfolio?: string;
+  email?: string;
   socialLinks?: {
     linkedin?: string;
     github?: string;
@@ -44,7 +45,7 @@ interface OnboardingContextProps {
   profile: UserProfile;
   updateProfile: (data: Partial<UserProfile>) => void;
   completeUsernameSetup: (username: string, firstName: string, lastName: string) => void;
-  completeFullProfile: (details: Omit<UserProfile, 'username' | 'firstName' | 'lastName' | 'isOnboarded' | 'step1Complete' | 'platformHandles'>) => void;
+  completeFullProfile: (details: Partial<UserProfile>) => void;
   resetOnboarding: () => void;
 }
 
@@ -74,6 +75,7 @@ const defaultProfile: UserProfile = {
   platformHandles: { ...defaultPlatformHandles },
   bio: '',
   portfolio: '',
+  email: '',
   socialLinks: {
     linkedin: '',
     github: '',

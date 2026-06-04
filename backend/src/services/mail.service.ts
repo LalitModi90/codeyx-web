@@ -180,3 +180,51 @@ export const sendSystemNotificationEmail = async (emails: string[], title: strin
     return null;
   }
 };
+
+export const sendUniversityRejectionEmail = async (email: string, name: string, universityName: string) => {
+  try {
+    const htmlTemplate = `
+      <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; background-color: #050816; color: #ffffff; padding: 30px; border-radius: 10px; border: 1px solid #333;">
+        <h2 style="color: #ef4444; text-align: center; margin-bottom: 20px;">University Verification Rejected</h2>
+        
+        <p style="font-size: 16px; color: #e5e7eb;">Hi ${name || 'Developer'},</p>
+        
+        <p style="font-size: 16px; color: #e5e7eb; line-height: 1.5;">
+          Your request to add the university/institution <strong>"${universityName}"</strong> has been rejected by the administrator. 
+          The name provided might be a duplicate, incorrect, or not a valid institution.
+        </p>
+
+        <div style="background-color: #101014; padding: 20px; border-radius: 8px; border: 1px solid #333; margin: 25px 0;">
+          <p style="margin: 0; color: #f97316; font-weight: bold;">Action Required:</p>
+          <p style="margin: 5px 0 0 0; color: #a1a1aa; font-size: 14px;">
+            Please log in and update your profile with a correct, verified institution from our selection.
+          </p>
+        </div>
+
+        <div style="text-align: center; margin-top: 30px;">
+          <a href="${process.env.FRONTEND_URL || 'http://localhost:3000'}/dashboard" style="background-color: #ef4444; color: #ffffff; padding: 12px 24px; text-decoration: none; font-weight: bold; border-radius: 6px; display: inline-block;">
+            Update Your Profile
+          </a>
+        </div>
+
+        <p style="text-align: center; color: #6b7280; font-size: 12px; margin-top: 40px;">
+          © 2026 Codeyx Platform. Built for developers, by developers.
+        </p>
+      </div>
+    `;
+
+    const mailOptions = {
+      from: `"Codeyx System" <${process.env.EMAIL_USER}>`,
+      to: email,
+      subject: `Action Required: University Verification Rejected (${universityName})`,
+      html: htmlTemplate,
+    };
+
+    const info = await transporter.sendMail(mailOptions);
+    console.log(`[University Rejection Email] Sent successfully to ${email}`);
+    return info;
+  } catch (error) {
+    console.error('Error sending university rejection email:', error);
+    return null;
+  }
+};

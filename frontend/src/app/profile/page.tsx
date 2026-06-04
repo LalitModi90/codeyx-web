@@ -3,14 +3,14 @@ import React, { useState } from 'react';
 import {
   MapPin, Link2, Github, Twitter, Linkedin, Briefcase, Edit3,
   Code2, Trophy, FolderGit2, Star, Target, Shield, Flame,
-  ChevronDown, ExternalLink, X, Check, CheckCircle2, Camera, Instagram, Mail, Copy, Search, Sparkles, GitFork, Layers, MessageSquare, Loader2
+  ChevronDown, ExternalLink, X, Check, CheckCircle2, Camera, Instagram, Mail, Copy, Search, Sparkles, GitFork, Layers, MessageSquare, Loader2, Zap, Rocket
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import TopNavbar from '@/components/shared/TopNavbar'; // Assuming this exists
-import { useUser, useClerk } from '@clerk/nextjs';
+import { useUser, useClerk, useAuth } from '@clerk/nextjs';
 import { profileService } from '@/services/profile.service';
 import { platformService } from '@/services/platform.service';
 import { projectService } from '@/services/project.service';
@@ -103,6 +103,105 @@ export default function PublicProfilePage() {
   const [isFollowingProfile, setIsFollowingProfile] = useState(foundUser ? foundUser.isFollowing : false);
   const socket = useSocket();
 
+  const { getToken } = useAuth();
+  const [colleges, setColleges] = useState<any[]>([]);
+  const [loadingColleges, setLoadingColleges] = useState(false);
+  const [collegeInput, setCollegeInput] = useState('');
+  const [showCollegeDropdown, setShowCollegeDropdown] = useState(false);
+  const [isSavingCollege, setIsSavingCollege] = useState(false);
+  
+  const [showAddUniModal, setShowAddUniModal] = useState(false);
+  const [reqUniName, setReqUniName] = useState('');
+  const [reqCity, setReqCity] = useState('');
+  const [reqState, setReqState] = useState('');
+  const [reqCountry, setReqCountry] = useState('India');
+  const [isSubmittingRequest, setIsSubmittingRequest] = useState(false);
+
+  React.useEffect(() => {
+    const fetchColleges = async () => {
+      setLoadingColleges(true);
+      try {
+        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5005/api'}/universities?query=${encodeURIComponent(collegeInput)}`);
+        const data = await res.json();
+        if (data.success) {
+          setColleges(data.data);
+        }
+      } catch (e) {
+        console.error(e);
+      } finally {
+        setLoadingColleges(false);
+      }
+    };
+
+    if (!collegeInput.trim()) {
+      setColleges([]);
+      return;
+    }
+
+    const delay = setTimeout(fetchColleges, 300);
+    return () => clearTimeout(delay);
+  }, [collegeInput]);
+
+  const handleSaveCollege = async (selectedName: string) => {
+    setIsSavingCollege(true);
+    try {
+      await profileService.updateProfile({ college: selectedName });
+      setProfile(prev => ({ ...prev, college: selectedName }));
+      setCollegeInput('');
+      setShowCollegeDropdown(false);
+    } catch (err) {
+      alert("Failed to update college. Please try again.");
+    } finally {
+      setIsSavingCollege(false);
+    }
+  };
+
+  const handleRequestUniversity = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!reqUniName.trim()) return alert("University name is required");
+    
+    setIsSubmittingRequest(true);
+    try {
+      const token = await getToken();
+      const uniRes = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5005/api'}/universities`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify({
+          name: reqUniName.trim(),
+          city: reqCity.trim(),
+          state: reqState.trim(),
+          country: reqCountry.trim()
+        })
+      });
+      const uniData = await uniRes.json();
+      
+      if (!uniData.success) {
+        alert(uniData.message || "Failed to submit request.");
+        return;
+      }
+
+      // Successfully requested. Now update profile to "Pending Approval: "
+      const savedName = `Pending Approval: ${uniData.data.name}`;
+      await profileService.updateProfile({ college: savedName });
+      setProfile(prev => ({ ...prev, college: savedName }));
+      
+      setShowAddUniModal(false);
+      setReqUniName('');
+      setReqCity('');
+      setReqState('');
+      setReqCountry('India');
+      alert("Request submitted successfully! It is pending admin approval.");
+    } catch (err) {
+      console.error(err);
+      alert("Failed to submit request.");
+    } finally {
+      setIsSubmittingRequest(false);
+    }
+  };
+
   const [profile, setProfile] = useState({
     clerkId: '',
     name: foundUser ? foundUser.name : '',
@@ -122,6 +221,9 @@ export default function PublicProfilePage() {
     twitter: '',
     instagram: ''
   });
+
+  const isCollegeRejected = isOwnProfile && profile.college && profile.college.startsWith('Rejected:');
+  const rejectedCollegeName = isCollegeRejected ? profile.college.replace('Rejected:', '').trim() : '';
 
   const [overallStats, setOverallStats] = useState({
     problems: 0,
@@ -1822,6 +1924,7 @@ export default function PublicProfilePage() {
                     <div className="flex flex-col gap-1.5">
                       <label htmlFor="edit-college" className="text-xs font-bold text-gray-600 dark:text-gray-400 uppercase tracking-wider">College</label>
                       <input id="edit-college" name="college" defaultValue={profile.college && profile.college !== 'Add College' && profile.college !== '—' ? profile.college : ''} placeholder="Your college or university" className="w-full bg-white dark:bg-[#1A1A1D] border border-gray-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-black dark:text-white focus:outline-none focus:border-orange-500/50 transition-colors" />
+                      <p className="text-[10px] text-gray-500">Must exactly match a verified college in our database, or be "Other".</p>
                     </div>
                     <div className="flex flex-col gap-1.5">
                       <label htmlFor="edit-degree" className="text-xs font-bold text-gray-600 dark:text-gray-400 uppercase tracking-wider">Degree</label>
@@ -2766,6 +2869,180 @@ export default function PublicProfilePage() {
         )}
       </AnimatePresence>
 
+      {/* ⚠️ REJECTED COLLEGE CORRECTION MODAL */}
+      {isCollegeRejected && (
+        <div className="fixed inset-0 z-[99999] flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+          <motion.div 
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            className="bg-[#111216] border border-red-500/30 rounded-3xl p-6 md:p-8 shadow-2xl max-w-lg w-full relative overflow-hidden text-left"
+          >
+            <div className="absolute top-0 right-0 w-64 h-64 bg-red-500/5 rounded-full blur-3xl pointer-events-none -translate-y-1/2 translate-x-1/2" />
+            
+            {!showAddUniModal ? (
+              <>
+                <div className="flex items-center gap-3.5 mb-5">
+                  <div className="w-12 h-12 rounded-full bg-red-500/15 border border-red-500/35 flex items-center justify-center text-red-500 shrink-0">
+                    <Zap size={24} />
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-black text-white leading-tight">University Verification Rejected</h3>
+                    <p className="text-red-400 text-xs font-bold mt-1">Action Required</p>
+                  </div>
+                </div>
+
+                <div className="bg-red-500/5 border border-red-500/10 rounded-2xl p-4 mb-6">
+                  <p className="text-xs text-gray-300 leading-relaxed">
+                    Your request to add <strong className="text-red-400">"{rejectedCollegeName}"</strong> was rejected by the admin. 
+                    Please search and select a verified college below, or submit another request with corrected details.
+                  </p>
+                </div>
+
+                <div className="space-y-4">
+                  <div className="relative">
+                    <label className="block text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-1.5 ml-1">Select Verified College</label>
+                    <input 
+                      type="text"
+                      placeholder="Type to search verified college..."
+                      value={collegeInput}
+                      onChange={(e) => {
+                        setCollegeInput(e.target.value);
+                        setShowCollegeDropdown(true);
+                      }}
+                      onFocus={() => setShowCollegeDropdown(true)}
+                      onBlur={() => setTimeout(() => setShowCollegeDropdown(false), 200)}
+                      className="w-full bg-[#09090B] border border-white/10 text-white text-xs rounded-xl py-3.5 px-4 focus:border-[#FF8A00] focus:outline-none transition-all placeholder-zinc-700"
+                    />
+
+                    {showCollegeDropdown && collegeInput.trim() !== '' && (
+                      <div className="absolute z-[100000] w-full mt-1 bg-[#101014] border border-white/10 rounded-xl shadow-2xl max-h-48 overflow-y-auto custom-scrollbar">
+                        {loadingColleges ? (
+                          <div className="p-3 text-xs text-gray-400 text-center">Searching...</div>
+                        ) : colleges.length > 0 ? (
+                          colleges.map((college) => (
+                            <button
+                              key={college._id}
+                              type="button"
+                              onMouseDown={() => handleSaveCollege(college.name)}
+                              className="w-full text-left px-4 py-3 text-xs text-white hover:bg-white/5 transition-all truncate border-b border-white/5 last:border-0 flex items-center justify-between"
+                            >
+                              <span>{college.name}</span>
+                              <Check size={12} className="text-blue-400" />
+                            </button>
+                          ))
+                        ) : (
+                          <div className="p-3 text-center">
+                            <p className="text-xs text-gray-400 mb-2">No matching college found.</p>
+                            <button
+                              type="button"
+                              onMouseDown={(e) => {
+                                e.preventDefault();
+                                setShowAddUniModal(true);
+                                setShowCollegeDropdown(false);
+                              }}
+                              className="text-xs font-bold text-[#FF8A00] hover:underline"
+                            >
+                              Request to add it
+                            </button>
+                          </div>
+                        )}
+                        {colleges.length > 0 && !loadingColleges && (
+                          <button
+                            type="button"
+                            onMouseDown={(e) => {
+                              e.preventDefault();
+                              setShowAddUniModal(true);
+                              setShowCollegeDropdown(false);
+                            }}
+                            className="w-full p-3 text-xs font-bold text-[#FF8A00] hover:bg-white/5 border-t border-white/5 transition-colors flex justify-center items-center gap-1"
+                          >
+                            Can't find yours? Add it
+                          </button>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </>
+            ) : (
+              // Add University Request Form
+              <form onSubmit={handleRequestUniversity} className="space-y-4">
+                <div className="flex items-center gap-3 mb-5">
+                  <div className="w-12 h-12 rounded-full bg-[#FF8A00]/10 border border-[#FF8A00]/25 flex items-center justify-center text-[#FF8A00] shrink-0">
+                    <Rocket size={24} />
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-black text-white leading-tight">Request New Institution</h3>
+                    <p className="text-[#FF8A00] text-xs font-bold mt-1">Pending Approval Flow</p>
+                  </div>
+                </div>
+
+                <div className="space-y-3.5">
+                  <div>
+                    <label className="block text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-1 ml-1">University Name *</label>
+                    <input 
+                      type="text" required
+                      placeholder="e.g. Stanford University"
+                      value={reqUniName}
+                      onChange={e => setReqUniName(e.target.value)}
+                      className="w-full bg-[#09090B] border border-white/10 text-white text-xs rounded-xl py-3 px-4 focus:border-[#FF8A00] focus:outline-none"
+                    />
+                  </div>
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <label className="block text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-1 ml-1">City</label>
+                      <input 
+                        type="text"
+                        placeholder="e.g. Stanford"
+                        value={reqCity}
+                        onChange={e => setReqCity(e.target.value)}
+                        className="w-full bg-[#09090B] border border-white/10 text-white text-xs rounded-xl py-3 px-4 focus:border-[#FF8A00] focus:outline-none"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-1 ml-1">State</label>
+                      <input 
+                        type="text"
+                        placeholder="e.g. California"
+                        value={reqState}
+                        onChange={e => setReqState(e.target.value)}
+                        className="w-full bg-[#09090B] border border-white/10 text-white text-xs rounded-xl py-3 px-4 focus:border-[#FF8A00] focus:outline-none"
+                      />
+                    </div>
+                  </div>
+                  <div>
+                    <label className="block text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-1 ml-1">Country</label>
+                    <input 
+                      type="text"
+                      placeholder="e.g. United States"
+                      value={reqCountry}
+                      onChange={e => setReqCountry(e.target.value)}
+                      className="w-full bg-[#09090B] border border-white/10 text-white text-xs rounded-xl py-3 px-4 focus:border-[#FF8A00] focus:outline-none"
+                    />
+                  </div>
+                </div>
+
+                <div className="flex gap-3 pt-4 border-t border-white/5">
+                  <button 
+                    type="button" 
+                    onClick={() => setShowAddUniModal(false)}
+                    className="flex-1 bg-white/5 hover:bg-white/10 text-white py-3 rounded-xl text-xs font-bold transition-all"
+                  >
+                    Back to Search
+                  </button>
+                  <button 
+                    type="submit"
+                    disabled={isSubmittingRequest}
+                    className="flex-1 bg-[#FF8A00] hover:bg-orange-500 disabled:opacity-50 text-black font-black uppercase py-3 rounded-xl text-xs transition-all shadow-[0_4px_15px_rgba(255,138,0,0.3)]"
+                  >
+                    {isSubmittingRequest ? "Submitting..." : "Submit Request"}
+                  </button>
+                </div>
+              </form>
+            )}
+          </motion.div>
+        </div>
+      )}
     </div>
   );
 }

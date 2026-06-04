@@ -1,6 +1,7 @@
 import { Request, Response } from 'express';
 import { Profile } from '../models/profile.model';
 import { User } from '../models/user.model';
+import { University } from '../models/university.model';
 import { ApiResponse } from '../utils/ApiResponse';
 import { getSocketIo } from '../socket';
 import { redisClient } from '../config/redis.config';
@@ -27,6 +28,27 @@ export const updateProfile = async (req: Request, res: Response) => {
         updatedData[key] = val;
       }
     });
+
+    // Validate college if it's being updated
+    if (updatedData.college && updatedData.college !== 'Other' && updatedData.college !== '—' && !updatedData.college.startsWith('Rejected: ')) {
+      const currentProfile = await Profile.findOne({ userId });
+      const currentCollege = currentProfile?.college || '';
+      
+      // If it doesn't match their current college, and doesn't start with "Pending Approval: "
+      if (updatedData.college !== currentCollege && !updatedData.college.startsWith('Pending Approval: ')) {
+        const exists = await University.findOne({ 
+          name: updatedData.college, 
+          verified: true 
+        });
+        
+        if (!exists) {
+          return res.status(400).json({ 
+            success: false, 
+            message: `"${updatedData.college}" is not a verified college. Please select a verified institution from the list, or request its approval.` 
+          });
+        }
+      }
+    }
     
     // Enforce username uniqueness if username is being updated
     if (updatedData.username) {

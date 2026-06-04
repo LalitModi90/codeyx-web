@@ -56,11 +56,19 @@ export default function OnboardingPage() {
   const [gradYear, setGradYear] = useState(profile.gradYear || '2026');
   const [bio, setBio] = useState(profile.bio || '');
   const [portfolio, setPortfolio] = useState(profile.portfolio || '');
+  const [email, setEmail] = useState(profile.email || '');
   const [linkedin, setLinkedin] = useState(profile.socialLinks?.linkedin || '');
   const [github, setGithub] = useState(profile.socialLinks?.github || '');
   const [selectedSkills, setSelectedSkills] = useState<string[]>(profile.skills || []);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
+  const [isCollegeRequested, setIsCollegeRequested] = useState(false);
+
+  useEffect(() => {
+    if (isLoaded && user?.primaryEmailAddress?.emailAddress && !email) {
+      setEmail(user.primaryEmailAddress.emailAddress);
+    }
+  }, [isLoaded, user, email]);
 
   const handleAddCustomSuggestion = async (category: string, value: string) => {
     try {
@@ -186,6 +194,23 @@ export default function OnboardingPage() {
     : popularCountries;
 
   const handleNext = async () => {
+    if (step === 1) {
+      if (!email.trim() || !email.includes('@')) {
+        alert("Please enter a valid email address.");
+        return;
+      }
+      if (!collegeInput.trim()) {
+        alert("Please select or enter your college.");
+        return;
+      }
+      
+      const exactMatch = colleges.some(c => c.name.toLowerCase() === collegeInput.toLowerCase().trim());
+      if (!exactMatch && !isCollegeRequested) {
+        alert("Please select a verified college from the dropdown list, or click 'Add Institution' to request adding it.");
+        return;
+      }
+    }
+
     if (step < 5) {
       setStep(prev => prev + 1);
     } else {
@@ -198,6 +223,7 @@ export default function OnboardingPage() {
             userId: user.id,
             username: profile.username,
             name: `${profile.firstName} ${profile.lastName}`.trim(),
+            email: email.trim(),
             college: collegeInput,
             degree,
             branch,
@@ -224,6 +250,7 @@ export default function OnboardingPage() {
           skills: selectedSkills,
           bio,
           portfolio,
+          email: email.trim(),
           socialLinks: {
             github,
             linkedin,
@@ -261,6 +288,7 @@ export default function OnboardingPage() {
         initialName={collegeInput}
         onSuccess={(name) => {
           setCollegeInput(name);
+          setIsCollegeRequested(true);
           setShowAddUniModal(false);
         }}
       />
@@ -325,6 +353,7 @@ export default function OnboardingPage() {
                         value={collegeInput}
                         onChange={(e) => {
                           setCollegeInput(e.target.value);
+                          setIsCollegeRequested(false);
                           setShowCollegeDropdown(true);
                         }}
                         onFocus={() => setShowCollegeDropdown(true)}
@@ -433,10 +462,20 @@ export default function OnboardingPage() {
                     onChange={setJobRole}
                     options={JOB_ROLE_OPTIONS}
                     onAddCustom={(val) => handleAddCustomSuggestion('job_role', val)}
-                  />
-
-
-
+                  />                  {/* Email Address */}
+                  <div>
+                    <label className="block text-[10px] font-bold uppercase tracking-wider text-[#A1A1AA] mb-1.5 ml-1">
+                      Email Address <span className="text-red-500">*</span>
+                    </label>
+                    <input 
+                      type="email"
+                      required
+                      placeholder="e.g. yourname@example.com"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      className="w-full bg-[#09090B] border border-white/5 text-[#FAFAFA] text-xs rounded-xl py-3 px-4 focus:border-orange-500 focus:outline-none transition-all placeholder-zinc-700"
+                    />
+                  </div>
                   {/* Bio */}
                   <div className="md:col-span-2">
                     <label className="block text-[10px] font-bold uppercase tracking-wider text-[#A1A1AA] mb-1.5 ml-1">Short Bio / Tagline <span className="text-zinc-600 normal-case font-normal">(optional)</span></label>

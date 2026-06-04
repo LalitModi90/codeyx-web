@@ -4,6 +4,8 @@ import React, { useState, useEffect } from "react";
 import { Building2, Search, CheckCircle, XCircle, MapPin, Trash2, Edit, RefreshCw, AlertTriangle } from "lucide-react";
 import { useAuth } from "@clerk/nextjs";
 
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5005/api';
+
 export default function UniversitiesPage() {
   const { getToken } = useAuth();
   const [searchTerm, setSearchTerm] = useState("");
@@ -18,7 +20,7 @@ export default function UniversitiesPage() {
   const fetchUniversities = async () => {
     setIsLoading(true);
     try {
-      const res = await fetch("http://localhost:5005/api/universities");
+      const res = await fetch(`${API_BASE}/universities?all=true`);
       const data = await res.json();
       if (data.success) {
         setUniversities(data.data);
@@ -39,18 +41,25 @@ export default function UniversitiesPage() {
       if (!confirm("Are you sure you want to delete this university?")) return;
       try {
         const token = await getToken();
-        await fetch(`http://localhost:5005/api/universities/${id}`, { 
+        const res = await fetch(`${API_BASE}/universities/${id}`, { 
           method: 'DELETE',
           headers: { Authorization: `Bearer ${token}` }
         });
-        setUniversities(universities.filter(u => u._id !== id));
+        const data = await res.json();
+        if (data.success) {
+          setUniversities(universities.filter(u => u._id !== id));
+          alert("University request deleted and user notified via email (if pending).");
+        } else {
+          alert(data.message || "Failed to delete university");
+        }
       } catch(e) {
         console.error(e);
+        alert("Error deleting university");
       }
     } else {
       try {
         const token = await getToken();
-        await fetch(`http://localhost:5005/api/universities/${id}/verify`, { 
+        const res = await fetch(`${API_BASE}/universities/${id}/verify`, { 
           method: 'PATCH', 
           headers: { 
             'Content-Type': 'application/json',
@@ -58,9 +67,22 @@ export default function UniversitiesPage() {
           },
           body: JSON.stringify({ verified: action === "Approved" })
         });
-        setUniversities(universities.map(u => u._id === id ? { ...u, verified: action === "Approved" } : u));
+        const data = await res.json();
+        if (data.success) {
+          if (action === "Approved") {
+            setUniversities(universities.map(u => u._id === id ? { ...u, verified: true } : u));
+            alert("University approved successfully!");
+          } else {
+            // Rejected -> filtered out of admin dashboard and deleted from backend
+            setUniversities(universities.filter(u => u._id !== id));
+            alert("University rejected! Rejection email sent to the requester.");
+          }
+        } else {
+          alert(data.message || "Failed to process action");
+        }
       } catch(e) {
         console.error(e);
+        alert("Error processing action");
       }
     }
   };
@@ -71,7 +93,7 @@ export default function UniversitiesPage() {
     try {
       const token = await getToken();
       if (editingUni) {
-        const res = await fetch(`http://localhost:5005/api/universities/${editingUni._id}`, {
+        const res = await fetch(`${API_BASE}/universities/${editingUni._id}`, {
           method: 'PUT',
           headers: { 
             'Content-Type': 'application/json',
@@ -87,7 +109,7 @@ export default function UniversitiesPage() {
           alert(data.message);
         }
       } else {
-        const res = await fetch(`http://localhost:5005/api/universities`, {
+        const res = await fetch(`${API_BASE}/universities`, {
           method: 'POST',
           headers: { 
             'Content-Type': 'application/json',

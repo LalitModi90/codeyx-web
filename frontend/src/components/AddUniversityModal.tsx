@@ -20,6 +20,7 @@ export default function AddUniversityModal({ isOpen, onClose, onSuccess, initial
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [similarInstitutions, setSimilarInstitutions] = useState<any[]>([]);
+  const [submitted, setSubmitted] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -37,8 +38,7 @@ export default function AddUniversityModal({ isOpen, onClose, onSuccess, initial
       });
 
       if (response.success) {
-        onSuccess(response.data.name);
-        onClose();
+        setSubmitted(true);
       }
     } catch (err: any) {
       if (err.response?.status === 409) {
@@ -56,6 +56,43 @@ export default function AddUniversityModal({ isOpen, onClose, onSuccess, initial
 
   if (!isOpen) return null;
 
+  if (submitted) {
+    return (
+      <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          className="bg-[#101014] border border-white/10 rounded-2xl w-full max-w-md shadow-2xl p-6 flex flex-col items-center text-center space-y-4"
+        >
+          <div className="w-16 h-16 rounded-full bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-500">
+            <Check size={32} className="stroke-[3]" />
+          </div>
+          
+          <h3 className="text-lg font-bold text-[#FAFAFA]">Request Submitted!</h3>
+          
+          <p className="text-xs text-[#A1A1AA] leading-relaxed max-w-xs">
+            Your request to add <strong className="text-white">"{name}"</strong> has been successfully sent to coderyx admins for review.
+          </p>
+          
+          <p className="text-[10px] text-zinc-500 italic leading-relaxed">
+            You can proceed with your onboarding now. This university will remain private on your profile until it's verified.
+          </p>
+
+          <button
+            onClick={() => {
+              onSuccess(name);
+              setSubmitted(false);
+              onClose();
+            }}
+            className="w-full bg-gradient-to-r from-orange-500 to-amber-500 text-white font-bold py-3 px-4 rounded-xl shadow-lg hover:shadow-orange-500/20 transition-all"
+          >
+            Continue Onboarding
+          </button>
+        </motion.div>
+      </div>
+    );
+  }
+
   return (
     <AnimatePresence>
       <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
@@ -66,7 +103,7 @@ export default function AddUniversityModal({ isOpen, onClose, onSuccess, initial
           className="bg-[#101014] border border-white/10 rounded-2xl w-full max-w-md shadow-2xl overflow-hidden flex flex-col"
         >
           <div className="flex justify-between items-center p-5 border-b border-white/5">
-            <h3 className="text-[#FAFAFA] font-bold">Add Missing University</h3>
+            <h3 className="text-[#FAFAFA] font-bold">Request New University</h3>
             <button onClick={onClose} className="text-[#A1A1AA] hover:text-white transition-colors" aria-label="Close" title="Close">
               <X size={18} />
             </button>
@@ -161,10 +198,10 @@ export default function AddUniversityModal({ isOpen, onClose, onSuccess, initial
                   disabled={loading || !name}
                   className="w-full bg-gradient-to-r from-orange-500 to-amber-500 text-white font-bold py-3 px-4 rounded-xl shadow-lg hover:shadow-orange-500/20 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  {loading ? 'Validating...' : 'Submit Institution'}
+                  {loading ? 'Submitting Request...' : 'Submit Request'}
                 </button>
                 <p className="text-center text-[9px] text-[#A1A1AA] mt-2">
-                  All submissions are verified by moderators to prevent spam.
+                  All requests are verified by admins before public listing.
                 </p>
               </div>
             </form>

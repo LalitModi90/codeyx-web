@@ -43,7 +43,8 @@ export const axios = {
       const data = isJson ? await response.json() : await response.text();
 
       if (!response.ok) {
-        throw new Error(`HTTP Error ${response.status}: ${response.statusText}`);
+        const bodyText = typeof data === 'object' ? JSON.stringify(data) : String(data);
+        throw new Error(`HTTP Error ${response.status}: ${response.statusText} - Response: ${bodyText.substring(0, 500)}`);
       }
 
       return {
@@ -92,7 +93,8 @@ export const axios = {
       const resData = isJson ? await response.json() : await response.text();
 
       if (!response.ok) {
-        throw new Error(`HTTP Error ${response.status}: ${response.statusText}`);
+        const bodyText = typeof resData === 'object' ? JSON.stringify(resData) : String(resData);
+        throw new Error(`HTTP Error ${response.status}: ${response.statusText} - Response: ${bodyText.substring(0, 500)}`);
       }
 
       return {

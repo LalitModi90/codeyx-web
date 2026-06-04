@@ -58,4 +58,94 @@
     at processParams (F:\Codeyx\backend\node_modules\router\index.js:582:12)
     at next (F:\Codeyx\backend\node_modules\router\index.js:291:5)
     at logger (F:\Codeyx\backend\node_modules\morgan\index.js:144:5)
-    at Layer.handleRequest (F:\Codeyx\backend\node_modules\router\lib\layer.js:152:17)\n\n
+    at Layer.handleRequest (F:\Codeyx\backend\node_modules\router\lib\layer.js:152:17)\n\n2026-06-04T14:07:55.578Z
+Error: Not allowed by CORS
+    at origin (f:\Codeyx\backend\src\server.ts:163:21)
+    at f:\Codeyx\backend\node_modules\cors\lib\index.js:219:13
+    at optionsCallback (f:\Codeyx\backend\node_modules\cors\lib\index.js:199:9)
+    at corsMiddleware (f:\Codeyx\backend\node_modules\cors\lib\index.js:204:7)
+    at Layer.handleRequest (f:\Codeyx\backend\node_modules\router\lib\layer.js:152:17)
+    at trimPrefix (f:\Codeyx\backend\node_modules\router\index.js:342:13)
+    at f:\Codeyx\backend\node_modules\router\index.js:297:9
+    at processParams (f:\Codeyx\backend\node_modules\router\index.js:582:12)
+    at next (f:\Codeyx\backend\node_modules\router\index.js:291:5)
+    at hpp (f:\Codeyx\backend\node_modules\hpp\lib\index.js:146:9)
+
+2026-06-04T14:07:55.584Z
+Error: Not allowed by CORS
+    at origin (f:\Codeyx\backend\src\server.ts:163:21)
+    at f:\Codeyx\backend\node_modules\cors\lib\index.js:219:13
+    at optionsCallback (f:\Codeyx\backend\node_modules\cors\lib\index.js:199:9)
+    at corsMiddleware (f:\Codeyx\backend\node_modules\cors\lib\index.js:204:7)
+    at Layer.handleRequest (f:\Codeyx\backend\node_modules\router\lib\layer.js:152:17)
+    at trimPrefix (f:\Codeyx\backend\node_modules\router\index.js:342:13)
+    at f:\Codeyx\backend\node_modules\router\index.js:297:9
+    at processParams (f:\Codeyx\backend\node_modules\router\index.js:582:12)
+    at next (f:\Codeyx\backend\node_modules\router\index.js:291:5)
+    at hpp (f:\Codeyx\backend\node_modules\hpp\lib\index.js:146:9)
+
+2026-06-04T14:08:03.637Z
+Error: Not allowed by CORS
+    at origin (f:\Codeyx\backend\src\server.ts:163:21)
+    at f:\Codeyx\backend\node_modules\cors\lib\index.js:219:13
+    at optionsCallback (f:\Codeyx\backend\node_modules\cors\lib\index.js:199:9)
+    at corsMiddleware (f:\Codeyx\backend\node_modules\cors\lib\index.js:204:7)
+    at Layer.handleRequest (f:\Codeyx\backend\node_modules\router\lib\layer.js:152:17)
+    at trimPrefix (f:\Codeyx\backend\node_modules\router\index.js:342:13)
+    at f:\Codeyx\backend\node_modules\router\index.js:297:9
+    at processParams (f:\Codeyx\backend\node_modules\router\index.js:582:12)
+    at next (f:\Codeyx\backend\node_modules\router\index.js:291:5)
+    at hpp (f:\Codeyx\backend\node_modules\hpp\lib\index.js:146:9)
+
+2026-06-04T14:08:03.640Z
+Error: Not allowed by CORS
+    at origin (f:\Codeyx\backend\src\server.ts:163:21)
+    at f:\Codeyx\backend\node_modules\cors\lib\index.js:219:13
+    at optionsCallback (f:\Codeyx\backend\node_modules\cors\lib\index.js:199:9)
+    at corsMiddleware (f:\Codeyx\backend\node_modules\cors\lib\index.js:204:7)
+    at Layer.handleRequest (f:\Codeyx\backend\node_modules\router\lib\layer.js:152:17)
+    at trimPrefix (f:\Codeyx\backend\node_modules\router\index.js:342:13)
+    at f:\Codeyx\backend\node_modules\router\index.js:297:9
+    at processParams (f:\Codeyx\backend\node_modules\router\index.js:582:12)
+    at next (f:\Codeyx\backend\node_modules\router\index.js:291:5)
+    at hpp (f:\Codeyx\backend\node_modules\hpp\lib\index.js:146:9)
+
+2026-06-04T14:08:06.099Z
+Error: Not allowed by CORS
+    at origin (f:\Codeyx\backend\src\server.ts:163:21)
+    at f:\Codeyx\backend\node_modules\cors\lib\index.js:219:13
+    at optionsCallback (f:\Codeyx\backend\node_modules\cors\lib\index.js:199:9)
+    at corsMiddleware (f:\Codeyx\backend\node_modules\cors\lib\index.js:204:7)
+    at Layer.handleRequest (f:\Codeyx\backend\node_modules\router\lib\layer.js:152:17)
+    at trimPrefix (f:\Codeyx\backend\node_modules\router\index.js:342:13)
+    at f:\Codeyx\backend\node_modules\router\index.js:297:9
+    at processParams (f:\Codeyx\backend\node_modules\router\index.js:582:12)
+    at next (f:\Codeyx\backend\node_modules\router\index.js:291:5)
+    at hpp (f:\Codeyx\backend\node_modules\hpp\lib\index.js:146:9)
+
+2026-06-04T14:11:14.229Z
+Error: Not allowed by CORS
+    at origin (F:\Codeyx\backend\src\server.ts:163:21)
+    at F:\Codeyx\backend\node_modules\cors\lib\index.js:219:13
+    at optionsCallback (F:\Codeyx\backend\node_modules\cors\lib\index.js:199:9)
+    at corsMiddleware (F:\Codeyx\backend\node_modules\cors\lib\index.js:204:7)
+    at Layer.handleRequest (F:\Codeyx\backend\node_modules\router\lib\layer.js:152:17)
+    at trimPrefix (F:\Codeyx\backend\node_modules\router\index.js:342:13)
+    at F:\Codeyx\backend\node_modules\router\index.js:297:9
+    at processParams (F:\Codeyx\backend\node_modules\router\index.js:582:12)
+    at next (F:\Codeyx\backend\node_modules\router\index.js:291:5)
+    at hpp (F:\Codeyx\backend\node_modules\hpp\lib\index.js:146:9)
+
+2026-06-04T14:14:40.771Z
+Error: Not allowed by CORS
+    at origin (F:\Codeyx\backend\src\server.ts:163:21)
+    at F:\Codeyx\backend\node_modules\cors\lib\index.js:219:13
+    at optionsCallback (F:\Codeyx\backend\node_modules\cors\lib\index.js:199:9)
+    at corsMiddleware (F:\Codeyx\backend\node_modules\cors\lib\index.js:204:7)
+    at Layer.handleRequest (F:\Codeyx\backend\node_modules\router\lib\layer.js:152:17)
+    at trimPrefix (F:\Codeyx\backend\node_modules\router\index.js:342:13)
+    at F:\Codeyx\backend\node_modules\router\index.js:297:9
+    at processParams (F:\Codeyx\backend\node_modules\router\index.js:582:12)
+    at next (F:\Codeyx\backend\node_modules\router\index.js:291:5)
+    at hpp (F:\Codeyx\backend\node_modules\hpp\lib\index.js:146:9)
+

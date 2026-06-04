@@ -41,6 +41,10 @@ import resumeRoutes from './routes/resume.routes';
 import { startCronJobs } from './cron';
 import { setupWorkers } from './queues/sync.worker';
 import { setupCleanupWorker } from './queues/cleanup.worker';
+import { Profile } from './models/profile.model';
+import { University } from './models/university.model';
+import { User } from './models/user.model';
+import { sendUniversityRejectionEmail } from './services/mail.service';
 
 const app = express();
 // Disable X-Powered-By header to remove framework details leakage
@@ -215,6 +219,57 @@ app.get('/api/settings', async (req, res) => {
   }
 });
 
+app.get('/api/sync-user-usernames', async (req, res) => {
+  try {
+    const profiles = await Profile.find({});
+    let updatedCount = 0;
+    
+    for (const profile of profiles) {
+      if (!profile.userId || !profile.username) continue;
+      const user = await User.findOne({ clerkUserId: profile.userId });
+      if (user && user.username !== profile.username) {
+        console.log(`Syncing username for ${profile.userId}: changing User username from "${user.username}" to "${profile.username}"`);
+        user.username = profile.username;
+        await user.save();
+        updatedCount++;
+      }
+    }
+    return res.status(200).json({ success: true, message: `Successfully matched ${updatedCount} User usernames with Profile usernames.` });
+  } catch (error: any) {
+    return res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+app.get('/api/diag-uni', async (req, res) => {
+  try {
+    const profiles = await Profile.find({ college: { $exists: true } });
+    const formattedProfiles = profiles
+      .filter(p => p.college && p.college.trim() !== '' && p.college !== '—' && p.college !== 'Other')
+      .map(p => ({
+        name: p.name,
+        username: p.username,
+        userId: p.userId,
+        college: p.college,
+        email: p.email
+      }));
+
+    const universities = await University.find({});
+    const users = await User.find({});
+
+    return res.status(200).json({
+      success: true,
+      profiles: formattedProfiles,
+      universities,
+      usersCount: users.length
+    });
+  } catch (error: any) {
+    return res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+
+// Trigger nodemon restart 18
+
 // Apply Clerk middleware globally for all subsequent routes (except webhooks which are handled above)
 app.use(withClerkAuth);
 
@@ -261,4 +316,4 @@ const gracefulShutdown = (signal: string) => {
 process.on('SIGTERM', () => gracefulShutdown('SIGTERM'));
 process.on('SIGINT', () => gracefulShutdown('SIGINT'));
 
-// Trigger nodemon restart 13
+// Trigger nodemon restart 18
