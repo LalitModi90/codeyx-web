@@ -43,6 +43,9 @@ import { setupWorkers } from './queues/sync.worker';
 import { setupCleanupWorker } from './queues/cleanup.worker';
 
 const app = express();
+// Disable X-Powered-By header to remove framework details leakage
+app.disable('x-powered-by');
+
 // Trust the proxy (Render/Vercel) to get the real client IP for rate limiting
 app.set('trust proxy', 1);
 
@@ -96,12 +99,38 @@ const limiter = rateLimit({
 // Apply rate limiter to all /api routes
 app.use('/api', limiter);
 
+// Cache-Control Policy Middleware to prevent caching of dynamic API data
+app.use('/api', (req, res, next) => {
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+  res.setHeader('Pragma', 'no-cache');
+  res.setHeader('Expires', '0');
+  res.setHeader('Surrogate-Control', 'no-store');
+  next();
+});
+
 // Middleware
 app.use(express.json({ limit: '2mb' })); // Reduced from 15mb to prevent payload abuse
 app.use(express.urlencoded({ limit: '2mb', extended: true }));
 app.use(cookieParser());
 app.use(compression());
-app.use(helmet());
+
+// Secure helmet configuration with customized Content-Security-Policy to allow Swagger UI while locking down other endpoints
+app.use(
+  helmet({
+    contentSecurityPolicy: {
+      directives: {
+        defaultSrc: ["'self'"],
+        scriptSrc: ["'self'", "'unsafe-inline'", "'unsafe-eval'", "https://cdnjs.cloudflare.com"],
+        styleSrc: ["'self'", "'unsafe-inline'", "https://cdnjs.cloudflare.com", "https://fonts.googleapis.com"],
+        imgSrc: ["'self'", "data:", "blob:", "https://validator.swagger.io"],
+        fontSrc: ["'self'", "https://fonts.gstatic.com"],
+        connectSrc: ["'self'"],
+      },
+    },
+    hidePoweredBy: true,
+  })
+);
+
 app.use(morgan('dev'));
 
 // Data sanitization against NoSQL query injection
@@ -111,24 +140,27 @@ app.use(morgan('dev'));
 // Prevent HTTP parameter pollution
 app.use(hpp());
 
-// CORS setup for Frontend and Chrome Extension
+// CORS setup for Frontend and Chrome Extension (No Wildcards, Environment-Restricted)
 app.use(cors({
   origin: function (origin, callback) {
-    // Allow requests with no origin (like mobile apps, curl, or extension background scripts)
     if (!origin) return callback(null, true);
     
-    // Allow frontend localhost, production URLs, and chrome extensions
+    const allowedOrigins: string[] = [];
+    if (process.env.FRONTEND_URL) allowedOrigins.push(process.env.FRONTEND_URL);
+    if (process.env.ADMIN_URL) allowedOrigins.push(process.env.ADMIN_URL);
+    allowedOrigins.push('https://codeyx-web-admin.vercel.app');
+
+    const isLocal = origin.startsWith('http://localhost') || origin.startsWith('http://127.0.0.1');
+    const isExtension = origin.startsWith('chrome-extension://');
+
     if (
-      origin.startsWith('http://localhost') || 
-      origin.startsWith('http://127.0.0.1') ||
-      origin.startsWith('chrome-extension://') ||
-      origin === process.env.FRONTEND_URL ||
-      origin === process.env.ADMIN_URL ||
-      origin === 'https://codeyx-web-admin.vercel.app'
+      (isLocal && process.env.NODE_ENV !== 'production') ||
+      isExtension ||
+      allowedOrigins.includes(origin)
     ) {
       return callback(null, true);
     }
-    return callback(null, false);
+    return callback(new Error('Not allowed by CORS'));
   },
   credentials: true,
 }));
