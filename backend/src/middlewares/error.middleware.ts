@@ -11,20 +11,26 @@ export const errorHandler = (
 
   if (!(error instanceof ApiError)) {
     const statusCode = error.statusCode || 500;
-    const message = error.message || 'Internal Server Error';
+    const message = statusCode === 500 && process.env.NODE_ENV !== 'development'
+      ? 'Internal Server Error'
+      : (error.message || 'Internal Server Error');
     error = new ApiError(statusCode, message, error?.errors || [], err.stack);
   }
 
   const response = {
-    ...error,
-    message: error.message,
+    success: false,
+    statusCode: error.statusCode || 500,
+    message: error.statusCode === 500 && process.env.NODE_ENV !== 'development'
+      ? 'Internal Server Error'
+      : error.message,
+    errors: error.errors || [],
     ...(process.env.NODE_ENV === 'development' ? { stack: error.stack } : {}),
   };
 
   if (error.statusCode === 500) {
     console.error('[Unhandled Error]', error);
     try {
-      require('fs').appendFileSync('error_log.txt', new Date().toISOString() + '\\n' + (error.stack || error.message) + '\\n\\n');
+      require('fs').appendFileSync('error_log.txt', new Date().toISOString() + '\n' + (error.stack || error.message) + '\n\n');
     } catch (e) {}
   }
 
