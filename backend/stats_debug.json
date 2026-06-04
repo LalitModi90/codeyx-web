@@ -705,7 +705,7 @@
     "platform": "codechef",
     "__v": 0,
     "createdAt": "2026-05-30T03:55:43.045Z",
-    "lastSyncedAt": "2026-06-04T07:00:44.122Z",
+    "lastSyncedAt": "2026-06-04T10:30:38.466Z",
     "rating": 1157,
     "stats": {
       "username": "lalitmodi7878",
@@ -2328,11 +2328,11 @@
       },
       "resolutionDetails": {
         "strategyUsed": "primary",
-        "timestamp": "2026-06-04T07:00:43.309Z"
+        "timestamp": "2026-06-04T10:30:37.689Z"
       }
     },
     "totalSolved": 85,
-    "updatedAt": "2026-06-04T07:00:44.122Z",
+    "updatedAt": "2026-06-04T10:30:38.466Z",
     "username": "lalitmodi7878"
   },
   {
@@ -2353,374 +2353,253 @@
     "userId": "user_3EOG2Gt8xauudBD5yxKSHpz381G",
     "__v": 0,
     "createdAt": "2026-06-04T07:09:45.353Z",
-    "lastSyncedAt": "2026-06-04T07:09:52.111Z",
+    "lastSyncedAt": "2026-06-04T10:32:11.947Z",
     "rating": 0,
     "stats": {
       "username": "LalitModi90",
       "totalSolved": 5,
       "rating": 0,
-      "highestRating": 0,
-      "stars": "Developer",
-      "starsNum": 0,
-      "globalRank": 0,
-      "countryRank": 0,
-      "country": "",
-      "name": "LalitModi90",
-      "avatar": "https://res.cloudinary.com/deh5xbe4h/image/upload/v1779881555/codeyx_avatars/github_LalitModi90.png",
+      "stars": 0,
+      "globalRank": "Developer",
       "contests": 0,
-      "contestsHistory": [],
-      "heatmap": [
-        {
-          "date": "2025-07-24",
-          "count": 5
-        },
-        {
-          "date": "2025-07-29",
-          "count": 3
-        },
-        {
-          "date": "2025-12-12",
-          "count": 3
-        },
-        {
-          "date": "2025-12-13",
-          "count": 29
-        },
-        {
-          "date": "2025-12-14",
-          "count": 19
-        },
-        {
-          "date": "2025-12-15",
-          "count": 15
-        },
-        {
-          "date": "2025-12-16",
-          "count": 3
-        },
-        {
-          "date": "2025-12-17",
-          "count": 29
-        },
-        {
-          "date": "2025-12-18",
-          "count": 11
-        },
-        {
-          "date": "2025-12-19",
-          "count": 21
-        },
-        {
-          "date": "2025-12-20",
-          "count": 8
-        },
-        {
-          "date": "2026-02-09",
-          "count": 8
-        },
-        {
-          "date": "2026-05-09",
-          "count": 1
-        },
-        {
-          "date": "2026-05-10",
-          "count": 6
-        },
-        {
-          "date": "2026-05-22",
-          "count": 5
-        },
-        {
-          "date": "2026-05-24",
-          "count": 4
-        },
-        {
-          "date": "2026-05-26",
-          "count": 1
-        },
-        {
-          "date": "2026-05-28",
-          "count": 12
-        },
-        {
-          "date": "2026-05-29",
-          "count": 11
-        },
-        {
-          "date": "2026-05-30",
-          "count": 4
-        },
-        {
-          "date": "2026-05-31",
-          "count": 7
-        },
-        {
-          "date": "2026-06-01",
-          "count": 3
-        },
-        {
-          "date": "2026-06-03",
-          "count": 11
-        },
-        {
-          "date": "2026-06-04",
-          "count": 7
-        }
-      ],
-      "partiallySolved": 0,
-      "fullySolved": 0,
       "followers": 1,
-      "easySolved": 0,
-      "mediumSolved": 0,
-      "hardSolved": 0,
-      "topics": [],
-      "submissions": [],
-      "badges": [],
       "languages": [
         "JavaScript",
         "HTML",
         "Java",
         "CSS"
       ],
-      "metadata": {
-        "languages": [
-          "JavaScript",
-          "HTML",
-          "Java",
-          "CSS"
+      "repositoriesCount": 5,
+      "streak": 2,
+      "extra": {
+        "bio": "",
+        "company": "",
+        "location": "",
+        "blog": "",
+        "twitter": "",
+        "createdDate": "2024-08-01T13:45:40Z",
+        "followingCount": 4,
+        "totalStars": 0,
+        "totalForks": 0,
+        "commitsCount": 0,
+        "prsCount": 1,
+        "issuesCount": 0,
+        "totalContributions": 230,
+        "organizations": [],
+        "repositories": [
+          {
+            "name": "register",
+            "description": "Grab your own sweet-looking '.is-a.dev' subdomain.",
+            "stars": 0,
+            "forks": 0,
+            "watchers": 0,
+            "language": "JavaScript",
+            "topics": [],
+            "visibility": "Public",
+            "defaultBranch": "main",
+            "homepage": "https://docs.is-a.dev",
+            "hasDeployment": true,
+            "deploymentProvider": "Custom Hosting",
+            "updatedAt": "2026-06-04T02:38:37Z"
+          },
+          {
+            "name": "Razorpay-clone-",
+            "description": "",
+            "stars": 0,
+            "forks": 0,
+            "watchers": 0,
+            "language": "HTML",
+            "topics": [],
+            "visibility": "Public",
+            "defaultBranch": "main",
+            "homepage": "",
+            "hasDeployment": false,
+            "deploymentProvider": "Source Only",
+            "updatedAt": "2026-06-01T10:50:35Z"
+          },
+          {
+            "name": "project",
+            "description": "",
+            "stars": 0,
+            "forks": 0,
+            "watchers": 0,
+            "language": "Unknown",
+            "topics": [],
+            "visibility": "Public",
+            "defaultBranch": "main",
+            "homepage": "",
+            "hasDeployment": false,
+            "deploymentProvider": "Source Only",
+            "updatedAt": "2026-05-26T02:14:47Z"
+          },
+          {
+            "name": "Student-management-system-JDBC-",
+            "description": "",
+            "stars": 0,
+            "forks": 0,
+            "watchers": 0,
+            "language": "Java",
+            "topics": [],
+            "visibility": "Public",
+            "defaultBranch": "main",
+            "homepage": "",
+            "hasDeployment": false,
+            "deploymentProvider": "Source Only",
+            "updatedAt": "2025-07-29T09:16:37Z"
+          },
+          {
+            "name": "JAVA_web_project",
+            "description": "My first Java web project",
+            "stars": 0,
+            "forks": 0,
+            "watchers": 0,
+            "language": "Java",
+            "topics": [],
+            "visibility": "Public",
+            "defaultBranch": "main",
+            "homepage": "",
+            "hasDeployment": false,
+            "deploymentProvider": "Source Only",
+            "updatedAt": "2025-07-24T13:09:46Z"
+          }
         ],
-        "repositoriesCount": 5,
-        "streak": 2,
-        "extra": {
-          "bio": "",
-          "company": "",
-          "location": "",
-          "blog": "",
-          "twitter": "",
-          "createdDate": "2024-08-01T13:45:40Z",
-          "followingCount": 4,
-          "totalStars": 0,
-          "totalForks": 0,
-          "commitsCount": 0,
-          "prsCount": 1,
-          "issuesCount": 0,
-          "totalContributions": 226,
-          "organizations": [],
-          "repositories": [
-            {
-              "name": "register",
-              "description": "Grab your own sweet-looking '.is-a.dev' subdomain.",
-              "stars": 0,
-              "forks": 0,
-              "watchers": 0,
-              "language": "JavaScript",
-              "topics": [],
-              "visibility": "Public",
-              "defaultBranch": "main",
-              "homepage": "https://docs.is-a.dev",
-              "hasDeployment": true,
-              "deploymentProvider": "Custom Hosting",
-              "updatedAt": "2026-06-04T02:38:37Z"
-            },
-            {
-              "name": "Razorpay-clone-",
-              "description": "",
-              "stars": 0,
-              "forks": 0,
-              "watchers": 0,
-              "language": "HTML",
-              "topics": [],
-              "visibility": "Public",
-              "defaultBranch": "main",
-              "homepage": "",
-              "hasDeployment": false,
-              "deploymentProvider": "Source Only",
-              "updatedAt": "2026-06-01T10:50:35Z"
-            },
-            {
-              "name": "project",
-              "description": "",
-              "stars": 0,
-              "forks": 0,
-              "watchers": 0,
-              "language": "Unknown",
-              "topics": [],
-              "visibility": "Public",
-              "defaultBranch": "main",
-              "homepage": "",
-              "hasDeployment": false,
-              "deploymentProvider": "Source Only",
-              "updatedAt": "2026-05-26T02:14:47Z"
-            },
-            {
-              "name": "Student-management-system-JDBC-",
-              "description": "",
-              "stars": 0,
-              "forks": 0,
-              "watchers": 0,
-              "language": "Java",
-              "topics": [],
-              "visibility": "Public",
-              "defaultBranch": "main",
-              "homepage": "",
-              "hasDeployment": false,
-              "deploymentProvider": "Source Only",
-              "updatedAt": "2025-07-29T09:16:37Z"
-            },
-            {
-              "name": "JAVA_web_project",
-              "description": "My first Java web project",
-              "stars": 0,
-              "forks": 0,
-              "watchers": 0,
-              "language": "Java",
-              "topics": [],
-              "visibility": "Public",
-              "defaultBranch": "main",
-              "homepage": "",
-              "hasDeployment": false,
-              "deploymentProvider": "Source Only",
-              "updatedAt": "2025-07-24T13:09:46Z"
-            }
-          ],
-          "heatmap": [
-            {
-              "date": "2025-07-24",
-              "count": 5
-            },
-            {
-              "date": "2025-07-29",
-              "count": 3
-            },
-            {
-              "date": "2025-12-12",
-              "count": 3
-            },
-            {
-              "date": "2025-12-13",
-              "count": 29
-            },
-            {
-              "date": "2025-12-14",
-              "count": 19
-            },
-            {
-              "date": "2025-12-15",
-              "count": 15
-            },
-            {
-              "date": "2025-12-16",
-              "count": 3
-            },
-            {
-              "date": "2025-12-17",
-              "count": 29
-            },
-            {
-              "date": "2025-12-18",
-              "count": 11
-            },
-            {
-              "date": "2025-12-19",
-              "count": 21
-            },
-            {
-              "date": "2025-12-20",
-              "count": 8
-            },
-            {
-              "date": "2026-02-09",
-              "count": 8
-            },
-            {
-              "date": "2026-05-09",
-              "count": 1
-            },
-            {
-              "date": "2026-05-10",
-              "count": 6
-            },
-            {
-              "date": "2026-05-22",
-              "count": 5
-            },
-            {
-              "date": "2026-05-24",
-              "count": 4
-            },
-            {
-              "date": "2026-05-26",
-              "count": 1
-            },
-            {
-              "date": "2026-05-28",
-              "count": 12
-            },
-            {
-              "date": "2026-05-29",
-              "count": 11
-            },
-            {
-              "date": "2026-05-30",
-              "count": 4
-            },
-            {
-              "date": "2026-05-31",
-              "count": 7
-            },
-            {
-              "date": "2026-06-01",
-              "count": 3
-            },
-            {
-              "date": "2026-06-03",
-              "count": 11
-            },
-            {
-              "date": "2026-06-04",
-              "count": 7
-            }
-          ],
-          "languages": [
-            {
-              "language": "JavaScript",
-              "count": 2,
-              "percentage": 70
-            },
-            {
-              "language": "HTML",
-              "count": 2,
-              "percentage": 24
-            },
-            {
-              "language": "Java",
-              "count": 2,
-              "percentage": 5
-            },
-            {
-              "language": "CSS",
-              "count": 1,
-              "percentage": 0
-            }
-          ],
-          "countryRank": 0,
-          "globalRank": 0,
-          "name": "LalitModi90",
-          "avatar": "https://avatars.githubusercontent.com/u/177232141?v=4",
-          "country": "",
-          "contests": [],
-          "partiallySolved": 0,
-          "fullySolved": 0
-        },
-        "highestRating": 0,
-        "resolutionDetails": {
-          "strategyUsed": "primary",
-          "timestamp": "2026-06-04T07:09:50.645Z"
-        }
+        "heatmap": [
+          {
+            "date": "2025-07-24",
+            "count": 5
+          },
+          {
+            "date": "2025-07-29",
+            "count": 3
+          },
+          {
+            "date": "2025-12-12",
+            "count": 3
+          },
+          {
+            "date": "2025-12-13",
+            "count": 29
+          },
+          {
+            "date": "2025-12-14",
+            "count": 19
+          },
+          {
+            "date": "2025-12-15",
+            "count": 15
+          },
+          {
+            "date": "2025-12-16",
+            "count": 3
+          },
+          {
+            "date": "2025-12-17",
+            "count": 29
+          },
+          {
+            "date": "2025-12-18",
+            "count": 11
+          },
+          {
+            "date": "2025-12-19",
+            "count": 21
+          },
+          {
+            "date": "2025-12-20",
+            "count": 8
+          },
+          {
+            "date": "2026-02-09",
+            "count": 8
+          },
+          {
+            "date": "2026-05-09",
+            "count": 1
+          },
+          {
+            "date": "2026-05-10",
+            "count": 6
+          },
+          {
+            "date": "2026-05-22",
+            "count": 5
+          },
+          {
+            "date": "2026-05-24",
+            "count": 4
+          },
+          {
+            "date": "2026-05-26",
+            "count": 1
+          },
+          {
+            "date": "2026-05-28",
+            "count": 12
+          },
+          {
+            "date": "2026-05-29",
+            "count": 11
+          },
+          {
+            "date": "2026-05-30",
+            "count": 4
+          },
+          {
+            "date": "2026-05-31",
+            "count": 7
+          },
+          {
+            "date": "2026-06-01",
+            "count": 3
+          },
+          {
+            "date": "2026-06-03",
+            "count": 11
+          },
+          {
+            "date": "2026-06-04",
+            "count": 11
+          }
+        ],
+        "languages": [
+          {
+            "language": "JavaScript",
+            "count": 2,
+            "percentage": 70
+          },
+          {
+            "language": "HTML",
+            "count": 2,
+            "percentage": 24
+          },
+          {
+            "language": "Java",
+            "count": 2,
+            "percentage": 5
+          },
+          {
+            "language": "CSS",
+            "count": 1,
+            "percentage": 0
+          }
+        ],
+        "countryRank": 0,
+        "globalRank": 0,
+        "name": "LalitModi90",
+        "avatar": "https://avatars.githubusercontent.com/u/177232141?v=4",
+        "country": "",
+        "contests": [],
+        "partiallySolved": 0,
+        "fullySolved": 0
+      },
+      "highestRating": 0,
+      "resolutionDetails": {
+        "strategyUsed": "primary",
+        "timestamp": "2026-06-04T10:32:11.698Z"
       }
     },
     "totalSolved": 5,
-    "updatedAt": "2026-06-04T07:09:52.111Z",
+    "updatedAt": "2026-06-04T10:32:11.947Z",
     "username": "LalitModi90"
   }
 ]

@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import { clerkClient } from '@clerk/clerk-sdk-node';
+import { clerkClient } from '@clerk/express';
 import { PlatformStats } from '../models/platformStats.model';
 import { Profile } from '../models/profile.model';
 import { User } from '../models/user.model';
