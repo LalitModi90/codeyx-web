@@ -7,10 +7,26 @@ import { redisClient } from '../config/redis.config';
 
 export const updateProfile = async (req: Request, res: Response) => {
   try {
-    const userId = (req as any).auth?.userId || req.body.userId; // Assuming Clerk middleware attaches auth
+    const userId = (req as any).auth?.userId;
     if (!userId) return res.status(401).json({ success: false, message: 'Unauthorized' });
 
-    const updatedData = req.body;
+    const {
+      name, username, bio, about, location, college, branch, year, degree,
+      jobRole, portfolio, email, bannerUrl, skills, socialLinks, publicSettings, courses
+    } = req.body;
+
+    const updatedData: any = {};
+    const allowedFields = {
+      name, username, bio, about, location, college, branch, year, degree,
+      jobRole, portfolio, email, bannerUrl, skills, socialLinks, publicSettings, courses
+    };
+
+    // Only assign defined values
+    Object.entries(allowedFields).forEach(([key, val]) => {
+      if (val !== undefined) {
+        updatedData[key] = val;
+      }
+    });
     
     // Enforce username uniqueness if username is being updated
     if (updatedData.username) {
@@ -67,23 +83,55 @@ export const getProfile = async (req: Request, res: Response) => {
     const userId = req.params.userId as string;
     
     // Check Cache First
+    let profileData: any = null;
     const cached = await redisClient.get(`profile:${userId}`);
     if (cached) {
-      return res.status(200).json(new ApiResponse(200, JSON.parse(cached), 'Fetched profile (cache)'));
-    }
-
-    let profile;
-    if (typeof userId === 'string' && userId.startsWith('user_')) {
-      profile = await Profile.findOne({ userId });
+      profileData = JSON.parse(cached);
     } else {
-      profile = await Profile.findOne({ username: { $regex: new RegExp(`^${userId}$`, 'i') } });
-    }
-    
-    if (profile) {
-      await redisClient.set(`profile:${userId}`, JSON.stringify(profile), 'EX', 3600); // 1 hour TTL
+      let profile;
+      if (typeof userId === 'string' && userId.startsWith('user_')) {
+        profile = await Profile.findOne({ userId });
+      } else {
+        profile = await Profile.findOne({ username: { $regex: new RegExp(`^${userId}$`, 'i') } });
+      }
+      
+      if (profile) {
+        profileData = profile.toObject();
+        await redisClient.set(`profile:${userId}`, JSON.stringify(profileData), 'EX', 3600); // 1 hour TTL
+      }
     }
 
-    return res.status(200).json(new ApiResponse(200, profile || {}, 'Fetched profile'));
+    if (!profileData || Object.keys(profileData).length === 0) {
+      return res.status(200).json(new ApiResponse(200, {}, 'Fetched profile'));
+    }
+
+    // Determine ownership or admin status
+    const requesterId = (req as any).auth?.userId;
+    let isAuthorized = false;
+    
+    if (requesterId) {
+      if (requesterId === profileData.userId) {
+        isAuthorized = true;
+      } else {
+        const requester = await User.findOne({ clerkUserId: requesterId });
+        if (requester?.role === 'admin') {
+          isAuthorized = true;
+        }
+      }
+    }
+
+    // Enforce public check
+    const isPublic = profileData.publicSettings?.isPublic !== false;
+    if (!isPublic && !isAuthorized) {
+      return res.status(403).json({ success: false, message: 'This profile is set to private by the owner.' });
+    }
+
+    // Strip email for non-authorized requesters
+    if (!isAuthorized) {
+      delete profileData.email;
+    }
+
+    return res.status(200).json(new ApiResponse(200, profileData, 'Fetched profile'));
   } catch (error: any) {
     return res.status(500).json({ success: false, message: error.message });
   }

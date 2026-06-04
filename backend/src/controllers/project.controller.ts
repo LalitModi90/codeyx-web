@@ -88,7 +88,7 @@ export const syncGithubReposAsProjects = async (userId: string, username: string
  */
 export const createProject = async (req: Request, res: Response) => {
   try {
-    const userId = (req as any).auth?.userId || req.body.userId;
+    const userId = (req as any).auth?.userId;
     if (!userId) return res.status(401).json({ success: false, message: 'Unauthorized' });
 
     const { title, description, githubUrl, liveUrl, techStack, screenshotUrl, galleryUrls, visibility, featured, isRepo, repoName } = req.body;
@@ -149,6 +149,18 @@ export const createProject = async (req: Request, res: Response) => {
 export const getProjects = async (req: Request, res: Response) => {
   try {
     const { userId } = req.params;
+    const authUserId = (req as any).auth?.userId;
+
+    if (!authUserId) {
+      return res.status(401).json({ success: false, message: 'Unauthorized' });
+    }
+
+    const requester = await User.findOne({ clerkUserId: authUserId });
+    const isAdmin = requester?.role === 'admin';
+
+    if (userId !== authUserId && !isAdmin) {
+      return res.status(403).json({ success: false, message: 'Forbidden. You can only view your own projects.' });
+    }
 
     const cached = await redisClient.get(`projects:${userId}`);
     if (cached) {
@@ -330,11 +342,35 @@ export const getPublicPortfolio = async (req: Request, res: Response) => {
       profile = await Profile.findOne({ userId });
     }
 
+    // Determine ownership or admin status
+    const requesterId = (req as any).auth?.userId;
+    let isAuthorized = false;
+    if (requesterId && userId) {
+      if (requesterId === userId) {
+        isAuthorized = true;
+      } else {
+        const requester = await User.findOne({ clerkUserId: requesterId });
+        if (requester?.role === 'admin') {
+          isAuthorized = true;
+        }
+      }
+    }
+
+    // Enforce public check
+    if (profile && profile.publicSettings?.isPublic === false && !isAuthorized) {
+      return res.status(403).json({ success: false, message: 'This developer portfolio is private.' });
+    }
+
     // Fetch related user and projects
     const [user, projects] = await Promise.all([
       User.findOne({ clerkUserId: userId }),
       Project.find({ userId, visibility: 'public' }).sort({ featured: -1, createdAt: -1 })
     ]);
+
+    const profileObject = profile ? profile.toObject() : null;
+    if (profileObject && !isAuthorized) {
+      delete profileObject.email;
+    }
 
     const portfolioData = {
       username: profile?.username || githubStatsDoc?.username || username,
@@ -347,7 +383,7 @@ export const getPublicPortfolio = async (req: Request, res: Response) => {
         lastName: '',
         avatarUrl: githubStatsDoc?.stats?.avatar || '',
       },
-      profile: profile || {
+      profile: profileObject || {
         bio: githubStatsDoc?.stats?.metadata?.extra?.bio || 'Open Source Contributor',
         location: githubStatsDoc?.stats?.metadata?.extra?.location || '',
         socialLinks: { github: githubStatsDoc?.username ? `https://github.com/${githubStatsDoc.username}` : '' },
