@@ -100,7 +100,7 @@ const getPlatformTheme = (plat: string) => {
 };
 
 export default function ContestsPage() {
-  const { userId } = useAuth();
+  const { userId, getToken } = useAuth();
   const [activeTab, setActiveTab] = useState('All Contests');
   const [openCalendarId, setOpenCalendarId] = useState<number | null>(null);
   
@@ -130,9 +130,13 @@ export default function ContestsPage() {
     setIsReminderSubmitting(true);
     setReminderStatusMsg('');
     try {
+      const token = await getToken();
       const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5005/api'}/contests/reminders`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
         body: JSON.stringify({
           userId,
           contestId: selectedContest.id,

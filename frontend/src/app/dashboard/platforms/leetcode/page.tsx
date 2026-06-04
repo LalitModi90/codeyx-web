@@ -347,6 +347,20 @@ export default function LeetCodePage({ platform: propPlatform }: { platform?: st
     }
   };
 
+  const handleDisconnect = async () => {
+    if (!user?.id) return;
+    setSyncing(true);
+    try {
+      await platformService.disconnectPlatform(platformId, user.id);
+      setLcHandle(null);
+      setLcData(null);
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setSyncing(false);
+    }
+  };
+
   const totalSolved = lcData?.totalSolved || 0;
   const globalRank = lcData?.rating || 0;
   const streakDays = lcData?.stats?.streak || lcData?.stats?.metadata?.streak || 0;
@@ -569,7 +583,7 @@ export default function LeetCodePage({ platform: propPlatform }: { platform?: st
         {!loading && lcHandle && (
           <div className="space-y-6">
             
-            <ProfileHeader 
+             <ProfileHeader 
               username={lcHandle}
               realName={user?.fullName || `${platformName} Developer`}
               avatarUrl={lcData?.stats?.avatar || lcData?.stats?.extra?.avatar || lcData?.stats?.metadata?.extra?.avatar || user?.imageUrl || "https://assets.codeforces.com/images/no-avatar.jpg"}
@@ -589,6 +603,7 @@ export default function LeetCodePage({ platform: propPlatform }: { platform?: st
               streak={streakDays}
               syncing={syncing}
               onSync={handleSync}
+              onDisconnect={handleDisconnect}
               platformName={platformName}
               brandColors={brandColors}
             />

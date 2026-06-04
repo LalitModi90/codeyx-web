@@ -113,6 +113,17 @@ export default function GitHubPage() {
     finally { setSyncing(false); }
   };
 
+  const handleDisconnect = async () => {
+    if (!user?.id) return;
+    setSyncing(true); setError(null);
+    try {
+      await platformService.disconnectPlatform('github', user.id);
+      setGitHandle(null);
+      setGitCache(null);
+    } catch (e: any) { setError('Failed to disconnect GitHub account.'); }
+    finally { setSyncing(false); }
+  };
+
   // ── Derived data ──────────────────────────────────────────────────────────
   const extra       = useMemo(() => gitCache?.stats?.metadata?.extra || {}, [gitCache]);
   const repositories= useMemo(() => extra.repositories || [], [extra]);
@@ -268,6 +279,7 @@ export default function GitHubPage() {
               username={gitHandle}
               syncing={syncing}
               onSync={handleSync}
+              onDisconnect={handleDisconnect}
               lastSyncedTime={lastSyncedTime}
             />
 

@@ -59,18 +59,27 @@ export const deleteUserFromClerk = async (req: Request, res: Response) => {
 export const banUser = async (req: Request, res: Response) => {
   try {
     const adminId = (req as any).auth?.userId;
-    const { targetUserId } = req.body;
+    const { targetUserId, action } = req.body;
 
     if (!adminId || !(await isAdmin(adminId))) {
       return res.status(403).json({ success: false, message: 'Forbidden' });
     }
 
-    // @ts-ignore - Clerk SDK types might not have banUser depending on version, but it's a valid method
-    await clerkClient.users.banUser(targetUserId);
-    emitToUser(targetUserId, 'SESSION_REVOKED', { reason: 'Account banned by admin' });
-    getSocketIo().emit('admin.activity', { action: 'ban', targetUserId });
+    const clerkUser = await clerkClient.users.getUser(targetUserId);
+    const shouldBan = action !== undefined ? action === 'ban' : !clerkUser.banned;
 
-    return res.status(200).json(new ApiResponse(200, {}, 'User banned successfully'));
+    if (shouldBan) {
+      // @ts-ignore
+      await clerkClient.users.banUser(targetUserId);
+      emitToUser(targetUserId, 'SESSION_REVOKED', { reason: 'Account banned by admin' });
+      getSocketIo().emit('admin.activity', { action: 'ban', targetUserId });
+      return res.status(200).json(new ApiResponse(200, { isBanned: true }, 'User banned successfully'));
+    } else {
+      // @ts-ignore
+      await clerkClient.users.unbanUser(targetUserId);
+      getSocketIo().emit('admin.activity', { action: 'unban', targetUserId });
+      return res.status(200).json(new ApiResponse(200, { isBanned: false }, 'User restored successfully'));
+    }
   } catch (error: any) {
     return res.status(500).json({ success: false, message: error.message });
   }

@@ -487,7 +487,10 @@ export default function PublicProfilePage() {
 
     const loadPlatformStats = async () => {
       try {
-        const statsRes = await platformService.getAllPlatformStats(targetUserId);
+        // Use public endpoint when viewing another user's profile to avoid 403
+        const statsRes = isOwnProfile
+          ? await platformService.getAllPlatformStats(targetUserId)
+          : await platformService.getPublicPlatformStats(targetUserId);
         const pArray = Array.isArray(statsRes) ? statsRes : (Array.isArray(statsRes.data) ? statsRes.data : (statsRes.data?.data || []));
 
         if (pArray && pArray.length > 0) {
@@ -606,15 +609,17 @@ export default function PublicProfilePage() {
             }
 
             if (p.platformId === 'github') {
-              const reposCount = Array.isArray(stats.metadata?.extra?.repositories) ? stats.metadata.extra.repositories.length : 0;
+              const totalContributions = stats.metadata?.extra?.totalContributions || stats.commitsCount || 0;
+              const reposCount = stats.metadata?.repositoriesCount || total || 0;
+              const followersCount = stats.followers || 0;
               return {
                 ...p,
                 isConnected: true,
                 link: platformLink,
-                primaryStatValue: total.toLocaleString(),
+                primaryStatValue: totalContributions.toLocaleString(),
                 stats: [
                   { label: 'Repositories', value: reposCount.toLocaleString() },
-                  { label: 'Followers', value: (stats.followers || 0).toLocaleString() }
+                  { label: 'Followers', value: followersCount.toLocaleString() }
                 ]
               };
             }
@@ -843,6 +848,9 @@ export default function PublicProfilePage() {
       if (newUsername !== profile.username) {
         setLastUsernameChange(new Date());
         localStorage.setItem('codeyx_username', newUsername);
+        if (user?.id) {
+          localStorage.setItem(`codeyx_username_${user.id}`, newUsername);
+        }
         window.dispatchEvent(new CustomEvent('profileUpdated', { detail: newUsername }));
       }
 
@@ -938,16 +946,9 @@ export default function PublicProfilePage() {
                   {isCopied ? <Check size={16} className="text-green-500" /> : <Copy size={16} className="text-gray-500 group-hover:text-gray-700 dark:group-hover:text-white transition-colors" />}
                   {isCopied ? 'Copied!' : 'Share'}
                 </button>
-                {isOwnProfile ? (
+                {isOwnProfile && (
                   <button onClick={() => setIsEditing(true)} className="group flex items-center justify-center gap-2 h-10 px-6 rounded-xl border border-orange-500/40 text-orange-500 hover:bg-orange-500/10 hover:border-orange-500/60 hover:shadow-[0_0_15px_rgba(249,115,22,0.2)] bg-transparent text-sm font-bold transition-all duration-300 backdrop-blur-md">
                     <Edit3 size={16} className="group-hover:text-orange-400 transition-colors" /> Edit Profile
-                  </button>
-                ) : (
-                  <button
-                    onClick={() => setIsFollowingProfile(!isFollowingProfile)}
-                    className={`flex items-center justify-center gap-2 h-10 px-8 rounded-xl text-sm font-bold border transition-all duration-300 ${isFollowingProfile ? 'bg-gray-200 dark:bg-white/10 text-gray-700 dark:text-gray-300 hover:bg-red-500/10 hover:text-red-500 hover:border-red-500/20 border-transparent' : 'bg-gradient-to-r from-orange-500 to-amber-500 text-black border-transparent hover:shadow-[0_0_20px_rgba(249,115,22,0.4)] hover:scale-105'}`}
-                  >
-                    {isFollowingProfile ? 'Following' : 'Follow'}
                   </button>
                 )}
               </div>

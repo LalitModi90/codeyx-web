@@ -7,7 +7,8 @@ import * as fs from 'fs';
 // Direct sync using the high-resilience FallbackManager (bypasses Cloudflare & implements multi-tier fallback)
 export const triggerPlatformSync = async (req: Request, res: Response) => {
   try {
-    const userId = (req as any).auth?.userId || req.body.userId || 'demo-user-123';
+    const userId = (req as any).auth?.userId;
+    if (!userId) return res.status(401).json({ success: false, message: 'Unauthorized' });
     let { platform, platformUsername } = req.body;
 
     if (!platform) {
@@ -149,6 +150,11 @@ export const triggerPlatformSync = async (req: Request, res: Response) => {
 export const getPlatformStats = async (req: Request, res: Response) => {
   try {
     let { platform, userId } = req.query;
+    const authUserId = (req as any).auth?.userId;
+    if (!authUserId) return res.status(401).json({ success: false, message: 'Unauthorized' });
+    if (userId && userId !== authUserId) {
+      return res.status(403).json({ success: false, message: 'Forbidden' });
+    }
     if (!platform || !userId) {
       return res.status(400).json({ success: false, message: 'Platform and userId are required' });
     }
@@ -172,6 +178,11 @@ export const getPlatformStats = async (req: Request, res: Response) => {
 export const getAllPlatformStats = async (req: Request, res: Response) => {
   try {
     const { userId } = req.query;
+    const authUserId = (req as any).auth?.userId;
+    if (!authUserId) return res.status(401).json({ success: false, message: 'Unauthorized' });
+    if (userId && userId !== authUserId) {
+      return res.status(403).json({ success: false, message: 'Forbidden' });
+    }
     if (!userId) {
       return res.status(400).json({ success: false, message: 'userId is required' });
     }
@@ -191,9 +202,37 @@ export const getAllPlatformStats = async (req: Request, res: Response) => {
   }
 };
 
+// Public endpoint: fetch platform stats for any user (used on public profile pages)
+// Platform data (usernames, solve counts, ratings) is inherently public information.
+export const getPublicPlatformStats = async (req: Request, res: Response) => {
+  try {
+    const { userId } = req.query;
+    if (!userId) {
+      return res.status(400).json({ success: false, message: 'userId is required' });
+    }
+
+    const stats = await PlatformStats.find(
+      { userId: userId as string },
+      { userId: 0, __v: 0 } // exclude internal fields
+    );
+
+    return res.status(200).json(
+      new ApiResponse(200, stats, `Fetched public platform stats`)
+    );
+  } catch (error: any) {
+    return res.status(500).json({ success: false, message: error.message });
+  }
+};
+
+
 export const disconnectPlatform = async (req: Request, res: Response) => {
   try {
     let { platform, userId } = req.body;
+    const authUserId = (req as any).auth?.userId;
+    if (!authUserId) return res.status(401).json({ success: false, message: 'Unauthorized' });
+    if (userId && userId !== authUserId) {
+      return res.status(403).json({ success: false, message: 'Forbidden' });
+    }
     if (!platform || !userId) {
       return res.status(400).json({ success: false, message: 'Platform and userId are required' });
     }

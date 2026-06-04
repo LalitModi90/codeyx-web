@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useOnboarding } from '../../../components/OnboardingProvider';
-import { useUser } from '@clerk/nextjs';
+import { useUser, useAuth } from '@clerk/nextjs';
 import { profileService } from '@/services/profile.service';
 import UsernameSetupModal from '../../../components/UsernameSetupModal';
 import AddUniversityModal from '../../../components/AddUniversityModal';
@@ -43,6 +43,7 @@ const popularCountries = [
 export default function OnboardingPage() {
   const { profile, completeFullProfile, updateProfile } = useOnboarding();
   const { isLoaded, isSignedIn, user } = useUser();
+  const { getToken } = useAuth();
 
   const [step, setStep] = useState(1);
 
@@ -69,9 +70,13 @@ export default function OnboardingPage() {
       if (category === 'country') setCountryInput(value);
       if (category === 'job_role') setJobRole(value);
       
+      const token = await getToken();
       await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5005/api'}/suggestions`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
         credentials: 'include',
         body: JSON.stringify({ category, name: value, userId: user?.id })
       });

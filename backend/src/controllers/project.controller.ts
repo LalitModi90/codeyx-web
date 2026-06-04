@@ -369,7 +369,7 @@ export const getPublicPortfolio = async (req: Request, res: Response) => {
 
     const profileObject = profile ? profile.toObject() : null;
     if (profileObject && !isAuthorized) {
-      delete profileObject.email;
+      delete (profileObject as any).email;
     }
 
     const portfolioData = {

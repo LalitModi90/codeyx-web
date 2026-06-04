@@ -1,17 +1,18 @@
 import { Router } from 'express';
-import { triggerPlatformSync, getPlatformStats, getAllPlatformStats, disconnectPlatform } from '../controllers/platform.controller';
+import { triggerPlatformSync, getPlatformStats, getAllPlatformStats, getPublicPlatformStats, disconnectPlatform } from '../controllers/platform.controller';
 import { protectRoute } from '../middlewares/clerk.middleware';
+import { requireAdmin } from '../middlewares/admin.middleware';
 import fs from 'fs';
 import path from 'path';
 import mongoose from 'mongoose';
 
 const router = Router();
 
-// Test Route (Public)
+// Test Route (Public Health Check)
 router.get('/health', (req, res) => res.json({ status: 'Platform Service Active' }));
 
-// Live HackerRank API test (Public Diagnostic)
-router.get('/test-hr', async (req, res) => {
+// Live HackerRank API test (Diagnostic - Admin Only)
+router.get('/test-hr', protectRoute, requireAdmin, async (req, res) => {
   const username = (req.query.username as string) || 'lalitmodi7878065';
   const url = `https://www.hackerrank.com/rest/contests/master/hackers/${username}/profile`;
   const badgesUrl = `https://www.hackerrank.com/rest/hackers/${username}/badges`;
@@ -58,8 +59,8 @@ router.get('/test-hr', async (req, res) => {
   }
 });
 
-// Diagnostic route for CodeChef scraping
-router.get('/test-chef', async (req, res) => {
+// Diagnostic route for CodeChef scraping (Admin Only)
+router.get('/test-chef', protectRoute, requireAdmin, async (req, res) => {
   const username = (req.query.username as string) || 'lalitmodi7878';
   const url = `https://www.codechef.com/users/${username}`;
   
@@ -99,15 +100,18 @@ router.get('/test-chef', async (req, res) => {
 });
 
 // Fetch Stats Route (GET)
-router.get('/stats', getPlatformStats);
+router.get('/stats', protectRoute, getPlatformStats);
 
-// Fetch All Platforms for a user (GET)
-router.get('/all', getAllPlatformStats);
+// Fetch All Platforms for a user (GET) — owner only
+router.get('/all', protectRoute, getAllPlatformStats);
+
+// Public: Fetch platform stats for any user (used by profile view pages)
+router.get('/public', getPublicPlatformStats);
 
 // Sync Route (POST)
-router.post('/sync', triggerPlatformSync); 
+router.post('/sync', protectRoute, triggerPlatformSync); 
 
 // Disconnect Route (POST)
-router.post('/disconnect', disconnectPlatform); 
+router.post('/disconnect', protectRoute, disconnectPlatform); 
 
 export default router;

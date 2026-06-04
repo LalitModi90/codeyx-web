@@ -13,6 +13,11 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
             timestamp: message.timestamp || Date.now()
         };
         queueSubmission(payload);
+    } else if (message.type === 'SET_CLERK_TOKEN') {
+        if (message.token) {
+            chrome.storage.local.set({ clerkToken: message.token });
+            console.log("Codeyx Sync: Clerk session token successfully registered.");
+        }
     } else if (message.type === 'AUTO_CONNECT') {
         // Automatically link account if not linked
         chrome.storage.local.get(['codeyxUserId'], async (res) => {
@@ -60,23 +65,27 @@ async function attemptSync() {
         return;
     }
 
-    chrome.storage.local.get({ syncQueue: [], codeyxUserId: null }, async (result) => {
+    chrome.storage.local.get({ syncQueue: [], codeyxUserId: null, clerkToken: null }, async (result) => {
         const queue = result.syncQueue;
         if (queue.length === 0) return;
 
         const userId = result.codeyxUserId;
+        const token = result.clerkToken;
         if (!userId) return;
 
         let failedQueue = [];
 
         for (let item of queue) {
             try {
-                // Determine appropriate endpoint based on platform
-                // Assuming we have an endpoint to accept extension syncs
+                const headers = { 'Content-Type': 'application/json' };
+                if (token) {
+                    headers['Authorization'] = `Bearer ${token}`;
+                }
+
                 const response = await fetch(`${API_BASE_URL}/progress/extension-sync`, {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ userId, slug: item.problemSlug, platform: item.platform })
+                    headers: headers,
+                    body: JSON.stringify({ slug: item.problemSlug, platform: item.platform })
                 });
 
                 if (!response.ok) {

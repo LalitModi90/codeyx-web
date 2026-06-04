@@ -20,7 +20,7 @@ router.get('/public/all/explore', getAllPublicProjects);
 router.get('/public/:username', getPublicPortfolio);
 
 // Protected routes
-router.get('/:userId', getProjects);
+router.get('/:userId', protectRoute, getProjects);
 router.post('/create', protectRoute, createProject); 
 router.put('/update/:projectId', protectRoute, updateProject);
 router.delete('/delete/:projectId', protectRoute, deleteProject);

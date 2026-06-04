@@ -7,6 +7,7 @@ import { PlatformStats } from '../models/platformStats.model';
 import { UserActivity } from '../models/UserActivity';
 import { DsaSheet } from '../models/DsaSheet';
 import { DsaStep } from '../models/DsaStep';
+import { User } from '../models/user.model';
 import { ApiResponse } from '../utils/ApiResponse';
 
 // ---------------------------------------------------------------------------
@@ -776,10 +777,22 @@ export const deleteSheetProgress = async (req: Request, res: Response) => {
 // ---------------------------------------------------------------------------
 export const extensionSync = async (req: Request, res: Response) => {
   try {
-    const { userId, slug, platform } = req.body;
+    const userId = (req as any).auth?.userId;
+    const { slug, platform } = req.body;
     
-    if (!userId || !slug) {
-      return res.status(400).json({ success: false, message: 'Missing userId or slug' });
+    if (!userId) {
+      console.warn('[ExtensionSync] ❌ Attempted sync without authenticated Clerk session.');
+      return res.status(401).json({ success: false, message: 'Unauthorized: Missing authenticated session' });
+    }
+
+    if (!slug || typeof slug !== 'string' || !platform || typeof platform !== 'string') {
+      console.warn(`[ExtensionSync] ⚠️ Invalid payload from user ${userId}. slug: ${slug}, platform: ${platform}`);
+      return res.status(400).json({ success: false, message: 'Invalid payload: Missing or malformed slug or platform' });
+    }
+
+    const user = await User.findOne({ clerkUserId: userId });
+    if (!user) {
+      return res.status(404).json({ success: false, message: 'User not found' });
     }
 
     // Make search extremely robust for DSA sheets (handle hyphens vs spaces, GeeksForGeeks links, etc)
@@ -844,12 +857,12 @@ export const extensionSync = async (req: Request, res: Response) => {
     const trueSolvedCount = await UserActivity.countDocuments({ userId, type: 'solved_problem' });
     
     await PlatformStats.findOneAndUpdate(
-        { userId, platform: 'codeyx' },
+        { userId, platform: 'codeyx' } as any,
         { $set: { username: userId, totalSolved: trueSolvedCount }, $setOnInsert: { stats: {}, rating: 0 } },
         { upsert: true }
     );
     await PlatformStats.findOneAndUpdate(
-        { userId, platform: platform },
+        { userId, platform: platform } as any,
         { $set: { username: userId, totalSolved: trueSolvedCount }, $setOnInsert: { stats: {}, rating: 0 } },
         { upsert: true }
     );

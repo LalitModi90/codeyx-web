@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { protectRoute } from '../middlewares/clerk.middleware';
+import { requireAdmin } from '../middlewares/admin.middleware';
 import {
   toggleProgress,
   updateProgress,
@@ -17,15 +18,17 @@ import {
   debugActivities
 } from '../controllers/progress.controller';
 
+import { extensionSyncLimiter } from '../middlewares/rateLimiter.middleware';
+
 const router = Router();
 
-// Extension Webhook (unprotected, validates userId internally)
-router.post('/extension-sync', extensionSync);
+// Extension Webhook (now protected via Clerk JWT authentication)
+router.post('/extension-sync', protectRoute, extensionSyncLimiter, extensionSync);
 
-// Backend Fix Route
-router.get('/manual-fix', manualSyncFix);
-router.get('/debug-problem', debugMasterProblem);
-router.get('/debug-activities', debugActivities);
+// Backend Fix Route (Protected - Admin only)
+router.get('/manual-fix', protectRoute, requireAdmin, manualSyncFix);
+router.get('/debug-problem', protectRoute, requireAdmin, debugMasterProblem);
+router.get('/debug-activities', protectRoute, requireAdmin, debugActivities);
 
 router.use(protectRoute);
 

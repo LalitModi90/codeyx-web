@@ -16,6 +16,7 @@ interface ProfileHeaderProps {
   streak: number;
   syncing: boolean;
   onSync: () => void;
+  onDisconnect?: () => void;
   platformName?: string;
   brandColors?: {
     orange: string;
@@ -67,6 +68,7 @@ export default function ProfileHeader({
   streak,
   syncing,
   onSync,
+  onDisconnect,
   platformName = 'LeetCode',
   brandColors = {
     orange: '#FFA116',
@@ -136,6 +138,14 @@ export default function ProfileHeader({
                 <RefreshCw className={`w-2.5 h-2.5 ${syncing ? 'animate-spin' : ''}`} />
                 <span>{syncing ? 'Syncing...' : 'Sync Now'}</span>
               </button>
+              {onDisconnect && (
+                <button 
+                  onClick={onDisconnect}
+                  className="flex items-center gap-1.5 px-2 py-0.5 rounded bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 text-red-500 hover:text-red-400 transition-all text-[9px] font-bold"
+                >
+                  <span>Disconnect</span>
+                </button>
+              )}
             </div>
           </div>
         </div>

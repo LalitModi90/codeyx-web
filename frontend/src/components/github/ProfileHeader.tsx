@@ -18,6 +18,7 @@ interface Props {
   username: string;
   syncing: boolean;
   onSync: () => void;
+  onDisconnect?: () => void;
   lastSyncedTime: string;
 }
 
@@ -29,7 +30,7 @@ const StatBox = ({ label, value, icon: Icon, color }: any) => (
   </div>
 );
 
-export default function GHProfileHeader({ profile, username, syncing, onSync, lastSyncedTime }: Props) {
+export default function GHProfileHeader({ profile, username, syncing, onSync, onDisconnect, lastSyncedTime }: Props) {
   return (
     <motion.header
       initial={{ opacity: 0, y: -12 }}
@@ -101,6 +102,14 @@ export default function GHProfileHeader({ profile, username, syncing, onSync, la
                 <RefreshCw className={`w-3 h-3 ${syncing ? 'animate-spin' : ''}`} />
                 <span>{syncing ? 'Syncing...' : 'Sync Now'}</span>
               </button>
+              {onDisconnect && (
+                <button
+                  onClick={onDisconnect}
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 text-red-400 hover:text-red-300 transition-all text-[9px] font-black uppercase tracking-wider cursor-pointer"
+                >
+                  <span>Disconnect</span>
+                </button>
+              )}
               <span className="text-[9px] text-gray-600 italic">Last synced: {lastSyncedTime}</span>
             </div>
           </div>

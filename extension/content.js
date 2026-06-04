@@ -112,6 +112,40 @@ function observeDOM() {
                 console.log("Codeyx Sync: Auto-connect triggered for", username);
             }
         }, 2000);
+
+        // Inject script to extract Clerk JWT token and post message back to extension context
+        const script = document.createElement('script');
+        script.textContent = `
+            (async () => {
+                const checkClerk = setInterval(async () => {
+                    if (window.Clerk?.session) {
+                        clearInterval(checkClerk);
+                        try {
+                            const token = await window.Clerk.session.getToken();
+                            if (token) {
+                                window.postMessage({ type: 'CODEYX_CLERK_TOKEN', token }, '*');
+                            }
+                        } catch (err) {
+                            console.error('[Codeyx Extension] Error getting token:', err);
+                        }
+                    }
+                }, 1000);
+            })();
+        `;
+        (document.head || document.documentElement).appendChild(script);
+        script.remove();
+
+        // Listen for token message from injected script
+        window.addEventListener('message', (event) => {
+            if (event.source !== window) return;
+            if (event.data && event.data.type === 'CODEYX_CLERK_TOKEN') {
+                chrome.runtime.sendMessage({
+                    type: 'SET_CLERK_TOKEN',
+                    token: event.data.token
+                });
+                console.log("Codeyx Sync: Securely retrieved active Clerk session token.");
+            }
+        });
     }
 }
 

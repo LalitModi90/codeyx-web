@@ -205,6 +205,7 @@ function buildUserEntry(clerkUser: any, userStats: any[], userProfile?: any) {
         winRate: 0, // kept for backwards compat — use bestRating instead
         avatarUrl,
         isVerified: false,
+        isBanned: clerkUser.banned || false,
         hasConnected,
         hasData,
         isPublic,

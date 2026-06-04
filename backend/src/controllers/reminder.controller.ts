@@ -7,7 +7,7 @@ import mongoose from 'mongoose';
 // 1. Create a reminder
 export const createReminder = async (req: Request, res: Response) => {
   try {
-    const userId = (req as any).auth?.userId || req.body.userId;
+    const userId = (req as any).auth?.userId;
     const { contestId, reminderBefore } = req.body;
 
     if (!userId) {
@@ -57,9 +57,13 @@ export const createReminder = async (req: Request, res: Response) => {
 // 2. Get all reminders for a user
 export const getReminders = async (req: Request, res: Response) => {
   try {
-    const userId = req.params.userId || (req as any).auth?.userId;
-    if (!userId) {
-      return res.status(401).json({ success: false, message: 'Unauthorized. User ID required.' });
+    const authUserId = (req as any).auth?.userId;
+    const userId = req.params.userId || authUserId;
+    if (!authUserId) {
+      return res.status(401).json({ success: false, message: 'Unauthorized. Please login.' });
+    }
+    if (userId !== authUserId) {
+      return res.status(403).json({ success: false, message: 'Forbidden: Cannot access other users\' reminders.' });
     }
 
     // Fetch and populate contests
@@ -80,15 +84,19 @@ export const getReminders = async (req: Request, res: Response) => {
 export const deleteReminder = async (req: Request, res: Response) => {
   try {
     const { id } = req.params;
-    const userId = (req as any).auth?.userId || req.body.userId || req.query.userId;
+    const userId = (req as any).auth?.userId;
+
+    if (!userId) {
+      return res.status(401).json({ success: false, message: 'Unauthorized. Please login.' });
+    }
 
     const reminder = await Reminder.findById(id);
     if (!reminder) {
       return res.status(404).json({ success: false, message: 'Reminder not found.' });
     }
 
-    // Enforce authorization if userId is available
-    if (userId && reminder.userId !== userId) {
+    // Enforce authorization
+    if (reminder.userId !== userId) {
       return res.status(403).json({ success: false, message: 'Forbidden. You do not own this reminder.' });
     }
 

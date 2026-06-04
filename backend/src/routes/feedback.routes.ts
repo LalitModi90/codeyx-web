@@ -1,10 +1,12 @@
 import express from 'express';
 import { submitFeedback, getFeedbacks, updateFeedbackStatus } from '../controllers/feedback.controller';
+import { protectRoute } from '../middlewares/clerk.middleware';
+import { requireAdmin } from '../middlewares/admin.middleware';
 
 const router = express.Router();
 
 router.post('/', submitFeedback);
-router.get('/', getFeedbacks);
-router.patch('/:id/status', updateFeedbackStatus);
+router.get('/', protectRoute, requireAdmin, getFeedbacks);
+router.patch('/:id/status', protectRoute, requireAdmin, updateFeedbackStatus);
 
 export default router;

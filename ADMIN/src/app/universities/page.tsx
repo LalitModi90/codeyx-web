@@ -2,8 +2,10 @@
 
 import React, { useState, useEffect } from "react";
 import { Building2, Search, CheckCircle, XCircle, MapPin, Trash2, Edit, RefreshCw, AlertTriangle } from "lucide-react";
+import { useAuth } from "@clerk/nextjs";
 
 export default function UniversitiesPage() {
+  const { getToken } = useAuth();
   const [searchTerm, setSearchTerm] = useState("");
   const [universities, setUniversities] = useState<any[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -36,16 +38,24 @@ export default function UniversitiesPage() {
     if (action === "Delete") {
       if (!confirm("Are you sure you want to delete this university?")) return;
       try {
-        await fetch(`http://localhost:5005/api/universities/${id}`, { method: 'DELETE' });
+        const token = await getToken();
+        await fetch(`http://localhost:5005/api/universities/${id}`, { 
+          method: 'DELETE',
+          headers: { Authorization: `Bearer ${token}` }
+        });
         setUniversities(universities.filter(u => u._id !== id));
       } catch(e) {
         console.error(e);
       }
     } else {
       try {
+        const token = await getToken();
         await fetch(`http://localhost:5005/api/universities/${id}/verify`, { 
           method: 'PATCH', 
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
           body: JSON.stringify({ verified: action === "Approved" })
         });
         setUniversities(universities.map(u => u._id === id ? { ...u, verified: action === "Approved" } : u));
@@ -59,10 +69,14 @@ export default function UniversitiesPage() {
     e.preventDefault();
     if (!formData.name) return alert("Name is required");
     try {
+      const token = await getToken();
       if (editingUni) {
         const res = await fetch(`http://localhost:5005/api/universities/${editingUni._id}`, {
           method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
           body: JSON.stringify(formData)
         });
         const data = await res.json();
@@ -75,7 +89,10 @@ export default function UniversitiesPage() {
       } else {
         const res = await fetch(`http://localhost:5005/api/universities`, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
           body: JSON.stringify(formData)
         });
         const data = await res.json();

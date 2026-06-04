@@ -2,6 +2,10 @@
   "dependencies": {
     "@types/file-saver": "^2.0.7",
     "docx": "^9.7.1",
-    "file-saver": "^2.0.5"
+    "file-saver": "^2.0.5",
+    "next": "^16.2.7"
+  },
+  "overrides": {
+    "minimatch": "^9.0.5"
   }
 }

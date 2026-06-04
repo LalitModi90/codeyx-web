@@ -43,7 +43,10 @@ export default function UserAdminProfilePage() {
       setUser(profileData.data);
 
       // 2. Fetch user's projects
-      const projectsRes = await fetch(`http://localhost:5005/api/projects/${userId}`);
+      const token = await getToken();
+      const projectsRes = await fetch(`http://localhost:5005/api/projects/${userId}`, {
+        headers: { Authorization: `Bearer ${token}` }
+      });
       const projectsData = await projectsRes.json();
       if (projectsData.success) {
         setProjects(projectsData.data || []);
@@ -95,6 +98,37 @@ export default function UserAdminProfilePage() {
     }
   };
 
+  const handleToggleBan = async () => {
+    const currentlyBanned = user?.isBanned || false;
+    // Optimistic UI update
+    setUser({ ...user, isBanned: !currentlyBanned });
+
+    try {
+      const token = await getToken();
+      const res = await fetch("http://localhost:5005/api/admin/ban-user", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${token}`
+        },
+        body: JSON.stringify({
+          targetUserId: userId,
+          action: currentlyBanned ? 'unban' : 'ban'
+        })
+      });
+      const data = await res.json();
+      if (data.success) {
+        showToast(currentlyBanned ? "User restored successfully!" : "User suspended successfully!", "success");
+      } else {
+        setUser({ ...user, isBanned: currentlyBanned });
+        showToast("Failed to update status: " + data.message, "error");
+      }
+    } catch (err) {
+      setUser({ ...user, isBanned: currentlyBanned });
+      showToast("Error updating status", "error");
+    }
+  };
+
   if (isLoading) {
     return (
       <div className="flex flex-col items-center justify-center h-full min-h-[60vh] text-muted-foreground">
@@ -136,11 +170,14 @@ export default function UserAdminProfilePage() {
           >
             <Send size={18} /> Send Notification
           </button>
-          <button className={`flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-colors ${
-            !isBanned 
-              ? 'bg-red-500/10 text-red-600 hover:bg-red-500/20' 
-              : 'bg-emerald-500/10 text-emerald-600 hover:bg-emerald-500/20'
-          }`}>
+          <button 
+            onClick={handleToggleBan}
+            className={`flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-colors ${
+              !isBanned 
+                ? 'bg-red-500/10 text-red-600 hover:bg-red-500/20' 
+                : 'bg-emerald-500/10 text-emerald-600 hover:bg-emerald-500/20'
+            }`}
+          >
             {!isBanned ? <ShieldBan size={18} /> : <ShieldCheck size={18} />}
             {!isBanned ? 'Suspend Account' : 'Restore Account'}
           </button>
