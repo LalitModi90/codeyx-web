@@ -31,3 +31,11 @@ export const aggregationLimiter = rateLimit({
   legacyHeaders: false,
   message: { success: false, message: 'Too many profile aggregation requests. Please try again later.' }
 });
+
+export const feedbackLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000, // 1 hour window
+  max: 5, // max 5 feedback submissions per hour
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { success: false, message: 'Too many feedback submissions. Please try again later.' }
+});

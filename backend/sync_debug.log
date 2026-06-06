@@ -916,3 +916,14 @@ Stack: MongoServerError: E11000 duplicate key error collection: codeyx.users ind
 2026-06-06T04:41:04.152Z - 🔄 Synchronizing User collection usernames to match Profile collection usernames...
 2026-06-06T04:41:04.939Z - ✅ Successfully matched 0 User usernames with their Profile usernames.
 2026-06-06T04:41:08.430Z - [University Seed] Seeding complete. Added: 0, Skipped: 128. Total universities in database: 176
+2026-06-06T04:49:01.668Z - 🔄 Starting Clerk to MongoDB sync...
+2026-06-06T04:49:02.566Z - Clerk API result type: object, isArray: false
+2026-06-06T04:49:02.566Z - Resolved clerkUsers count: 22
+2026-06-06T04:49:04.003Z - ✅ Clerk sync complete: imported 0 missing users to MongoDB.
+2026-06-06T04:49:04.080Z - 🔄 Starting profile username synchronization migration...
+2026-06-06T04:49:04.111Z - [Debug Profile] Profile for user_3EeqDtUU9MIiq7YlAQILLfhZ6OV: {"socialLinks":{"github":"","instagram":"","linkedin":"","twitter":"","website":""},"publicSettings":{"isPublic":true,"showProjects":true,"showSkills":true},"_id":"6a2106abdb7b365cbc78af5a","userId":"user_3EeqDtUU9MIiq7YlAQILLfhZ6OV","__v":0,"about":"","bannerUrl":"","bio":"","branch":"","college":"","courses":[],"createdAt":"2026-06-04T05:01:31.353Z","degree":"","email":"anony5323@gmail.com","jobRole":"","location":"","name":"Anony Hhj","portfolio":"","skills":[],"updatedAt":"2026-06-04T15:46:32.646Z","username":"anony5323_386865","year":""}
+2026-06-06T04:49:04.144Z - Found 0 profiles with missing username.
+2026-06-06T04:49:04.144Z - ✅ Successfully synced 0 profiles with usernames.
+2026-06-06T04:49:04.145Z - 🔄 Synchronizing User collection usernames to match Profile collection usernames...
+2026-06-06T04:49:05.003Z - ✅ Successfully matched 0 User usernames with their Profile usernames.
+2026-06-06T04:49:08.612Z - [University Seed] Seeding complete. Added: 0, Skipped: 128. Total universities in database: 176

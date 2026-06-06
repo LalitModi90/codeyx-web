@@ -127,11 +127,13 @@ app.use(
     contentSecurityPolicy: {
       directives: {
         defaultSrc: ["'self'"],
-        scriptSrc: ["'self'", "'unsafe-inline'", "'unsafe-eval'", "https://cdnjs.cloudflare.com"],
+        scriptSrc: ["'self'", "'unsafe-inline'", "https://cdnjs.cloudflare.com"],
         styleSrc: ["'self'", "'unsafe-inline'", "https://cdnjs.cloudflare.com", "https://fonts.googleapis.com"],
         imgSrc: ["'self'", "data:", "blob:", "https://validator.swagger.io"],
         fontSrc: ["'self'", "https://fonts.gstatic.com"],
         connectSrc: ["'self'"],
+        frameAncestors: ["'none'"],
+        upgradeInsecureRequests: [],
       },
     },
     hidePoweredBy: true,
@@ -159,11 +161,9 @@ app.use(cors({
     allowedOrigins.push('https://codeyx-web.vercel.app');
 
     const isLocal = origin.startsWith('http://localhost') || origin.startsWith('http://127.0.0.1');
-    const isExtension = origin.startsWith('chrome-extension://');
 
     if (
       (isLocal && process.env.NODE_ENV !== 'production') ||
-      isExtension ||
       allowedOrigins.includes(origin)
     ) {
       return callback(null, true);

@@ -8,6 +8,7 @@ import { getSocketIo } from '../socket';
 import { redisClient } from '../config/redis.config';
 import { FallbackManager } from '../services/fallbackManager';
 import { uploadBase64ToCloudinary } from '../utils/cloudinary';
+import sanitizeHtml from 'sanitize-html';
 
 /**
  * Automatically import and sync repositories as projects for a user.
@@ -321,9 +322,14 @@ export const deleteProject = async (req: Request, res: Response) => {
 export const getPublicPortfolio = async (req: Request, res: Response) => {
   try {
     const { username } = req.params;
+    const exactUsername = String(username || '').trim();
 
-    // First try to find by Codeyx Profile username
-    let profile = await Profile.findOne({ username: { $regex: new RegExp(`^${username}$`, 'i') } });
+    const isValid = /^user_[A-Za-z0-9]+$/.test(exactUsername) || /^[a-zA-Z0-9_]{3,50}$/.test(exactUsername);
+    if (!isValid) {
+      return res.status(400).json({ success: false, message: 'Invalid portfolio identifier' });
+    }
+
+    let profile = await Profile.findOne({ username: exactUsername }).collation({ locale: 'en', strength: 2 });
     let userId = profile?.userId;
     let githubStatsDoc = null;
 
@@ -333,8 +339,8 @@ export const getPublicPortfolio = async (req: Request, res: Response) => {
       // Fallback: search by GitHub username (legacy routing)
       githubStatsDoc = await PlatformStats.findOne({
         platform: 'github',
-        username: { $regex: new RegExp(`^${username}$`, 'i') }
-      });
+        username: exactUsername
+      }).collation({ locale: 'en', strength: 2 });
       if (!githubStatsDoc) {
         return res.status(404).json({ success: false, message: 'Developer portfolio not found.' });
       }
@@ -509,11 +515,20 @@ export const addProjectRating = async (req: Request, res: Response) => {
   try {
     const userId = (req as any).auth?.userId;
     const { projectId } = req.params;
-    const { rating, comment, username, userAvatar } = req.body;
+    const { rating, comment } = req.body;
 
     if (!userId) {
       return res.status(401).json({ success: false, message: 'Unauthorized' });
     }
+
+    // Prevent Spoofing: Fetch authoritative user data
+    const raterUser = await User.findOne({ clerkUserId: userId }).lean();
+    const raterProfile = await Profile.findOne({ userId }).lean();
+    const finalUsername = raterProfile?.username || raterUser?.username || raterUser?.firstName || 'Anonymous';
+    const finalAvatar = raterUser?.avatarUrl || '';
+
+    // Prevent Stored XSS
+    const sanitizedComment = comment ? sanitizeHtml(comment, { allowedTags: [], allowedAttributes: {} }) : '';
 
     if (!rating || rating < 1 || rating > 5) {
       return res.status(400).json({ success: false, message: 'Rating must be between 1 and 5' });
@@ -539,18 +554,18 @@ export const addProjectRating = async (req: Request, res: Response) => {
     if (existingIndex > -1) {
       // Update existing rating
       project.ratings[existingIndex].rating = rating;
-      project.ratings[existingIndex].comment = comment || '';
-      project.ratings[existingIndex].username = username || 'Anonymous';
-      project.ratings[existingIndex].userAvatar = userAvatar || '';
+      project.ratings[existingIndex].comment = sanitizedComment;
+      project.ratings[existingIndex].username = finalUsername;
+      project.ratings[existingIndex].userAvatar = finalAvatar;
       project.ratings[existingIndex].createdAt = new Date();
     } else {
       // Add new rating
       project.ratings.push({
         userId,
-        username: username || 'Anonymous',
-        userAvatar: userAvatar || '',
+        username: finalUsername,
+        userAvatar: finalAvatar,
         rating,
-        comment: comment || '',
+        comment: sanitizedComment,
         createdAt: new Date()
       } as any);
     }

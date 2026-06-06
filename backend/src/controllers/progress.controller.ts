@@ -795,26 +795,26 @@ export const extensionSync = async (req: Request, res: Response) => {
       return res.status(404).json({ success: false, message: 'User not found' });
     }
 
-    // Make search extremely robust for DSA sheets (handle hyphens vs spaces, GeeksForGeeks links, etc)
+    // Exact match instead of regex to prevent DoS and Injection
     const titleSlug = slug.replace(/-/g, ' '); // e.g. "fruit into baskets"
-    const regexTitle = new RegExp(titleSlug, 'i');
     
+    // Instead of regex, we perform exact matches across potential link fields or title keys.
+    // If case-insensitivity is strictly required, collation should be used at the schema level or query level.
     const masterProblem = await MasterProblem.findOne({
       $or: [
         { titleKey: slug },
-        { titleKey: { $regex: slug, $options: 'i' } },
-        { title: { $regex: regexTitle } },
-        { link: { $regex: slug, $options: 'i' } },
-        { 'links.leetcode': { $regex: slug, $options: 'i' } },
-        { 'links.geeksforgeeks': { $regex: slug, $options: 'i' } },
-        { 'links.gfg': { $regex: slug, $options: 'i' } },
-        { 'links.codingninjas': { $regex: slug, $options: 'i' } },
-        { 'links.codeforces': { $regex: slug, $options: 'i' } },
-        { 'links.codechef': { $regex: slug, $options: 'i' } },
-        { 'links.hackerrank': { $regex: slug, $options: 'i' } },
-        { 'links.interviewbit': { $regex: slug, $options: 'i' } }
+        { title: titleSlug },
+        { link: slug },
+        { 'links.leetcode': slug },
+        { 'links.geeksforgeeks': slug },
+        { 'links.gfg': slug },
+        { 'links.codingninjas': slug },
+        { 'links.codeforces': slug },
+        { 'links.codechef': slug },
+        { 'links.hackerrank': slug },
+        { 'links.interviewbit': slug }
       ]
-    });
+    }).collation({ locale: 'en', strength: 2 });
     
     // 1. Check if they have ever solved this specific problem on THIS specific platform
     const activityTitle = masterProblem 

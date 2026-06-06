@@ -1,6 +1,7 @@
 import { Request, Response } from 'express';
 import { Feedback } from '../models/Feedback';
 import nodemailer from 'nodemailer';
+import sanitizeHtml from 'sanitize-html';
 
 export const submitFeedback = async (req: Request, res: Response) => {
   console.log('[Feedback] Incoming submission:', req.body);
@@ -13,12 +14,16 @@ export const submitFeedback = async (req: Request, res: Response) => {
     }
 
     const title = message.split(' ').slice(0, 5).join(' ') + (message.length > 30 ? '...' : '');
+    
+    // Sanitize to prevent stored XSS
+    const sanitizedMessage = sanitizeHtml(message, { allowedTags: [], allowedAttributes: {} });
+    const sanitizedTitle = sanitizeHtml(title, { allowedTags: [], allowedAttributes: {} });
 
     const feedback = await Feedback.create({
       userId,
       email,
-      suggestion: message,
-      title
+      suggestion: sanitizedMessage,
+      title: sanitizedTitle
     });
 
     try {

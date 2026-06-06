@@ -1,6 +1,7 @@
 import { Request, Response } from 'express';
 import { Suggestion } from '../models/suggestion.model';
 import { normalizeUniversityName } from './university.controller';
+import sanitizeHtml from 'sanitize-html';
 
 export const addCustomSuggestion = async (req: Request, res: Response) => {
   try {
@@ -15,16 +16,18 @@ export const addCustomSuggestion = async (req: Request, res: Response) => {
       return res.status(400).json({ success: false, message: 'Category and name are required' });
     }
 
-    const normalizedName = normalizeUniversityName(name);
+    const sanitizedCategory = sanitizeHtml(category, { allowedTags: [], allowedAttributes: {} });
+    const sanitizedName = sanitizeHtml(name, { allowedTags: [], allowedAttributes: {} });
+    const normalizedName = normalizeUniversityName(sanitizedName);
 
-    const existing = await Suggestion.findOne({ category, normalizedName });
+    const existing = await Suggestion.findOne({ category: sanitizedCategory, normalizedName });
     if (existing) {
       return res.status(409).json({ success: false, message: 'Suggestion already exists', data: existing });
     }
 
     const suggestion = await Suggestion.create({
-      category,
-      name,
+      category: sanitizedCategory,
+      name: sanitizedName,
       normalizedName,
       verified: false,
       createdBy: userId

@@ -50,12 +50,12 @@ export const updateProfile = async (req: Request, res: Response) => {
       }
     }
     
-    // Enforce username uniqueness if username is being updated
     if (updatedData.username) {
+      const exactUsername = String(updatedData.username);
       const existing = await Profile.findOne({ 
-        username: { $regex: new RegExp(`^${updatedData.username}$`, 'i') }, 
-        userId: { $ne: userId } 
-      });
+        username: exactUsername, 
+        userId: { $ne: String(userId) } 
+      }).collation({ locale: 'en', strength: 2 });
       if (existing) {
         return res.status(400).json({ success: false, message: 'Username is already taken' });
       }
@@ -102,19 +102,29 @@ export const updateProfile = async (req: Request, res: Response) => {
 
 export const getProfile = async (req: Request, res: Response) => {
   try {
-    const userId = req.params.userId as string;
+    const identifier = String(req.params.identifier || "").trim();
+
+    const isValidClerkId = /^user_[A-Za-z0-9]+$/.test(identifier);
+    const isValidUsername = /^[a-zA-Z0-9_]{3,50}$/.test(identifier);
+
+    if (!isValidClerkId && !isValidUsername) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid profile identifier",
+      });
+    }
     
     // Check Cache First
     let profileData: any = null;
-    const cached = await redisClient.get(`profile:${userId}`);
+    const cached = await redisClient.get(`profile:${identifier}`);
     if (cached) {
       profileData = JSON.parse(cached);
     } else {
       let profile;
-      if (typeof userId === 'string' && userId.startsWith('user_')) {
-        profile = await Profile.findOne({ userId });
+      if (identifier.startsWith('user_')) {
+        profile = await Profile.findOne({ userId: identifier });
       } else {
-        profile = await Profile.findOne({ username: { $regex: new RegExp(`^${userId}$`, 'i') } });
+        profile = await Profile.findOne({ username: identifier }).collation({ locale: 'en', strength: 2 });
       }
       
       if (profile) {
@@ -130,12 +140,12 @@ export const getProfile = async (req: Request, res: Response) => {
           profileData.emailVerified = userRec.emailVerified || false;
         }
 
-        await redisClient.set(`profile:${userId}`, JSON.stringify(profileData), 'EX', 3600); // 1 hour TTL
+        await redisClient.set(`profile:${identifier}`, JSON.stringify(profileData), 'EX', 3600); // 1 hour TTL
       }
     }
 
     if (!profileData || Object.keys(profileData).length === 0) {
-      return res.status(200).json(new ApiResponse(200, {}, 'Fetched profile'));
+      return res.status(404).json({ success: false, message: 'Profile not found' });
     }
 
     // Determine ownership or admin status
@@ -177,7 +187,12 @@ export const checkUsername = async (req: Request, res: Response) => {
       return res.status(400).json({ available: false, error: 'Invalid username' });
     }
 
-    const existing = await Profile.findOne({ username: { $regex: new RegExp(`^${username}$`, 'i') } }).lean();
+    const exactUsername = String(username).trim();
+    if (!/^[a-zA-Z0-9_]{3,50}$/.test(exactUsername)) {
+      return res.status(400).json({ available: false, error: 'Invalid username format' });
+    }
+
+    const existing = await Profile.findOne({ username: exactUsername }).collation({ locale: 'en', strength: 2 }).lean();
     
     if (existing) {
       // Generate suggestion candidates
@@ -194,8 +209,8 @@ export const checkUsername = async (req: Request, res: Response) => {
 
       // Check all candidates against DB to guarantee uniqueness
       const existingProfiles = await Profile.find({
-        username: { $in: candidates.map(c => new RegExp(`^${c}$`, 'i')) }
-      }).select('username').lean();
+        username: { $in: candidates }
+      }).collation({ locale: 'en', strength: 2 }).select('username').lean();
 
       const takenUsernames = new Set(existingProfiles.map(p => p.username?.toLowerCase()));
       

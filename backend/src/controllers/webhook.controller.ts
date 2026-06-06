@@ -78,7 +78,8 @@ export const clerkWebhookHandler = async (req: Request, res: Response) => {
       while (!isUnique && attempts < 10) {
         const randomDigits = Math.floor(Math.random() * 900000) + 100000;
         newUsername = `${baseName}_${randomDigits}`;
-        const existing = await Profile.findOne({ username: { $regex: new RegExp(`^${newUsername}$`, 'i') } });
+        const exactUsername = String(newUsername);
+        const existing = await Profile.findOne({ username: exactUsername }).collation({ locale: 'en', strength: 2 });
         if (!existing) isUnique = true;
         attempts++;
       }
