@@ -304,7 +304,7 @@ export default function CodeyxDashboard() {
 
   // Fixed data paths: interceptor returns response.data → ApiResponse → .data = PlatformStats
   const lcData = leetcodeRes?.data;
-  const lcTotalSolved = lcData?.totalSolved || 0;
+  const lcTotalSolved = lcData?.stats?.totalSolved || lcData?.totalSolved || 0;
   const lcRating = lcData?.rating || 0;
   const lcEasy = lcData?.stats?.easy || 0;
   const lcMedium = lcData?.stats?.medium || 0;

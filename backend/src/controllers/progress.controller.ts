@@ -861,11 +861,6 @@ export const extensionSync = async (req: Request, res: Response) => {
         { $set: { username: userId, totalSolved: trueSolvedCount }, $setOnInsert: { stats: {}, rating: 0 } },
         { upsert: true }
     );
-    await PlatformStats.findOneAndUpdate(
-        { userId, platform: platform } as any,
-        { $set: { username: userId, totalSolved: trueSolvedCount }, $setOnInsert: { stats: {}, rating: 0 } },
-        { upsert: true }
-    );
 
     return res.status(200).json({ success: true, message: 'Synced successfully' });
   } catch (error: any) {
@@ -884,11 +879,6 @@ export const manualSyncFix = async (req: Request, res: Response) => {
     
     await PlatformStats.findOneAndUpdate(
         { userId, platform: 'codeyx' },
-        { $set: { totalSolved: codeyxActivityCount, username: userId } },
-        { upsert: true }
-    );
-    await PlatformStats.findOneAndUpdate(
-        { userId, platform: 'leetcode' },
         { $set: { totalSolved: codeyxActivityCount, username: userId } },
         { upsert: true }
     );

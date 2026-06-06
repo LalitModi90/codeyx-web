@@ -2,11 +2,6 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
 import { motion } from 'framer-motion';
-import { 
-  Trophy, Home, FileCode2, LineChart, 
-  ClipboardList, RefreshCw, Sparkles, Hash, Cpu, ArrowRight
-} from 'lucide-react';
-
 import { useUser } from '@clerk/nextjs';
 import { platformService } from '@/services/platform.service';
 import TopNavbar from '../../../../components/shared/TopNavbar';
@@ -18,11 +13,16 @@ import ProblemsAnalytics from '../../../../components/codeforces/ProblemsAnalyti
 import TagsMastery from '../../../../components/codeforces/TagsMastery';
 import TopicMastery from '../../../../components/codechef/TopicMastery';
 import SubmissionTable from '../../../../components/codeforces/SubmissionTable';
-import ActivityHeatmap from '../../../../components/codeforces/ActivityHeatmap';
+import ActivityHeatmap from '../../../../components/dashboard/ActivityHeatmap';
 import ContestHistoryTimeline from '../../../../components/codeforces/ContestHistoryTimeline';
 import LanguageAnalytics from '../../../../components/codeforces/LanguageAnalytics';
 import RankAchievements from '../../../../components/codeforces/RankAchievements';
 import AIInsights from '../../../../components/codeforces/AIInsights';
+
+import { 
+  Trophy, Home, FileCode2, LineChart, 
+  ClipboardList, RefreshCw, Sparkles, Hash, Cpu, ArrowRight, Activity
+} from 'lucide-react';
 
 export default function CodeforcesPage() {
   const { user } = useUser();
@@ -312,7 +312,7 @@ export default function CodeforcesPage() {
               rating={userInfo.rating || 0}
               maxRating={userInfo.maxRating || 0}
               contestsCount={ratingProgressHistory.length}
-              solvedCount={cfData?.totalSolved || 0}
+              solvedCount={cfData?.stats?.totalSolved || cfData?.totalSolved || 0}
               syncing={syncing}
               onSync={handleSync}
               lastSyncedTime={lastSyncedTime}
@@ -384,11 +384,35 @@ export default function CodeforcesPage() {
                       maxRating={userInfo.maxRating || 0}
                     />
 
-                    <ActivityHeatmap 
-                      activityData={heatmapData}
-                      streak={streakDays}
-                      activeDaysCount={heatmapData.length}
-                    />
+                    <div className={`${brandColors.card} border border-white/5 rounded-[24px] p-6 shadow-xl`}>
+                      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                        <div className="flex-1">
+                          <div className="flex items-center gap-2 mb-1">
+                            <Activity size={16} className="text-[#4DA3FF]" />
+                            <h3 className="font-bold text-sm text-white">Coding Activity</h3>
+                            <span className="text-[10px] text-gray-500 ml-2">Keep the streak alive!</span>
+                          </div>
+                          <div className="mt-4 opacity-90 hover:opacity-100 transition-opacity">
+                            <ActivityHeatmap 
+                              activityData={heatmapData}
+                              theme="dark"
+                              platformName="Codeforces"
+                            />
+                          </div>
+                        </div>
+
+                        <div className="flex md:flex-col gap-6 md:w-32 shrink-0">
+                          <div>
+                            <p className="text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-1">Longest Streak</p>
+                            <p className="text-xl font-black text-[#4DA3FF]">{streakDays} <span className="text-[10px] font-bold">days</span></p>
+                          </div>
+                          <div>
+                            <p className="text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-1">Total Active Days</p>
+                            <p className="text-xl font-black text-[#4DA3FF]">{heatmapData.length} <span className="text-[10px] font-bold">days</span></p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
                   </motion.div>
                 )}
 
@@ -421,7 +445,7 @@ export default function CodeforcesPage() {
                     <TopicMastery topics={cfData?.stats?.metadata?.topics || []} />
 
                     <ProblemsAnalytics 
-                      solvedCount={cfData?.totalSolved || 0}
+                      solvedCount={cfData?.stats?.totalSolved || cfData?.totalSolved || 0}
                       easyCount={solvedProblemsList.filter((p: any) => p.rating < 1200).length}
                       mediumCount={solvedProblemsList.filter((p: any) => p.rating >= 1200 && p.rating < 1600).length}
                       hardCount={solvedProblemsList.filter((p: any) => p.rating >= 1600 && p.rating < 2000).length}

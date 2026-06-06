@@ -2,10 +2,12 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import ActivityHeatmap from '@/components/dashboard/ActivityHeatmap';
+
 import { 
   Trophy, Award, Home, FileCode2, RefreshCw, Search, 
   Sparkles, ShieldCheck, Terminal, Server, Code, CheckCircle,
-  Menu, ChevronLeft, ChevronRight, BadgeCheck, BrainCircuit, Target, Globe
+  Menu, ChevronLeft, ChevronRight, BadgeCheck, BrainCircuit, Target, Globe, Activity
 } from 'lucide-react';
 import { useUser } from '@clerk/nextjs';
 import { platformService } from '@/services/platform.service';
@@ -22,7 +24,6 @@ import LanguageAnalytics from '@/components/hackerrank/LanguageAnalytics';
 import BadgesSection from '@/components/hackerrank/BadgesSection';
 import ActivityFeed from '@/components/hackerrank/ActivityFeed';
 import AIInsights from '@/components/hackerrank/AIInsights';
-import ActivityHeatmap from '@/components/hackerrank/ActivityHeatmap';
 
 export default function HackerRankPage() {
   const { user } = useUser();
@@ -208,7 +209,7 @@ export default function HackerRankPage() {
     accent: '#39FF14',
   };
 
-  const totalSolved = hrData?.totalSolved || 0;
+  const totalSolved = hrData?.stats?.totalSolved || hrData?.totalSolved || 0;
   const globalRankVal = hrData?.rating || 0;
 
   return (
@@ -373,11 +374,35 @@ export default function HackerRankPage() {
                       <LeaderboardStats globalRank={globalRankVal} />
 
                       {/* Dynamic HackerRank Heatmap */}
-                      <ActivityHeatmap 
-                        heatmap={hrData?.stats?.metadata?.extra?.heatmap || []}
-                        streak={totalSolved > 0 ? 12 : 0}
-                        totalSolved={totalSolved}
-                      />
+                      <div className={`${brandColors.card} border border-white/5 rounded-[24px] p-6 shadow-xl`}>
+                        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                          <div className="flex-1">
+                            <div className="flex items-center gap-2 mb-1">
+                              <Activity size={16} className="text-[#00EA64]" />
+                              <h3 className="font-bold text-sm text-white">Coding Activity</h3>
+                              <span className="text-[10px] text-gray-500 ml-2">Keep the streak alive!</span>
+                            </div>
+                            <div className="mt-4 opacity-90 hover:opacity-100 transition-opacity">
+                              <ActivityHeatmap 
+                                activityData={hrData?.stats?.metadata?.extra?.heatmap || []}
+                                theme="dark"
+                                platformName="HackerRank"
+                              />
+                            </div>
+                          </div>
+
+                          <div className="flex md:flex-col gap-6 md:w-32 shrink-0">
+                            <div>
+                              <p className="text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-1">Longest Streak</p>
+                              <p className="text-xl font-black text-[#00EA64]">{totalSolved > 0 ? 12 : 0} <span className="text-[10px] font-bold">days</span></p>
+                            </div>
+                            <div>
+                              <p className="text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-1">Total Active Days</p>
+                              <p className="text-xl font-black text-[#00EA64]">{(hrData?.stats?.metadata?.extra?.heatmap || []).length} <span className="text-[10px] font-bold">days</span></p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
 
                       {/* Splitting Feed and Insights */}
                       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">

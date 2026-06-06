@@ -1,711 +1,11 @@
 [
   {
-    "_id": "6a194d0cdb7b365cbc78524b",
-    "platform": "leetcode",
-    "userId": "user_3EOG2Gt8xauudBD5yxKSHpz381G",
-    "__v": 0,
-    "createdAt": "2026-05-29T08:23:40.091Z",
-    "lastSyncedAt": "2026-05-30T12:00:05.967Z",
-    "rating": 1469,
-    "stats": {
-      "username": "mTQb0YqjQb",
-      "totalSolved": 182,
-      "rating": 1469,
-      "stars": 0,
-      "globalRank": "Global Rank: 868762",
-      "contests": [
-        {
-          "contestName": "Biweekly Contest 181",
-          "rating": 1487,
-          "rank": 8310,
-          "ratingChange": 0
-        },
-        {
-          "contestName": "Weekly Contest 502",
-          "rating": 1469,
-          "rank": 14668,
-          "ratingChange": 0
-        }
-      ],
-      "followers": 0,
-      "badges": [
-        "50 Days Badge 2026"
-      ],
-      "streak": 0,
-      "topics": [
-        {
-          "tagName": "Data Stream",
-          "problemsSolved": 3,
-          "count": 3,
-          "name": "Data Stream",
-          "category": "Advanced"
-        },
-        {
-          "tagName": "Backtracking",
-          "problemsSolved": 19,
-          "count": 19,
-          "name": "Backtracking",
-          "category": "Advanced"
-        },
-        {
-          "tagName": "Quickselect",
-          "problemsSolved": 2,
-          "count": 2,
-          "name": "Quickselect",
-          "category": "Advanced"
-        },
-        {
-          "tagName": "Dynamic Programming",
-          "problemsSolved": 9,
-          "count": 9,
-          "name": "Dynamic Programming",
-          "category": "Advanced"
-        },
-        {
-          "tagName": "Divide and Conquer",
-          "problemsSolved": 6,
-          "count": 6,
-          "name": "Divide and Conquer",
-          "category": "Advanced"
-        },
-        {
-          "tagName": "Trie",
-          "problemsSolved": 2,
-          "count": 2,
-          "name": "Trie",
-          "category": "Advanced"
-        },
-        {
-          "tagName": "Binary Indexed Tree",
-          "problemsSolved": 1,
-          "count": 1,
-          "name": "Binary Indexed Tree",
-          "category": "Advanced"
-        },
-        {
-          "tagName": "Segment Tree",
-          "problemsSolved": 1,
-          "count": 1,
-          "name": "Segment Tree",
-          "category": "Advanced"
-        },
-        {
-          "tagName": "Monotonic Stack",
-          "problemsSolved": 14,
-          "count": 14,
-          "name": "Monotonic Stack",
-          "category": "Advanced"
-        },
-        {
-          "tagName": "Tree",
-          "problemsSolved": 20,
-          "count": 20,
-          "name": "Tree",
-          "category": "Intermediate"
-        },
-        {
-          "tagName": "Binary Tree",
-          "problemsSolved": 20,
-          "count": 20,
-          "name": "Binary Tree",
-          "category": "Intermediate"
-        },
-        {
-          "tagName": "Hash Table",
-          "problemsSolved": 29,
-          "count": 29,
-          "name": "Hash Table",
-          "category": "Intermediate"
-        },
-        {
-          "tagName": "Ordered Set",
-          "problemsSolved": 1,
-          "count": 1,
-          "name": "Ordered Set",
-          "category": "Intermediate"
-        },
-        {
-          "tagName": "Greedy",
-          "problemsSolved": 10,
-          "count": 10,
-          "name": "Greedy",
-          "category": "Intermediate"
-        },
-        {
-          "tagName": "Binary Search",
-          "problemsSolved": 9,
-          "count": 9,
-          "name": "Binary Search",
-          "category": "Intermediate"
-        },
-        {
-          "tagName": "Depth-First Search",
-          "problemsSolved": 18,
-          "count": 18,
-          "name": "Depth-First Search",
-          "category": "Intermediate"
-        },
-        {
-          "tagName": "Breadth-First Search",
-          "problemsSolved": 10,
-          "count": 10,
-          "name": "Breadth-First Search",
-          "category": "Intermediate"
-        },
-        {
-          "tagName": "Recursion",
-          "problemsSolved": 16,
-          "count": 16,
-          "name": "Recursion",
-          "category": "Intermediate"
-        },
-        {
-          "tagName": "Sliding Window",
-          "problemsSolved": 10,
-          "count": 10,
-          "name": "Sliding Window",
-          "category": "Intermediate"
-        },
-        {
-          "tagName": "Bit Manipulation",
-          "problemsSolved": 26,
-          "count": 26,
-          "name": "Bit Manipulation",
-          "category": "Intermediate"
-        },
-        {
-          "tagName": "Math",
-          "problemsSolved": 31,
-          "count": 31,
-          "name": "Math",
-          "category": "Intermediate"
-        },
-        {
-          "tagName": "Design",
-          "problemsSolved": 8,
-          "count": 8,
-          "name": "Design",
-          "category": "Intermediate"
-        },
-        {
-          "tagName": "Brainteaser",
-          "problemsSolved": 1,
-          "count": 1,
-          "name": "Brainteaser",
-          "category": "Intermediate"
-        },
-        {
-          "tagName": "Array",
-          "problemsSolved": 86,
-          "count": 86,
-          "name": "Array",
-          "category": "Fundamental"
-        },
-        {
-          "tagName": "Matrix",
-          "problemsSolved": 14,
-          "count": 14,
-          "name": "Matrix",
-          "category": "Fundamental"
-        },
-        {
-          "tagName": "String",
-          "problemsSolved": 37,
-          "count": 37,
-          "name": "String",
-          "category": "Fundamental"
-        },
-        {
-          "tagName": "Simulation",
-          "problemsSolved": 19,
-          "count": 19,
-          "name": "Simulation",
-          "category": "Fundamental"
-        },
-        {
-          "tagName": "Enumeration",
-          "problemsSolved": 4,
-          "count": 4,
-          "name": "Enumeration",
-          "category": "Fundamental"
-        },
-        {
-          "tagName": "Sorting",
-          "problemsSolved": 23,
-          "count": 23,
-          "name": "Sorting",
-          "category": "Fundamental"
-        },
-        {
-          "tagName": "Stack",
-          "problemsSolved": 39,
-          "count": 39,
-          "name": "Stack",
-          "category": "Fundamental"
-        },
-        {
-          "tagName": "Queue",
-          "problemsSolved": 3,
-          "count": 3,
-          "name": "Queue",
-          "category": "Fundamental"
-        },
-        {
-          "tagName": "Linked List",
-          "problemsSolved": 15,
-          "count": 15,
-          "name": "Linked List",
-          "category": "Fundamental"
-        },
-        {
-          "tagName": "Two Pointers",
-          "problemsSolved": 19,
-          "count": 19,
-          "name": "Two Pointers",
-          "category": "Fundamental"
-        }
-      ],
-      "submissions": [
-        {
-          "name": "Two Sum",
-          "date": "5/30/2026, 9:50:31 AM",
-          "status": "Accepted",
-          "language": "java",
-          "memory": "Unknown",
-          "runtime": "Unknown",
-          "difficulty": "Unknown"
-        },
-        {
-          "name": "Two Sum",
-          "date": "5/30/2026, 9:48:02 AM",
-          "status": "Accepted",
-          "language": "java",
-          "memory": "Unknown",
-          "runtime": "Unknown",
-          "difficulty": "Unknown"
-        },
-        {
-          "name": "Two Sum",
-          "date": "5/30/2026, 9:45:21 AM",
-          "status": "Accepted",
-          "language": "java",
-          "memory": "Unknown",
-          "runtime": "Unknown",
-          "difficulty": "Unknown"
-        },
-        {
-          "name": "Two Sum",
-          "date": "5/30/2026, 9:44:33 AM",
-          "status": "Accepted",
-          "language": "java",
-          "memory": "Unknown",
-          "runtime": "Unknown",
-          "difficulty": "Unknown"
-        },
-        {
-          "name": "Two Sum",
-          "date": "5/30/2026, 9:43:41 AM",
-          "status": "Accepted",
-          "language": "java",
-          "memory": "Unknown",
-          "runtime": "Unknown",
-          "difficulty": "Unknown"
-        },
-        {
-          "name": "Two Sum",
-          "date": "5/30/2026, 9:42:25 AM",
-          "status": "Accepted",
-          "language": "java",
-          "memory": "Unknown",
-          "runtime": "Unknown",
-          "difficulty": "Unknown"
-        },
-        {
-          "name": "Two Sum",
-          "date": "5/30/2026, 9:39:54 AM",
-          "status": "Accepted",
-          "language": "java",
-          "memory": "Unknown",
-          "runtime": "Unknown",
-          "difficulty": "Unknown"
-        },
-        {
-          "name": "Two Sum",
-          "date": "5/30/2026, 9:35:45 AM",
-          "status": "Accepted",
-          "language": "java",
-          "memory": "Unknown",
-          "runtime": "Unknown",
-          "difficulty": "Unknown"
-        },
-        {
-          "name": "Two Sum",
-          "date": "5/30/2026, 6:51:54 AM",
-          "status": "Accepted",
-          "language": "java",
-          "memory": "Unknown",
-          "runtime": "Unknown",
-          "difficulty": "Unknown"
-        },
-        {
-          "name": "Two Sum",
-          "date": "5/30/2026, 6:49:12 AM",
-          "status": "Accepted",
-          "language": "java",
-          "memory": "Unknown",
-          "runtime": "Unknown",
-          "difficulty": "Unknown"
-        },
-        {
-          "name": "Two Sum",
-          "date": "5/30/2026, 6:47:25 AM",
-          "status": "Accepted",
-          "language": "java",
-          "memory": "Unknown",
-          "runtime": "Unknown",
-          "difficulty": "Unknown"
-        },
-        {
-          "name": "Two Sum",
-          "date": "5/30/2026, 6:45:29 AM",
-          "status": "Accepted",
-          "language": "java",
-          "memory": "Unknown",
-          "runtime": "Unknown",
-          "difficulty": "Unknown"
-        },
-        {
-          "name": "Two Sum",
-          "date": "5/30/2026, 6:43:54 AM",
-          "status": "Accepted",
-          "language": "java",
-          "memory": "Unknown",
-          "runtime": "Unknown",
-          "difficulty": "Unknown"
-        },
-        {
-          "name": "Two Sum",
-          "date": "5/30/2026, 6:38:13 AM",
-          "status": "Accepted",
-          "language": "java",
-          "memory": "Unknown",
-          "runtime": "Unknown",
-          "difficulty": "Unknown"
-        },
-        {
-          "name": "Two Sum",
-          "date": "5/30/2026, 6:35:53 AM",
-          "status": "Wrong Answer",
-          "language": "java",
-          "memory": "Unknown",
-          "runtime": "Unknown",
-          "difficulty": "Unknown"
-        }
-      ],
-      "languages": [],
-      "reputation": 0,
-      "extra": {
-        "easy": 81,
-        "medium": 86,
-        "hard": 15,
-        "globalRanking": 868762,
-        "avatar": "",
-        "heatmap": [
-          {
-            "date": "2026-02-27",
-            "count": 2
-          },
-          {
-            "date": "2026-03-25",
-            "count": 4
-          },
-          {
-            "date": "2026-03-26",
-            "count": 12
-          },
-          {
-            "date": "2026-03-27",
-            "count": 6
-          },
-          {
-            "date": "2026-03-28",
-            "count": 5
-          },
-          {
-            "date": "2026-03-29",
-            "count": 33
-          },
-          {
-            "date": "2026-03-30",
-            "count": 20
-          },
-          {
-            "date": "2026-03-31",
-            "count": 15
-          },
-          {
-            "date": "2026-04-01",
-            "count": 9
-          },
-          {
-            "date": "2026-04-02",
-            "count": 15
-          },
-          {
-            "date": "2026-04-03",
-            "count": 4
-          },
-          {
-            "date": "2026-04-04",
-            "count": 4
-          },
-          {
-            "date": "2026-04-05",
-            "count": 9
-          },
-          {
-            "date": "2026-04-06",
-            "count": 2
-          },
-          {
-            "date": "2026-04-07",
-            "count": 2
-          },
-          {
-            "date": "2026-04-08",
-            "count": 4
-          },
-          {
-            "date": "2026-04-09",
-            "count": 1
-          },
-          {
-            "date": "2026-04-10",
-            "count": 8
-          },
-          {
-            "date": "2026-04-11",
-            "count": 11
-          },
-          {
-            "date": "2026-04-12",
-            "count": 14
-          },
-          {
-            "date": "2026-04-13",
-            "count": 1
-          },
-          {
-            "date": "2026-04-14",
-            "count": 2
-          },
-          {
-            "date": "2026-04-15",
-            "count": 6
-          },
-          {
-            "date": "2026-04-16",
-            "count": 14
-          },
-          {
-            "date": "2026-04-17",
-            "count": 6
-          },
-          {
-            "date": "2026-04-18",
-            "count": 10
-          },
-          {
-            "date": "2026-04-19",
-            "count": 1
-          },
-          {
-            "date": "2026-04-20",
-            "count": 1
-          },
-          {
-            "date": "2026-04-21",
-            "count": 4
-          },
-          {
-            "date": "2026-04-22",
-            "count": 9
-          },
-          {
-            "date": "2026-04-23",
-            "count": 3
-          },
-          {
-            "date": "2026-04-24",
-            "count": 5
-          },
-          {
-            "date": "2026-04-25",
-            "count": 16
-          },
-          {
-            "date": "2026-04-26",
-            "count": 1
-          },
-          {
-            "date": "2026-04-27",
-            "count": 1
-          },
-          {
-            "date": "2026-04-28",
-            "count": 1
-          },
-          {
-            "date": "2026-04-29",
-            "count": 4
-          },
-          {
-            "date": "2026-04-30",
-            "count": 5
-          },
-          {
-            "date": "2026-05-02",
-            "count": 2
-          },
-          {
-            "date": "2026-05-03",
-            "count": 1
-          },
-          {
-            "date": "2026-05-04",
-            "count": 3
-          },
-          {
-            "date": "2026-05-05",
-            "count": 2
-          },
-          {
-            "date": "2026-05-06",
-            "count": 7
-          },
-          {
-            "date": "2026-05-07",
-            "count": 10
-          },
-          {
-            "date": "2026-05-08",
-            "count": 6
-          },
-          {
-            "date": "2026-05-09",
-            "count": 12
-          },
-          {
-            "date": "2026-05-10",
-            "count": 1
-          },
-          {
-            "date": "2026-05-11",
-            "count": 10
-          },
-          {
-            "date": "2026-05-12",
-            "count": 8
-          },
-          {
-            "date": "2026-05-13",
-            "count": 6
-          },
-          {
-            "date": "2026-05-14",
-            "count": 9
-          },
-          {
-            "date": "2026-05-15",
-            "count": 12
-          },
-          {
-            "date": "2026-05-16",
-            "count": 4
-          },
-          {
-            "date": "2026-05-17",
-            "count": 8
-          },
-          {
-            "date": "2026-05-18",
-            "count": 7
-          },
-          {
-            "date": "2026-05-19",
-            "count": 10
-          },
-          {
-            "date": "2026-05-20",
-            "count": 17
-          },
-          {
-            "date": "2026-05-21",
-            "count": 6
-          },
-          {
-            "date": "2026-05-22",
-            "count": 8
-          },
-          {
-            "date": "2026-05-23",
-            "count": 1
-          },
-          {
-            "date": "2026-05-24",
-            "count": 3
-          },
-          {
-            "date": "2026-05-25",
-            "count": 3
-          },
-          {
-            "date": "2026-05-26",
-            "count": 4
-          },
-          {
-            "date": "2026-05-27",
-            "count": 6
-          },
-          {
-            "date": "2026-05-28",
-            "count": 3
-          },
-          {
-            "date": "2026-05-29",
-            "count": 1
-          },
-          {
-            "date": "2026-05-30",
-            "count": 16
-          }
-        ],
-        "languages": [],
-        "countryRank": 0,
-        "globalRank": 0,
-        "name": "mTQb0YqjQb",
-        "country": "",
-        "contests": [],
-        "partiallySolved": 0,
-        "fullySolved": 0
-      },
-      "highestRating": 1469,
-      "resolutionDetails": {
-        "strategyUsed": "backup",
-        "timestamp": "2026-05-30T12:00:05.716Z"
-      }
-    },
-    "totalSolved": 48,
-    "updatedAt": "2026-06-03T05:58:26.681Z",
-    "username": "user_3EOG2Gt8xauudBD5yxKSHpz381G"
-  },
-  {
     "_id": "6a1a5fbbdb7b365cbc785628",
     "userId": "user_3EOG2Gt8xauudBD5yxKSHpz381G",
     "platform": "codechef",
     "__v": 0,
     "createdAt": "2026-05-30T03:55:43.045Z",
-    "lastSyncedAt": "2026-06-06T02:30:37.233Z",
+    "lastSyncedAt": "2026-06-06T04:30:42.353Z",
     "rating": 1157,
     "stats": {
       "username": "lalitmodi7878",
@@ -2328,11 +1628,11 @@
       },
       "resolutionDetails": {
         "strategyUsed": "primary",
-        "timestamp": "2026-06-06T02:30:36.987Z"
+        "timestamp": "2026-06-06T04:30:42.026Z"
       }
     },
     "totalSolved": 85,
-    "updatedAt": "2026-06-06T02:30:37.233Z",
+    "updatedAt": "2026-06-06T04:30:42.354Z",
     "username": "lalitmodi7878"
   },
   {
@@ -2343,8 +1643,8 @@
     "createdAt": "2026-05-30T05:07:56.511Z",
     "lastSyncedAt": "2026-05-30T05:07:56.512Z",
     "rating": 0,
-    "totalSolved": 60,
-    "updatedAt": "2026-06-05T06:02:40.966Z",
+    "totalSolved": 61,
+    "updatedAt": "2026-06-06T04:31:02.242Z",
     "username": "user_3EOG2Gt8xauudBD5yxKSHpz381G"
   },
   {
@@ -2353,253 +1653,1810 @@
     "userId": "user_3EOG2Gt8xauudBD5yxKSHpz381G",
     "__v": 0,
     "createdAt": "2026-06-04T07:09:45.353Z",
-    "lastSyncedAt": "2026-06-06T02:32:18.071Z",
+    "lastSyncedAt": "2026-06-06T04:34:14.793Z",
     "rating": 0,
     "stats": {
       "username": "LalitModi90",
       "totalSolved": 5,
       "rating": 0,
-      "stars": 0,
-      "globalRank": "Developer",
+      "highestRating": 0,
+      "stars": "Developer",
+      "starsNum": 0,
+      "globalRank": 0,
+      "countryRank": 0,
+      "country": "",
+      "name": "LalitModi90",
+      "avatar": "https://res.cloudinary.com/deh5xbe4h/image/upload/v1779881555/codeyx_avatars/github_LalitModi90.png",
       "contests": 0,
+      "contestsHistory": [],
+      "heatmap": [
+        {
+          "date": "2025-07-24",
+          "count": 5
+        },
+        {
+          "date": "2025-07-29",
+          "count": 3
+        },
+        {
+          "date": "2025-12-12",
+          "count": 3
+        },
+        {
+          "date": "2025-12-13",
+          "count": 29
+        },
+        {
+          "date": "2025-12-14",
+          "count": 19
+        },
+        {
+          "date": "2025-12-15",
+          "count": 15
+        },
+        {
+          "date": "2025-12-16",
+          "count": 3
+        },
+        {
+          "date": "2025-12-17",
+          "count": 29
+        },
+        {
+          "date": "2025-12-18",
+          "count": 11
+        },
+        {
+          "date": "2025-12-19",
+          "count": 21
+        },
+        {
+          "date": "2025-12-20",
+          "count": 8
+        },
+        {
+          "date": "2026-02-09",
+          "count": 8
+        },
+        {
+          "date": "2026-05-09",
+          "count": 1
+        },
+        {
+          "date": "2026-05-10",
+          "count": 6
+        },
+        {
+          "date": "2026-05-22",
+          "count": 5
+        },
+        {
+          "date": "2026-05-24",
+          "count": 4
+        },
+        {
+          "date": "2026-05-26",
+          "count": 1
+        },
+        {
+          "date": "2026-05-28",
+          "count": 12
+        },
+        {
+          "date": "2026-05-29",
+          "count": 11
+        },
+        {
+          "date": "2026-05-30",
+          "count": 4
+        },
+        {
+          "date": "2026-05-31",
+          "count": 7
+        },
+        {
+          "date": "2026-06-01",
+          "count": 3
+        },
+        {
+          "date": "2026-06-03",
+          "count": 11
+        },
+        {
+          "date": "2026-06-04",
+          "count": 18
+        },
+        {
+          "date": "2026-06-06",
+          "count": 6
+        }
+      ],
+      "partiallySolved": 0,
+      "fullySolved": 0,
       "followers": 1,
+      "easySolved": 0,
+      "mediumSolved": 0,
+      "hardSolved": 0,
+      "topics": [],
+      "submissions": [],
+      "badges": [],
       "languages": [
         "JavaScript",
         "HTML",
         "Java",
         "CSS"
       ],
-      "repositoriesCount": 5,
-      "streak": 0,
-      "extra": {
-        "bio": "",
-        "company": "",
-        "location": "",
-        "blog": "",
-        "twitter": "",
-        "createdDate": "2024-08-01T13:45:40Z",
-        "followingCount": 4,
-        "totalStars": 0,
-        "totalForks": 0,
-        "commitsCount": 0,
-        "prsCount": 1,
-        "issuesCount": 0,
-        "totalContributions": 237,
-        "organizations": [],
-        "repositories": [
-          {
-            "name": "register",
-            "description": "Grab your own sweet-looking '.is-a.dev' subdomain.",
-            "stars": 0,
-            "forks": 0,
-            "watchers": 0,
-            "language": "JavaScript",
-            "topics": [],
-            "visibility": "Public",
-            "defaultBranch": "main",
-            "homepage": "https://docs.is-a.dev",
-            "hasDeployment": true,
-            "deploymentProvider": "Custom Hosting",
-            "updatedAt": "2026-06-04T02:38:37Z"
-          },
-          {
-            "name": "Razorpay-clone-",
-            "description": "",
-            "stars": 0,
-            "forks": 0,
-            "watchers": 0,
-            "language": "HTML",
-            "topics": [],
-            "visibility": "Public",
-            "defaultBranch": "main",
-            "homepage": "",
-            "hasDeployment": false,
-            "deploymentProvider": "Source Only",
-            "updatedAt": "2026-06-01T10:50:35Z"
-          },
-          {
-            "name": "project",
-            "description": "",
-            "stars": 0,
-            "forks": 0,
-            "watchers": 0,
-            "language": "Unknown",
-            "topics": [],
-            "visibility": "Public",
-            "defaultBranch": "main",
-            "homepage": "",
-            "hasDeployment": false,
-            "deploymentProvider": "Source Only",
-            "updatedAt": "2026-05-26T02:14:47Z"
-          },
-          {
-            "name": "Student-management-system-JDBC-",
-            "description": "",
-            "stars": 0,
-            "forks": 0,
-            "watchers": 0,
-            "language": "Java",
-            "topics": [],
-            "visibility": "Public",
-            "defaultBranch": "main",
-            "homepage": "",
-            "hasDeployment": false,
-            "deploymentProvider": "Source Only",
-            "updatedAt": "2025-07-29T09:16:37Z"
-          },
-          {
-            "name": "JAVA_web_project",
-            "description": "My first Java web project",
-            "stars": 0,
-            "forks": 0,
-            "watchers": 0,
-            "language": "Java",
-            "topics": [],
-            "visibility": "Public",
-            "defaultBranch": "main",
-            "homepage": "",
-            "hasDeployment": false,
-            "deploymentProvider": "Source Only",
-            "updatedAt": "2025-07-24T13:09:46Z"
-          }
-        ],
-        "heatmap": [
-          {
-            "date": "2025-07-24",
-            "count": 5
-          },
-          {
-            "date": "2025-07-29",
-            "count": 3
-          },
-          {
-            "date": "2025-12-12",
-            "count": 3
-          },
-          {
-            "date": "2025-12-13",
-            "count": 29
-          },
-          {
-            "date": "2025-12-14",
-            "count": 19
-          },
-          {
-            "date": "2025-12-15",
-            "count": 15
-          },
-          {
-            "date": "2025-12-16",
-            "count": 3
-          },
-          {
-            "date": "2025-12-17",
-            "count": 29
-          },
-          {
-            "date": "2025-12-18",
-            "count": 11
-          },
-          {
-            "date": "2025-12-19",
-            "count": 21
-          },
-          {
-            "date": "2025-12-20",
-            "count": 8
-          },
-          {
-            "date": "2026-02-09",
-            "count": 8
-          },
-          {
-            "date": "2026-05-09",
-            "count": 1
-          },
-          {
-            "date": "2026-05-10",
-            "count": 6
-          },
-          {
-            "date": "2026-05-22",
-            "count": 5
-          },
-          {
-            "date": "2026-05-24",
-            "count": 4
-          },
-          {
-            "date": "2026-05-26",
-            "count": 1
-          },
-          {
-            "date": "2026-05-28",
-            "count": 12
-          },
-          {
-            "date": "2026-05-29",
-            "count": 11
-          },
-          {
-            "date": "2026-05-30",
-            "count": 4
-          },
-          {
-            "date": "2026-05-31",
-            "count": 7
-          },
-          {
-            "date": "2026-06-01",
-            "count": 3
-          },
-          {
-            "date": "2026-06-03",
-            "count": 11
-          },
-          {
-            "date": "2026-06-04",
-            "count": 18
-          }
-        ],
+      "metadata": {
         "languages": [
-          {
-            "language": "JavaScript",
-            "count": 2,
-            "percentage": 70
-          },
-          {
-            "language": "HTML",
-            "count": 2,
-            "percentage": 24
-          },
-          {
-            "language": "Java",
-            "count": 2,
-            "percentage": 5
-          },
-          {
-            "language": "CSS",
-            "count": 1,
-            "percentage": 0
-          }
+          "JavaScript",
+          "HTML",
+          "Java",
+          "CSS"
         ],
-        "countryRank": 0,
-        "globalRank": 0,
-        "name": "LalitModi90",
-        "avatar": "https://avatars.githubusercontent.com/u/177232141?v=4",
-        "country": "",
-        "contests": [],
-        "partiallySolved": 0,
-        "fullySolved": 0
-      },
-      "highestRating": 0,
-      "resolutionDetails": {
-        "strategyUsed": "primary",
-        "timestamp": "2026-06-06T02:32:17.841Z"
+        "repositoriesCount": 5,
+        "streak": 1,
+        "extra": {
+          "bio": "",
+          "company": "",
+          "location": "",
+          "blog": "",
+          "twitter": "",
+          "createdDate": "2024-08-01T13:45:40Z",
+          "followingCount": 4,
+          "totalStars": 0,
+          "totalForks": 0,
+          "commitsCount": 0,
+          "prsCount": 1,
+          "issuesCount": 0,
+          "totalContributions": 243,
+          "organizations": [],
+          "repositories": [
+            {
+              "name": "register",
+              "description": "Grab your own sweet-looking '.is-a.dev' subdomain.",
+              "stars": 0,
+              "forks": 0,
+              "watchers": 0,
+              "language": "JavaScript",
+              "topics": [],
+              "visibility": "Public",
+              "defaultBranch": "main",
+              "homepage": "https://docs.is-a.dev",
+              "hasDeployment": true,
+              "deploymentProvider": "Custom Hosting",
+              "updatedAt": "2026-06-04T02:38:37Z"
+            },
+            {
+              "name": "Razorpay-clone-",
+              "description": "",
+              "stars": 0,
+              "forks": 0,
+              "watchers": 0,
+              "language": "HTML",
+              "topics": [],
+              "visibility": "Public",
+              "defaultBranch": "main",
+              "homepage": "",
+              "hasDeployment": false,
+              "deploymentProvider": "Source Only",
+              "updatedAt": "2026-06-01T10:50:35Z"
+            },
+            {
+              "name": "project",
+              "description": "",
+              "stars": 0,
+              "forks": 0,
+              "watchers": 0,
+              "language": "Unknown",
+              "topics": [],
+              "visibility": "Public",
+              "defaultBranch": "main",
+              "homepage": "",
+              "hasDeployment": false,
+              "deploymentProvider": "Source Only",
+              "updatedAt": "2026-05-26T02:14:47Z"
+            },
+            {
+              "name": "Student-management-system-JDBC-",
+              "description": "",
+              "stars": 0,
+              "forks": 0,
+              "watchers": 0,
+              "language": "Java",
+              "topics": [],
+              "visibility": "Public",
+              "defaultBranch": "main",
+              "homepage": "",
+              "hasDeployment": false,
+              "deploymentProvider": "Source Only",
+              "updatedAt": "2025-07-29T09:16:37Z"
+            },
+            {
+              "name": "JAVA_web_project",
+              "description": "My first Java web project",
+              "stars": 0,
+              "forks": 0,
+              "watchers": 0,
+              "language": "Java",
+              "topics": [],
+              "visibility": "Public",
+              "defaultBranch": "main",
+              "homepage": "",
+              "hasDeployment": false,
+              "deploymentProvider": "Source Only",
+              "updatedAt": "2025-07-24T13:09:46Z"
+            }
+          ],
+          "heatmap": [
+            {
+              "date": "2025-07-24",
+              "count": 5
+            },
+            {
+              "date": "2025-07-29",
+              "count": 3
+            },
+            {
+              "date": "2025-12-12",
+              "count": 3
+            },
+            {
+              "date": "2025-12-13",
+              "count": 29
+            },
+            {
+              "date": "2025-12-14",
+              "count": 19
+            },
+            {
+              "date": "2025-12-15",
+              "count": 15
+            },
+            {
+              "date": "2025-12-16",
+              "count": 3
+            },
+            {
+              "date": "2025-12-17",
+              "count": 29
+            },
+            {
+              "date": "2025-12-18",
+              "count": 11
+            },
+            {
+              "date": "2025-12-19",
+              "count": 21
+            },
+            {
+              "date": "2025-12-20",
+              "count": 8
+            },
+            {
+              "date": "2026-02-09",
+              "count": 8
+            },
+            {
+              "date": "2026-05-09",
+              "count": 1
+            },
+            {
+              "date": "2026-05-10",
+              "count": 6
+            },
+            {
+              "date": "2026-05-22",
+              "count": 5
+            },
+            {
+              "date": "2026-05-24",
+              "count": 4
+            },
+            {
+              "date": "2026-05-26",
+              "count": 1
+            },
+            {
+              "date": "2026-05-28",
+              "count": 12
+            },
+            {
+              "date": "2026-05-29",
+              "count": 11
+            },
+            {
+              "date": "2026-05-30",
+              "count": 4
+            },
+            {
+              "date": "2026-05-31",
+              "count": 7
+            },
+            {
+              "date": "2026-06-01",
+              "count": 3
+            },
+            {
+              "date": "2026-06-03",
+              "count": 11
+            },
+            {
+              "date": "2026-06-04",
+              "count": 18
+            },
+            {
+              "date": "2026-06-06",
+              "count": 6
+            }
+          ],
+          "languages": [
+            {
+              "language": "JavaScript",
+              "count": 2,
+              "percentage": 70
+            },
+            {
+              "language": "HTML",
+              "count": 2,
+              "percentage": 24
+            },
+            {
+              "language": "Java",
+              "count": 2,
+              "percentage": 5
+            },
+            {
+              "language": "CSS",
+              "count": 1,
+              "percentage": 0
+            }
+          ],
+          "countryRank": 0,
+          "globalRank": 0,
+          "name": "LalitModi90",
+          "avatar": "https://avatars.githubusercontent.com/u/177232141?v=4",
+          "country": "",
+          "contests": [],
+          "partiallySolved": 0,
+          "fullySolved": 0
+        },
+        "highestRating": 0,
+        "resolutionDetails": {
+          "strategyUsed": "primary",
+          "timestamp": "2026-06-06T04:34:13.217Z"
+        }
       }
     },
     "totalSolved": 5,
-    "updatedAt": "2026-06-06T02:32:18.071Z",
+    "updatedAt": "2026-06-06T04:34:14.794Z",
     "username": "LalitModi90"
+  },
+  {
+    "_id": "6a23a32189b534263d2c0210",
+    "platform": "leetcode",
+    "userId": "user_3EOG2Gt8xauudBD5yxKSHpz381G",
+    "__v": 0,
+    "createdAt": "2026-06-06T04:33:37.292Z",
+    "lastSyncedAt": "2026-06-06T04:33:37.292Z",
+    "rating": 1469,
+    "stats": {
+      "username": "mTQb0YqjQb",
+      "totalSolved": 199,
+      "rating": 1469,
+      "highestRating": 1469,
+      "stars": "Global Rank: 795823",
+      "starsNum": 0,
+      "globalRank": 0,
+      "countryRank": 0,
+      "country": "",
+      "name": "mTQb0YqjQb",
+      "avatar": "",
+      "contests": 2,
+      "contestsHistory": [
+        {
+          "contestName": "Biweekly Contest 181",
+          "rating": 1487,
+          "rank": 8310,
+          "ratingChange": 0
+        },
+        {
+          "contestName": "Weekly Contest 502",
+          "rating": 1469,
+          "rank": 14668,
+          "ratingChange": 0
+        }
+      ],
+      "heatmap": [
+        {
+          "date": "2026-02-27",
+          "count": 2
+        },
+        {
+          "date": "2026-03-25",
+          "count": 4
+        },
+        {
+          "date": "2026-03-26",
+          "count": 12
+        },
+        {
+          "date": "2026-03-27",
+          "count": 6
+        },
+        {
+          "date": "2026-03-28",
+          "count": 5
+        },
+        {
+          "date": "2026-03-29",
+          "count": 33
+        },
+        {
+          "date": "2026-03-30",
+          "count": 20
+        },
+        {
+          "date": "2026-03-31",
+          "count": 15
+        },
+        {
+          "date": "2026-04-01",
+          "count": 9
+        },
+        {
+          "date": "2026-04-02",
+          "count": 15
+        },
+        {
+          "date": "2026-04-03",
+          "count": 4
+        },
+        {
+          "date": "2026-04-04",
+          "count": 4
+        },
+        {
+          "date": "2026-04-05",
+          "count": 9
+        },
+        {
+          "date": "2026-04-06",
+          "count": 2
+        },
+        {
+          "date": "2026-04-07",
+          "count": 2
+        },
+        {
+          "date": "2026-04-08",
+          "count": 4
+        },
+        {
+          "date": "2026-04-09",
+          "count": 1
+        },
+        {
+          "date": "2026-04-10",
+          "count": 8
+        },
+        {
+          "date": "2026-04-11",
+          "count": 11
+        },
+        {
+          "date": "2026-04-12",
+          "count": 14
+        },
+        {
+          "date": "2026-04-13",
+          "count": 1
+        },
+        {
+          "date": "2026-04-14",
+          "count": 2
+        },
+        {
+          "date": "2026-04-15",
+          "count": 6
+        },
+        {
+          "date": "2026-04-16",
+          "count": 14
+        },
+        {
+          "date": "2026-04-17",
+          "count": 6
+        },
+        {
+          "date": "2026-04-18",
+          "count": 10
+        },
+        {
+          "date": "2026-04-19",
+          "count": 1
+        },
+        {
+          "date": "2026-04-20",
+          "count": 1
+        },
+        {
+          "date": "2026-04-21",
+          "count": 4
+        },
+        {
+          "date": "2026-04-22",
+          "count": 9
+        },
+        {
+          "date": "2026-04-23",
+          "count": 3
+        },
+        {
+          "date": "2026-04-24",
+          "count": 5
+        },
+        {
+          "date": "2026-04-25",
+          "count": 16
+        },
+        {
+          "date": "2026-04-26",
+          "count": 1
+        },
+        {
+          "date": "2026-04-27",
+          "count": 1
+        },
+        {
+          "date": "2026-04-28",
+          "count": 1
+        },
+        {
+          "date": "2026-04-29",
+          "count": 4
+        },
+        {
+          "date": "2026-04-30",
+          "count": 5
+        },
+        {
+          "date": "2026-05-02",
+          "count": 2
+        },
+        {
+          "date": "2026-05-03",
+          "count": 1
+        },
+        {
+          "date": "2026-05-04",
+          "count": 3
+        },
+        {
+          "date": "2026-05-05",
+          "count": 2
+        },
+        {
+          "date": "2026-05-06",
+          "count": 7
+        },
+        {
+          "date": "2026-05-07",
+          "count": 10
+        },
+        {
+          "date": "2026-05-08",
+          "count": 6
+        },
+        {
+          "date": "2026-05-09",
+          "count": 12
+        },
+        {
+          "date": "2026-05-10",
+          "count": 1
+        },
+        {
+          "date": "2026-05-11",
+          "count": 10
+        },
+        {
+          "date": "2026-05-12",
+          "count": 8
+        },
+        {
+          "date": "2026-05-13",
+          "count": 6
+        },
+        {
+          "date": "2026-05-14",
+          "count": 9
+        },
+        {
+          "date": "2026-05-15",
+          "count": 12
+        },
+        {
+          "date": "2026-05-16",
+          "count": 4
+        },
+        {
+          "date": "2026-05-17",
+          "count": 8
+        },
+        {
+          "date": "2026-05-18",
+          "count": 7
+        },
+        {
+          "date": "2026-05-19",
+          "count": 10
+        },
+        {
+          "date": "2026-05-20",
+          "count": 17
+        },
+        {
+          "date": "2026-05-21",
+          "count": 6
+        },
+        {
+          "date": "2026-05-22",
+          "count": 8
+        },
+        {
+          "date": "2026-05-23",
+          "count": 1
+        },
+        {
+          "date": "2026-05-24",
+          "count": 3
+        },
+        {
+          "date": "2026-05-25",
+          "count": 3
+        },
+        {
+          "date": "2026-05-26",
+          "count": 4
+        },
+        {
+          "date": "2026-05-27",
+          "count": 6
+        },
+        {
+          "date": "2026-05-28",
+          "count": 3
+        },
+        {
+          "date": "2026-05-29",
+          "count": 1
+        },
+        {
+          "date": "2026-05-30",
+          "count": 28
+        },
+        {
+          "date": "2026-05-31",
+          "count": 1
+        },
+        {
+          "date": "2026-06-01",
+          "count": 6
+        },
+        {
+          "date": "2026-06-02",
+          "count": 3
+        },
+        {
+          "date": "2026-06-03",
+          "count": 3
+        },
+        {
+          "date": "2026-06-04",
+          "count": 1
+        },
+        {
+          "date": "2026-06-05",
+          "count": 8
+        },
+        {
+          "date": "2026-06-06",
+          "count": 1
+        }
+      ],
+      "partiallySolved": 0,
+      "fullySolved": 0,
+      "followers": 0,
+      "easySolved": 85,
+      "mediumSolved": 97,
+      "hardSolved": 17,
+      "topics": [
+        {
+          "tagName": "Data Stream",
+          "problemsSolved": 3,
+          "count": 3,
+          "name": "Data Stream",
+          "category": "Advanced"
+        },
+        {
+          "tagName": "Backtracking",
+          "problemsSolved": 19,
+          "count": 19,
+          "name": "Backtracking",
+          "category": "Advanced"
+        },
+        {
+          "tagName": "Quickselect",
+          "problemsSolved": 2,
+          "count": 2,
+          "name": "Quickselect",
+          "category": "Advanced"
+        },
+        {
+          "tagName": "Dynamic Programming",
+          "problemsSolved": 11,
+          "count": 11,
+          "name": "Dynamic Programming",
+          "category": "Advanced"
+        },
+        {
+          "tagName": "Divide and Conquer",
+          "problemsSolved": 8,
+          "count": 8,
+          "name": "Divide and Conquer",
+          "category": "Advanced"
+        },
+        {
+          "tagName": "Trie",
+          "problemsSolved": 2,
+          "count": 2,
+          "name": "Trie",
+          "category": "Advanced"
+        },
+        {
+          "tagName": "Binary Indexed Tree",
+          "problemsSolved": 1,
+          "count": 1,
+          "name": "Binary Indexed Tree",
+          "category": "Advanced"
+        },
+        {
+          "tagName": "Segment Tree",
+          "problemsSolved": 1,
+          "count": 1,
+          "name": "Segment Tree",
+          "category": "Advanced"
+        },
+        {
+          "tagName": "Monotonic Stack",
+          "problemsSolved": 14,
+          "count": 14,
+          "name": "Monotonic Stack",
+          "category": "Advanced"
+        },
+        {
+          "tagName": "Tree",
+          "problemsSolved": 34,
+          "count": 34,
+          "name": "Tree",
+          "category": "Intermediate"
+        },
+        {
+          "tagName": "Binary Tree",
+          "problemsSolved": 34,
+          "count": 34,
+          "name": "Binary Tree",
+          "category": "Intermediate"
+        },
+        {
+          "tagName": "Hash Table",
+          "problemsSolved": 32,
+          "count": 32,
+          "name": "Hash Table",
+          "category": "Intermediate"
+        },
+        {
+          "tagName": "Ordered Set",
+          "problemsSolved": 1,
+          "count": 1,
+          "name": "Ordered Set",
+          "category": "Intermediate"
+        },
+        {
+          "tagName": "Greedy",
+          "problemsSolved": 10,
+          "count": 10,
+          "name": "Greedy",
+          "category": "Intermediate"
+        },
+        {
+          "tagName": "Binary Search",
+          "problemsSolved": 9,
+          "count": 9,
+          "name": "Binary Search",
+          "category": "Intermediate"
+        },
+        {
+          "tagName": "Depth-First Search",
+          "problemsSolved": 30,
+          "count": 30,
+          "name": "Depth-First Search",
+          "category": "Intermediate"
+        },
+        {
+          "tagName": "Breadth-First Search",
+          "problemsSolved": 13,
+          "count": 13,
+          "name": "Breadth-First Search",
+          "category": "Intermediate"
+        },
+        {
+          "tagName": "Recursion",
+          "problemsSolved": 16,
+          "count": 16,
+          "name": "Recursion",
+          "category": "Intermediate"
+        },
+        {
+          "tagName": "Sliding Window",
+          "problemsSolved": 11,
+          "count": 11,
+          "name": "Sliding Window",
+          "category": "Intermediate"
+        },
+        {
+          "tagName": "Bit Manipulation",
+          "problemsSolved": 26,
+          "count": 26,
+          "name": "Bit Manipulation",
+          "category": "Intermediate"
+        },
+        {
+          "tagName": "Math",
+          "problemsSolved": 32,
+          "count": 32,
+          "name": "Math",
+          "category": "Intermediate"
+        },
+        {
+          "tagName": "Design",
+          "problemsSolved": 8,
+          "count": 8,
+          "name": "Design",
+          "category": "Intermediate"
+        },
+        {
+          "tagName": "Brainteaser",
+          "problemsSolved": 1,
+          "count": 1,
+          "name": "Brainteaser",
+          "category": "Intermediate"
+        },
+        {
+          "tagName": "Array",
+          "problemsSolved": 89,
+          "count": 89,
+          "name": "Array",
+          "category": "Fundamental"
+        },
+        {
+          "tagName": "Matrix",
+          "problemsSolved": 14,
+          "count": 14,
+          "name": "Matrix",
+          "category": "Fundamental"
+        },
+        {
+          "tagName": "String",
+          "problemsSolved": 39,
+          "count": 39,
+          "name": "String",
+          "category": "Fundamental"
+        },
+        {
+          "tagName": "Simulation",
+          "problemsSolved": 19,
+          "count": 19,
+          "name": "Simulation",
+          "category": "Fundamental"
+        },
+        {
+          "tagName": "Enumeration",
+          "problemsSolved": 4,
+          "count": 4,
+          "name": "Enumeration",
+          "category": "Fundamental"
+        },
+        {
+          "tagName": "Sorting",
+          "problemsSolved": 23,
+          "count": 23,
+          "name": "Sorting",
+          "category": "Fundamental"
+        },
+        {
+          "tagName": "Stack",
+          "problemsSolved": 40,
+          "count": 40,
+          "name": "Stack",
+          "category": "Fundamental"
+        },
+        {
+          "tagName": "Queue",
+          "problemsSolved": 3,
+          "count": 3,
+          "name": "Queue",
+          "category": "Fundamental"
+        },
+        {
+          "tagName": "Linked List",
+          "problemsSolved": 16,
+          "count": 16,
+          "name": "Linked List",
+          "category": "Fundamental"
+        },
+        {
+          "tagName": "Two Pointers",
+          "problemsSolved": 20,
+          "count": 20,
+          "name": "Two Pointers",
+          "category": "Fundamental"
+        }
+      ],
+      "submissions": [
+        {
+          "name": "Path Sum III",
+          "date": "6/6/2026, 3:26:18 AM",
+          "status": "Accepted",
+          "language": "java",
+          "memory": "Unknown",
+          "runtime": "Unknown",
+          "difficulty": "Unknown"
+        },
+        {
+          "name": "Binary Tree Paths",
+          "date": "6/5/2026, 6:02:01 AM",
+          "status": "Accepted",
+          "language": "java",
+          "memory": "Unknown",
+          "runtime": "Unknown",
+          "difficulty": "Unknown"
+        },
+        {
+          "name": "Lowest Common Ancestor of a Binary Tree",
+          "date": "6/5/2026, 3:35:57 AM",
+          "status": "Accepted",
+          "language": "java",
+          "memory": "Unknown",
+          "runtime": "Unknown",
+          "difficulty": "Unknown"
+        },
+        {
+          "name": "Lowest Common Ancestor of a Binary Tree",
+          "date": "6/5/2026, 3:31:50 AM",
+          "status": "Accepted",
+          "language": "java",
+          "memory": "Unknown",
+          "runtime": "Unknown",
+          "difficulty": "Unknown"
+        },
+        {
+          "name": "Lowest Common Ancestor of a Binary Search Tree",
+          "date": "6/5/2026, 3:11:10 AM",
+          "status": "Accepted",
+          "language": "java",
+          "memory": "Unknown",
+          "runtime": "Unknown",
+          "difficulty": "Unknown"
+        },
+        {
+          "name": "Kth Smallest Element in a BST",
+          "date": "6/5/2026, 2:45:36 AM",
+          "status": "Accepted",
+          "language": "java",
+          "memory": "Unknown",
+          "runtime": "Unknown",
+          "difficulty": "Unknown"
+        },
+        {
+          "name": "Validate Binary Search Tree",
+          "date": "6/5/2026, 2:21:34 AM",
+          "status": "Accepted",
+          "language": "java",
+          "memory": "Unknown",
+          "runtime": "Unknown",
+          "difficulty": "Unknown"
+        },
+        {
+          "name": "Validate Binary Search Tree",
+          "date": "6/5/2026, 2:19:50 AM",
+          "status": "Runtime Error",
+          "language": "java",
+          "memory": "Unknown",
+          "runtime": "Unknown",
+          "difficulty": "Unknown"
+        },
+        {
+          "name": "Validate Binary Search Tree",
+          "date": "6/5/2026, 2:18:29 AM",
+          "status": "Runtime Error",
+          "language": "java",
+          "memory": "Unknown",
+          "runtime": "Unknown",
+          "difficulty": "Unknown"
+        },
+        {
+          "name": "Subtree of Another Tree",
+          "date": "6/4/2026, 5:00:11 PM",
+          "status": "Accepted",
+          "language": "java",
+          "memory": "Unknown",
+          "runtime": "Unknown",
+          "difficulty": "Unknown"
+        },
+        {
+          "name": "Excel Sheet Column Number",
+          "date": "6/3/2026, 5:43:25 AM",
+          "status": "Accepted",
+          "language": "java",
+          "memory": "Unknown",
+          "runtime": "Unknown",
+          "difficulty": "Unknown"
+        },
+        {
+          "name": "Reverse Words in a String III",
+          "date": "6/3/2026, 4:39:27 AM",
+          "status": "Accepted",
+          "language": "java",
+          "memory": "Unknown",
+          "runtime": "Unknown",
+          "difficulty": "Unknown"
+        },
+        {
+          "name": "Flatten Binary Tree to Linked List",
+          "date": "6/3/2026, 4:16:33 AM",
+          "status": "Accepted",
+          "language": "java",
+          "memory": "Unknown",
+          "runtime": "Unknown",
+          "difficulty": "Unknown"
+        },
+        {
+          "name": "Construct Binary Tree from Inorder and Postorder Traversal",
+          "date": "6/2/2026, 3:24:49 PM",
+          "status": "Accepted",
+          "language": "java",
+          "memory": "Unknown",
+          "runtime": "Unknown",
+          "difficulty": "Unknown"
+        },
+        {
+          "name": "Construct Binary Tree from Preorder and Inorder Traversal",
+          "date": "6/2/2026, 2:40:16 PM",
+          "status": "Accepted",
+          "language": "java",
+          "memory": "Unknown",
+          "runtime": "Unknown",
+          "difficulty": "Unknown"
+        }
+      ],
+      "badges": [
+        "50 Days Badge 2026"
+      ],
+      "languages": [],
+      "metadata": {
+        "contests": [
+          {
+            "contestName": "Biweekly Contest 181",
+            "rating": 1487,
+            "rank": 8310,
+            "ratingChange": 0
+          },
+          {
+            "contestName": "Weekly Contest 502",
+            "rating": 1469,
+            "rank": 14668,
+            "ratingChange": 0
+          }
+        ],
+        "badges": [
+          "50 Days Badge 2026"
+        ],
+        "streak": 0,
+        "topics": [
+          {
+            "tagName": "Data Stream",
+            "problemsSolved": 3,
+            "count": 3,
+            "name": "Data Stream",
+            "category": "Advanced"
+          },
+          {
+            "tagName": "Backtracking",
+            "problemsSolved": 19,
+            "count": 19,
+            "name": "Backtracking",
+            "category": "Advanced"
+          },
+          {
+            "tagName": "Quickselect",
+            "problemsSolved": 2,
+            "count": 2,
+            "name": "Quickselect",
+            "category": "Advanced"
+          },
+          {
+            "tagName": "Dynamic Programming",
+            "problemsSolved": 11,
+            "count": 11,
+            "name": "Dynamic Programming",
+            "category": "Advanced"
+          },
+          {
+            "tagName": "Divide and Conquer",
+            "problemsSolved": 8,
+            "count": 8,
+            "name": "Divide and Conquer",
+            "category": "Advanced"
+          },
+          {
+            "tagName": "Trie",
+            "problemsSolved": 2,
+            "count": 2,
+            "name": "Trie",
+            "category": "Advanced"
+          },
+          {
+            "tagName": "Binary Indexed Tree",
+            "problemsSolved": 1,
+            "count": 1,
+            "name": "Binary Indexed Tree",
+            "category": "Advanced"
+          },
+          {
+            "tagName": "Segment Tree",
+            "problemsSolved": 1,
+            "count": 1,
+            "name": "Segment Tree",
+            "category": "Advanced"
+          },
+          {
+            "tagName": "Monotonic Stack",
+            "problemsSolved": 14,
+            "count": 14,
+            "name": "Monotonic Stack",
+            "category": "Advanced"
+          },
+          {
+            "tagName": "Tree",
+            "problemsSolved": 34,
+            "count": 34,
+            "name": "Tree",
+            "category": "Intermediate"
+          },
+          {
+            "tagName": "Binary Tree",
+            "problemsSolved": 34,
+            "count": 34,
+            "name": "Binary Tree",
+            "category": "Intermediate"
+          },
+          {
+            "tagName": "Hash Table",
+            "problemsSolved": 32,
+            "count": 32,
+            "name": "Hash Table",
+            "category": "Intermediate"
+          },
+          {
+            "tagName": "Ordered Set",
+            "problemsSolved": 1,
+            "count": 1,
+            "name": "Ordered Set",
+            "category": "Intermediate"
+          },
+          {
+            "tagName": "Greedy",
+            "problemsSolved": 10,
+            "count": 10,
+            "name": "Greedy",
+            "category": "Intermediate"
+          },
+          {
+            "tagName": "Binary Search",
+            "problemsSolved": 9,
+            "count": 9,
+            "name": "Binary Search",
+            "category": "Intermediate"
+          },
+          {
+            "tagName": "Depth-First Search",
+            "problemsSolved": 30,
+            "count": 30,
+            "name": "Depth-First Search",
+            "category": "Intermediate"
+          },
+          {
+            "tagName": "Breadth-First Search",
+            "problemsSolved": 13,
+            "count": 13,
+            "name": "Breadth-First Search",
+            "category": "Intermediate"
+          },
+          {
+            "tagName": "Recursion",
+            "problemsSolved": 16,
+            "count": 16,
+            "name": "Recursion",
+            "category": "Intermediate"
+          },
+          {
+            "tagName": "Sliding Window",
+            "problemsSolved": 11,
+            "count": 11,
+            "name": "Sliding Window",
+            "category": "Intermediate"
+          },
+          {
+            "tagName": "Bit Manipulation",
+            "problemsSolved": 26,
+            "count": 26,
+            "name": "Bit Manipulation",
+            "category": "Intermediate"
+          },
+          {
+            "tagName": "Math",
+            "problemsSolved": 32,
+            "count": 32,
+            "name": "Math",
+            "category": "Intermediate"
+          },
+          {
+            "tagName": "Design",
+            "problemsSolved": 8,
+            "count": 8,
+            "name": "Design",
+            "category": "Intermediate"
+          },
+          {
+            "tagName": "Brainteaser",
+            "problemsSolved": 1,
+            "count": 1,
+            "name": "Brainteaser",
+            "category": "Intermediate"
+          },
+          {
+            "tagName": "Array",
+            "problemsSolved": 89,
+            "count": 89,
+            "name": "Array",
+            "category": "Fundamental"
+          },
+          {
+            "tagName": "Matrix",
+            "problemsSolved": 14,
+            "count": 14,
+            "name": "Matrix",
+            "category": "Fundamental"
+          },
+          {
+            "tagName": "String",
+            "problemsSolved": 39,
+            "count": 39,
+            "name": "String",
+            "category": "Fundamental"
+          },
+          {
+            "tagName": "Simulation",
+            "problemsSolved": 19,
+            "count": 19,
+            "name": "Simulation",
+            "category": "Fundamental"
+          },
+          {
+            "tagName": "Enumeration",
+            "problemsSolved": 4,
+            "count": 4,
+            "name": "Enumeration",
+            "category": "Fundamental"
+          },
+          {
+            "tagName": "Sorting",
+            "problemsSolved": 23,
+            "count": 23,
+            "name": "Sorting",
+            "category": "Fundamental"
+          },
+          {
+            "tagName": "Stack",
+            "problemsSolved": 40,
+            "count": 40,
+            "name": "Stack",
+            "category": "Fundamental"
+          },
+          {
+            "tagName": "Queue",
+            "problemsSolved": 3,
+            "count": 3,
+            "name": "Queue",
+            "category": "Fundamental"
+          },
+          {
+            "tagName": "Linked List",
+            "problemsSolved": 16,
+            "count": 16,
+            "name": "Linked List",
+            "category": "Fundamental"
+          },
+          {
+            "tagName": "Two Pointers",
+            "problemsSolved": 20,
+            "count": 20,
+            "name": "Two Pointers",
+            "category": "Fundamental"
+          }
+        ],
+        "submissions": [
+          {
+            "name": "Path Sum III",
+            "date": "6/6/2026, 3:26:18 AM",
+            "status": "Accepted",
+            "language": "java",
+            "memory": "Unknown",
+            "runtime": "Unknown",
+            "difficulty": "Unknown"
+          },
+          {
+            "name": "Binary Tree Paths",
+            "date": "6/5/2026, 6:02:01 AM",
+            "status": "Accepted",
+            "language": "java",
+            "memory": "Unknown",
+            "runtime": "Unknown",
+            "difficulty": "Unknown"
+          },
+          {
+            "name": "Lowest Common Ancestor of a Binary Tree",
+            "date": "6/5/2026, 3:35:57 AM",
+            "status": "Accepted",
+            "language": "java",
+            "memory": "Unknown",
+            "runtime": "Unknown",
+            "difficulty": "Unknown"
+          },
+          {
+            "name": "Lowest Common Ancestor of a Binary Tree",
+            "date": "6/5/2026, 3:31:50 AM",
+            "status": "Accepted",
+            "language": "java",
+            "memory": "Unknown",
+            "runtime": "Unknown",
+            "difficulty": "Unknown"
+          },
+          {
+            "name": "Lowest Common Ancestor of a Binary Search Tree",
+            "date": "6/5/2026, 3:11:10 AM",
+            "status": "Accepted",
+            "language": "java",
+            "memory": "Unknown",
+            "runtime": "Unknown",
+            "difficulty": "Unknown"
+          },
+          {
+            "name": "Kth Smallest Element in a BST",
+            "date": "6/5/2026, 2:45:36 AM",
+            "status": "Accepted",
+            "language": "java",
+            "memory": "Unknown",
+            "runtime": "Unknown",
+            "difficulty": "Unknown"
+          },
+          {
+            "name": "Validate Binary Search Tree",
+            "date": "6/5/2026, 2:21:34 AM",
+            "status": "Accepted",
+            "language": "java",
+            "memory": "Unknown",
+            "runtime": "Unknown",
+            "difficulty": "Unknown"
+          },
+          {
+            "name": "Validate Binary Search Tree",
+            "date": "6/5/2026, 2:19:50 AM",
+            "status": "Runtime Error",
+            "language": "java",
+            "memory": "Unknown",
+            "runtime": "Unknown",
+            "difficulty": "Unknown"
+          },
+          {
+            "name": "Validate Binary Search Tree",
+            "date": "6/5/2026, 2:18:29 AM",
+            "status": "Runtime Error",
+            "language": "java",
+            "memory": "Unknown",
+            "runtime": "Unknown",
+            "difficulty": "Unknown"
+          },
+          {
+            "name": "Subtree of Another Tree",
+            "date": "6/4/2026, 5:00:11 PM",
+            "status": "Accepted",
+            "language": "java",
+            "memory": "Unknown",
+            "runtime": "Unknown",
+            "difficulty": "Unknown"
+          },
+          {
+            "name": "Excel Sheet Column Number",
+            "date": "6/3/2026, 5:43:25 AM",
+            "status": "Accepted",
+            "language": "java",
+            "memory": "Unknown",
+            "runtime": "Unknown",
+            "difficulty": "Unknown"
+          },
+          {
+            "name": "Reverse Words in a String III",
+            "date": "6/3/2026, 4:39:27 AM",
+            "status": "Accepted",
+            "language": "java",
+            "memory": "Unknown",
+            "runtime": "Unknown",
+            "difficulty": "Unknown"
+          },
+          {
+            "name": "Flatten Binary Tree to Linked List",
+            "date": "6/3/2026, 4:16:33 AM",
+            "status": "Accepted",
+            "language": "java",
+            "memory": "Unknown",
+            "runtime": "Unknown",
+            "difficulty": "Unknown"
+          },
+          {
+            "name": "Construct Binary Tree from Inorder and Postorder Traversal",
+            "date": "6/2/2026, 3:24:49 PM",
+            "status": "Accepted",
+            "language": "java",
+            "memory": "Unknown",
+            "runtime": "Unknown",
+            "difficulty": "Unknown"
+          },
+          {
+            "name": "Construct Binary Tree from Preorder and Inorder Traversal",
+            "date": "6/2/2026, 2:40:16 PM",
+            "status": "Accepted",
+            "language": "java",
+            "memory": "Unknown",
+            "runtime": "Unknown",
+            "difficulty": "Unknown"
+          }
+        ],
+        "languages": [],
+        "reputation": 0,
+        "extra": {
+          "easy": 85,
+          "medium": 97,
+          "hard": 17,
+          "globalRanking": 795823,
+          "avatar": "",
+          "heatmap": [
+            {
+              "date": "2026-02-27",
+              "count": 2
+            },
+            {
+              "date": "2026-03-25",
+              "count": 4
+            },
+            {
+              "date": "2026-03-26",
+              "count": 12
+            },
+            {
+              "date": "2026-03-27",
+              "count": 6
+            },
+            {
+              "date": "2026-03-28",
+              "count": 5
+            },
+            {
+              "date": "2026-03-29",
+              "count": 33
+            },
+            {
+              "date": "2026-03-30",
+              "count": 20
+            },
+            {
+              "date": "2026-03-31",
+              "count": 15
+            },
+            {
+              "date": "2026-04-01",
+              "count": 9
+            },
+            {
+              "date": "2026-04-02",
+              "count": 15
+            },
+            {
+              "date": "2026-04-03",
+              "count": 4
+            },
+            {
+              "date": "2026-04-04",
+              "count": 4
+            },
+            {
+              "date": "2026-04-05",
+              "count": 9
+            },
+            {
+              "date": "2026-04-06",
+              "count": 2
+            },
+            {
+              "date": "2026-04-07",
+              "count": 2
+            },
+            {
+              "date": "2026-04-08",
+              "count": 4
+            },
+            {
+              "date": "2026-04-09",
+              "count": 1
+            },
+            {
+              "date": "2026-04-10",
+              "count": 8
+            },
+            {
+              "date": "2026-04-11",
+              "count": 11
+            },
+            {
+              "date": "2026-04-12",
+              "count": 14
+            },
+            {
+              "date": "2026-04-13",
+              "count": 1
+            },
+            {
+              "date": "2026-04-14",
+              "count": 2
+            },
+            {
+              "date": "2026-04-15",
+              "count": 6
+            },
+            {
+              "date": "2026-04-16",
+              "count": 14
+            },
+            {
+              "date": "2026-04-17",
+              "count": 6
+            },
+            {
+              "date": "2026-04-18",
+              "count": 10
+            },
+            {
+              "date": "2026-04-19",
+              "count": 1
+            },
+            {
+              "date": "2026-04-20",
+              "count": 1
+            },
+            {
+              "date": "2026-04-21",
+              "count": 4
+            },
+            {
+              "date": "2026-04-22",
+              "count": 9
+            },
+            {
+              "date": "2026-04-23",
+              "count": 3
+            },
+            {
+              "date": "2026-04-24",
+              "count": 5
+            },
+            {
+              "date": "2026-04-25",
+              "count": 16
+            },
+            {
+              "date": "2026-04-26",
+              "count": 1
+            },
+            {
+              "date": "2026-04-27",
+              "count": 1
+            },
+            {
+              "date": "2026-04-28",
+              "count": 1
+            },
+            {
+              "date": "2026-04-29",
+              "count": 4
+            },
+            {
+              "date": "2026-04-30",
+              "count": 5
+            },
+            {
+              "date": "2026-05-02",
+              "count": 2
+            },
+            {
+              "date": "2026-05-03",
+              "count": 1
+            },
+            {
+              "date": "2026-05-04",
+              "count": 3
+            },
+            {
+              "date": "2026-05-05",
+              "count": 2
+            },
+            {
+              "date": "2026-05-06",
+              "count": 7
+            },
+            {
+              "date": "2026-05-07",
+              "count": 10
+            },
+            {
+              "date": "2026-05-08",
+              "count": 6
+            },
+            {
+              "date": "2026-05-09",
+              "count": 12
+            },
+            {
+              "date": "2026-05-10",
+              "count": 1
+            },
+            {
+              "date": "2026-05-11",
+              "count": 10
+            },
+            {
+              "date": "2026-05-12",
+              "count": 8
+            },
+            {
+              "date": "2026-05-13",
+              "count": 6
+            },
+            {
+              "date": "2026-05-14",
+              "count": 9
+            },
+            {
+              "date": "2026-05-15",
+              "count": 12
+            },
+            {
+              "date": "2026-05-16",
+              "count": 4
+            },
+            {
+              "date": "2026-05-17",
+              "count": 8
+            },
+            {
+              "date": "2026-05-18",
+              "count": 7
+            },
+            {
+              "date": "2026-05-19",
+              "count": 10
+            },
+            {
+              "date": "2026-05-20",
+              "count": 17
+            },
+            {
+              "date": "2026-05-21",
+              "count": 6
+            },
+            {
+              "date": "2026-05-22",
+              "count": 8
+            },
+            {
+              "date": "2026-05-23",
+              "count": 1
+            },
+            {
+              "date": "2026-05-24",
+              "count": 3
+            },
+            {
+              "date": "2026-05-25",
+              "count": 3
+            },
+            {
+              "date": "2026-05-26",
+              "count": 4
+            },
+            {
+              "date": "2026-05-27",
+              "count": 6
+            },
+            {
+              "date": "2026-05-28",
+              "count": 3
+            },
+            {
+              "date": "2026-05-29",
+              "count": 1
+            },
+            {
+              "date": "2026-05-30",
+              "count": 28
+            },
+            {
+              "date": "2026-05-31",
+              "count": 1
+            },
+            {
+              "date": "2026-06-01",
+              "count": 6
+            },
+            {
+              "date": "2026-06-02",
+              "count": 3
+            },
+            {
+              "date": "2026-06-03",
+              "count": 3
+            },
+            {
+              "date": "2026-06-04",
+              "count": 1
+            },
+            {
+              "date": "2026-06-05",
+              "count": 8
+            },
+            {
+              "date": "2026-06-06",
+              "count": 1
+            }
+          ],
+          "languages": [],
+          "countryRank": 0,
+          "globalRank": 0,
+          "name": "mTQb0YqjQb",
+          "country": "",
+          "contests": [],
+          "partiallySolved": 0,
+          "fullySolved": 0
+        },
+        "highestRating": 1469,
+        "resolutionDetails": {
+          "strategyUsed": "backup",
+          "timestamp": "2026-06-06T04:33:36.595Z"
+        }
+      }
+    },
+    "totalSolved": 199,
+    "updatedAt": "2026-06-06T04:33:37.292Z",
+    "username": "mTQb0YqjQb"
   }
 ]

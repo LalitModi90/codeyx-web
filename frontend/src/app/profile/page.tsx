@@ -16,6 +16,23 @@ import { platformService } from '@/services/platform.service';
 import { projectService } from '@/services/project.service';
 import { useSocket } from '@/hooks/useSocket';
 import AddUniversityModal from '@/components/AddUniversityModal';
+import ActivityHeatmap from '@/components/dashboard/ActivityHeatmap';
+
+const getLanguageColor = (lang: string) => {
+  const cleanLang = lang.trim().toLowerCase();
+  const m: Record<string, string> = {
+    typescript: '#3178c6', javascript: '#f1e05a', python: '#3572A5',
+    go: '#00ADD8', java: '#b07219', 'c++': '#f34b7d', rust: '#dea584',
+    html: '#e34c26', css: '#563d7c', vue: '#41b883', ruby: '#701516',
+    'c#': '#178600', dart: '#00B4AB', shell: '#89e051', swift: '#fa7343',
+    react: '#61dafb', 'next.js': '#000000', 'tailwind css': '#38bdf8',
+    'node.js': '#339933', express: '#000000', mongodb: '#47A248',
+    graphql: '#e10098', docker: '#2496ed', aws: '#FF9900',
+    scss: '#c6538c', less: '#1d365d', php: '#4F5D95', kotlin: '#A97BFF',
+    svelte: '#ff3e00', 'vue.js': '#41b883', angular: '#dd1b16',
+  };
+  return m[cleanLang] || '#8b949e';
+};
 
 const mockFollowersList: any[] = [];
 const mockFollowingList: any[] = [];
@@ -386,6 +403,20 @@ export default function PublicProfilePage() {
   const [achievementsList, setAchievementsList] = useState<any[]>([]);
   const [topLanguagesList, setTopLanguagesList] = useState<{name: string, count: number, percent: number}[]>([]);
   const [heatmapMap, setHeatmapMap] = useState<Record<string, number>>({});
+  const [themeMode, setThemeMode] = useState<'dark' | 'light'>('dark');
+
+  React.useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const isDark = document.documentElement.classList.contains('dark');
+    setThemeMode(isDark ? 'dark' : 'light');
+    
+    const observer = new MutationObserver(() => {
+      const isDark = document.documentElement.classList.contains('dark');
+      setThemeMode(isDark ? 'dark' : 'light');
+    });
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    return () => observer.disconnect();
+  }, []);
   const [recentActivityList, setRecentActivityList] = useState<any[]>([]);
 
   const [courses, setCourses] = useState<{ title: string; author: string; status: string; image: string; link: string }[]>([]);
@@ -740,7 +771,6 @@ export default function PublicProfilePage() {
 
             return { ...p, isConnected: true, link: platformLink };
           }));
-
           // Aggregate heatmap and recent activity
           const aggHeatmap: Record<string, number> = {};
           const allRecent: any[] = [];
@@ -1341,20 +1371,26 @@ export default function PublicProfilePage() {
                   </div>
                 ) : (
                   <div className="flex-1 flex flex-col gap-4">
-                    {topLanguagesList.map((lang, i) => (
-                      <div key={i} className="flex flex-col gap-1.5">
-                        <div className="flex items-center justify-between text-sm">
-                          <span className="font-bold text-black dark:text-white">{lang.name}</span>
-                          <span className="font-medium text-gray-500">{lang.percent}%</span>
+                    {topLanguagesList.map((lang, i) => {
+                      const color = getLanguageColor(lang.name);
+                      return (
+                        <div key={i} className="flex flex-col gap-1.5">
+                          <div className="flex items-center justify-between text-sm">
+                            <div className="flex items-center gap-2">
+                              <div className="w-2 h-2 rounded-full" style={{ background: color }} />
+                              <span className="font-bold text-black dark:text-white">{lang.name}</span>
+                            </div>
+                            <span className="font-medium" style={{ color }}>{lang.percent}%</span>
+                          </div>
+                          <div className="h-2 w-full bg-gray-200 dark:bg-white/5 rounded-full overflow-hidden">
+                            <div 
+                              className="h-full rounded-full transition-all duration-1000" 
+                              style={{ width: `${lang.percent}%`, background: color }}
+                            />
+                          </div>
                         </div>
-                        <div className="h-2 w-full bg-gray-200 dark:bg-white/5 rounded-full overflow-hidden">
-                          <div 
-                            className="h-full bg-orange-500 rounded-full transition-all duration-1000" 
-                            style={{ width: `${lang.percent}%` }}
-                          />
-                        </div>
-                      </div>
-                    ))}
+                      );
+                    })}
                   </div>
                 )}
               </div>
@@ -1534,94 +1570,11 @@ export default function PublicProfilePage() {
         {activeTab === 'Activity' && (
           <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
             {/* Heatmap Section */}
-            <div className="bg-gray-50 dark:bg-[#0A0A0C] border border-gray-200 dark:border-white/5 rounded-3xl p-6 mb-6">
-              <h2 className="text-lg font-bold text-black dark:text-white mb-6">Contribution Activity</h2>
-
-              <div className="w-full overflow-x-auto scrollbar-hide pb-4">
-                <div className="flex gap-3 min-w-max">
-                  {/* Y-axis Labels (Days) */}
-                  <div className="flex flex-col justify-between text-[10px] text-gray-500 font-bold py-[2px] mt-1 pr-2">
-                    <span className="h-[14px] leading-[14px]">Mon</span>
-                    <span className="h-[14px] leading-[14px]"></span>
-                    <span className="h-[14px] leading-[14px]">Wed</span>
-                    <span className="h-[14px] leading-[14px]"></span>
-                    <span className="h-[14px] leading-[14px]">Fri</span>
-                    <span className="h-[14px] leading-[14px]"></span>
-                    <span className="h-[14px] leading-[14px]"></span>
-                  </div>
-
-                  {/* Real Dynamic Heatmap based on the last 364 days */}
-                  {(() => {
-                    const today = new Date();
-                    // Generate 52 weeks of 7 days = 364 days ending on today
-                    const days = [];
-                    for (let i = 363; i >= 0; i--) {
-                      const d = new Date(today);
-                      d.setDate(d.getDate() - i);
-                      days.push(d);
-                    }
-                    
-                    const weeks = [];
-                    for (let i = 0; i < 52; i++) {
-                      weeks.push(days.slice(i * 7, i * 7 + 7));
-                    }
-                    
-                    // Group weeks by month for the labels
-                    const months: { month: number, name: string, weekStart: number, span: number }[] = [];
-                    let currentMonth = -1;
-                    weeks.forEach((week, wIdx) => {
-                       const monthOfFirstDay = week[0].getMonth();
-                       if (monthOfFirstDay !== currentMonth) {
-                          months.push({ month: monthOfFirstDay, name: week[0].toLocaleString('default', { month: 'short' }), weekStart: wIdx, span: 1 });
-                          currentMonth = monthOfFirstDay;
-                       } else {
-                          months[months.length - 1].span += 1;
-                       }
-                    });
-
-                    return (
-                      <div className="flex gap-1 pb-6">
-                         {weeks.map((week, weekIdx) => (
-                           <div key={weekIdx} className="flex flex-col gap-1 relative">
-                             {/* Month Label */}
-                             {months.find(m => m.weekStart === weekIdx) && (
-                               <span className="absolute -bottom-5 text-[10px] text-gray-600 dark:text-gray-400 font-bold whitespace-nowrap">
-                                 {months.find(m => m.weekStart === weekIdx)?.name}
-                               </span>
-                             )}
-                             {week.map((day, dayIdx) => {
-                               // Calculate YYYY-MM-DD using local time
-                               const year = day.getFullYear();
-                               const month = String(day.getMonth() + 1).padStart(2, '0');
-                               const date = String(day.getDate()).padStart(2, '0');
-                               const dateStr = `${year}-${month}-${date}`;
-                               
-                               const count = heatmapMap[dateStr] || 0;
-                               
-                               let bg = 'bg-gray-200 dark:bg-white/5';
-                               if (count > 0) {
-                                  bg = count > 5 ? 'bg-green-600 dark:bg-green-500' : count > 2 ? 'bg-green-500 dark:bg-green-600' : 'bg-green-300 dark:bg-green-800';
-                               }
-                               return (
-                                 <div key={dayIdx} className={`w-[14px] h-[14px] rounded-[3px] ${bg} hover:ring-1 hover:ring-black dark:hover:ring-white transition-all cursor-pointer`} title={`${count} contributions on ${dateStr}`} />
-                               );
-                             })}
-                           </div>
-                         ))}
-                      </div>
-                    );
-                  })()}
-                </div>
-              </div>
-
-              <div className="flex items-center justify-end gap-2 text-[10px] text-gray-500 font-bold uppercase tracking-wider mt-2">
-                <span>Less</span>
-                <div className="w-[14px] h-[14px] rounded-[3px] bg-gray-200 dark:bg-white/5"></div>
-                <div className="w-[14px] h-[14px] rounded-[3px] bg-green-300 dark:bg-green-800"></div>
-                <div className="w-[14px] h-[14px] rounded-[3px] bg-green-500 dark:bg-green-600"></div>
-                <div className="w-[14px] h-[14px] rounded-[3px] bg-green-600 dark:bg-green-500"></div>
-                <span>More</span>
-              </div>
+            <div className="mb-6">
+              <ActivityHeatmap 
+                activityData={Object.entries(heatmapMap).map(([date, count]) => ({ date, count }))}
+                theme={themeMode}
+              />
             </div>
 
             {/* Recent Activity List */}

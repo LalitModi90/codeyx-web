@@ -8,9 +8,9 @@ import TopNavbar from '../../../../components/shared/TopNavbar';
 import ProfileHeader from '../../../../components/leetcode/ProfileHeader';
 import DailyChallenge from '../../../../components/leetcode/DailyChallenge';
 import PerformanceInsights from '../../../../components/leetcode/PerformanceInsights';
-import ActivityHeatmap from '../../../../components/leetcode/ActivityHeatmap';
+import ActivityHeatmap from '../../../../components/dashboard/ActivityHeatmap';
 
-import { Flame, RefreshCw } from 'lucide-react';
+import { Flame, RefreshCw, Activity } from 'lucide-react';
 import { ResponsiveContainer, PieChart, Pie, Cell, Tooltip } from 'recharts';
 
 // Custom GFG 5-Level Difficulty Breakdown Chart
@@ -369,7 +369,7 @@ export default function GeeksforGeeksPage() {
     }
   };
 
-  const totalSolved = lcData?.totalSolved || 0;
+  const totalSolved = lcData?.stats?.totalSolved || lcData?.totalSolved || 0;
   const streakDays = lcData?.stats?.streak || lcData?.stats?.metadata?.streak || 0;
 
   const profileRankNum = lcData?.stats?.globalRank || lcData?.stats?.instituteRank || 0;
@@ -567,11 +567,35 @@ export default function GeeksforGeeksPage() {
 
               {/* Heatmap Section if GFG returns any data */}
               {(lcData?.stats?.extra?.heatmap || lcData?.stats?.heatmap || []).length > 0 && (
-                <ActivityHeatmap 
-                  activityData={lcData?.stats?.extra?.heatmap || lcData?.stats?.heatmap || []}
-                  yearlyStreak={streakDays}
-                  activeDaysCount={(lcData?.stats?.extra?.heatmap || lcData?.stats?.heatmap || []).length}
-                />
+                <div className={`${brandColors.card} border border-white/5 rounded-[24px] p-6 shadow-xl`}>
+                  <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                    <div className="flex-1">
+                      <div className="flex items-center gap-2 mb-1">
+                        <Activity size={16} style={{ color: brandColors.orange }} />
+                        <h3 className="font-bold text-sm text-white">Coding Activity</h3>
+                        <span className="text-[10px] text-gray-500 ml-2">Keep the streak alive!</span>
+                      </div>
+                      <div className="mt-4 opacity-90 hover:opacity-100 transition-opacity">
+                        <ActivityHeatmap 
+                          activityData={lcData?.stats?.extra?.heatmap || lcData?.stats?.heatmap || []}
+                          theme="dark"
+                          platformName="GeeksforGeeks"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="flex md:flex-col gap-6 md:w-32 shrink-0">
+                      <div>
+                        <p className="text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-1">Longest Streak</p>
+                        <p className="text-xl font-black" style={{ color: brandColors.orange }}>{streakDays} <span className="text-[10px] font-bold">days</span></p>
+                      </div>
+                      <div>
+                        <p className="text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-1">Total Active Days</p>
+                        <p className="text-xl font-black" style={{ color: brandColors.orange }}>{(lcData?.stats?.extra?.heatmap || lcData?.stats?.heatmap || []).length} <span className="text-[10px] font-bold">days</span></p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               )}
             </div>
 

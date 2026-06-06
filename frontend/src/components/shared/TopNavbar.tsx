@@ -447,26 +447,26 @@ export default function TopNavbar() {
 
                             // Resolve human readable metric label on hover
                             let label = 'Platform Score';
-                            let score = dbData.rating || dbData.totalSolved || dbData.stats?.publicRepos || 0;
+                            let score = dbData.stats?.rating || dbData.stats?.totalSolved || dbData.rating || dbData.totalSolved || dbData.stats?.publicRepos || 0;
                             
                             if (platform.id === 'leetcode') {
                               label = 'Solved Problems';
-                              score = dbData.totalSolved || 0;
+                              score = dbData.stats?.totalSolved || dbData.totalSolved || 0;
                             } else if (platform.id === 'codechef') {
                               label = 'Contest Rating';
-                              score = dbData.rating || 0;
+                              score = dbData.stats?.rating || dbData.rating || 0;
                             } else if (platform.id === 'hackerrank') {
                               label = 'Global Rank';
-                              score = dbData.rating || 0;
+                              score = dbData.stats?.rating || dbData.rating || 0;
                             } else if (platform.id === 'codeforces') {
                               label = 'Contest Rating';
-                              score = dbData.rating || 0;
+                              score = dbData.stats?.rating || dbData.rating || 0;
                             } else if (platform.id === 'atcoder') {
                               label = 'Contest Rating';
-                              score = dbData.rating || 0;
+                              score = dbData.stats?.rating || dbData.rating || 0;
                             } else if (platform.id === 'github') {
                               label = 'Public Repositories';
-                              score = dbData.totalSolved || dbData.stats?.publicRepos || 0;
+                              score = dbData.stats?.totalSolved || dbData.stats?.publicRepos || dbData.totalSolved || 0;
                             }
 
                             return (
@@ -534,11 +534,21 @@ export default function TopNavbar() {
                           const renderedConnected = realPlatforms.filter(p => platformsList.some(pl => pl.id === p.platform));
                           const connectedCount = renderedConnected.length;
                           const totalScore = renderedConnected.reduce((sum, p) => {
-                            let score = p.rating || p.totalSolved || p.stats?.publicRepos || 0;
+                            let score = 0;
                             if (p.platform === 'leetcode') {
-                              score = p.totalSolved || 0;
+                              score = p.stats?.totalSolved || p.totalSolved || 0;
+                            } else if (p.platform === 'codechef') {
+                              score = p.stats?.rating || p.rating || 0;
+                            } else if (p.platform === 'hackerrank') {
+                              score = p.stats?.rating || p.rating || 0;
+                            } else if (p.platform === 'codeforces') {
+                              score = p.stats?.rating || p.rating || 0;
+                            } else if (p.platform === 'atcoder') {
+                              score = p.stats?.rating || p.rating || 0;
                             } else if (p.platform === 'github') {
-                              score = p.totalSolved || p.stats?.publicRepos || 0;
+                              score = p.stats?.totalSolved || p.stats?.publicRepos || p.totalSolved || 0;
+                            } else {
+                              score = p.stats?.rating || p.stats?.totalSolved || p.rating || p.totalSolved || 0;
                             }
                             return sum + score;
                           }, 0);

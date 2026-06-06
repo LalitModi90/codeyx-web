@@ -3,12 +3,21 @@ import React from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import AuthVisuals from '@/components/AuthVisuals';
-import { SignIn } from '@clerk/nextjs';
+import { SignIn, useAuth } from '@clerk/nextjs';
+import { useRouter } from 'next/navigation';
 
 import { useTheme } from '@/components/ThemeProvider';
 
 export default function LoginPage() {
   const { theme } = useTheme();
+  const { isLoaded, isSignedIn } = useAuth();
+  const router = useRouter();
+
+  React.useEffect(() => {
+    if (isLoaded && isSignedIn) {
+      router.replace('/dashboard');
+    }
+  }, [isLoaded, isSignedIn, router]);
   
   return (
     <main className="min-h-screen flex bg-[var(--background)]">

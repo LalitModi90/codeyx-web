@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { projectService } from '@/services/project.service';
 import TopNavbar from '@/components/shared/TopNavbar';
+import ActivityHeatmap from '@/components/dashboard/ActivityHeatmap';
 
 interface Cell { date: string; count: number; }
 
@@ -229,31 +230,34 @@ export default function PortfolioPage({ params }: { params: { username: string }
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            className="p-6 rounded-3xl border bg-[#0D1117]/80 border-[#30363D] backdrop-blur-md shadow-2xl relative overflow-hidden"
           >
-            <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
-              <div className="flex items-center gap-2">
-                <Calendar className="w-4 h-4 text-emerald-400" />
-                <h3 className="font-extrabold text-xs uppercase tracking-wider text-white">Contribution Heatmap</h3>
-              </div>
-              <div className="flex items-center gap-4 text-xs">
-                <span>Total: <b className="text-emerald-400">{githubStats?.metadata?.extra?.totalContributions || 0}</b></span>
-                <span>Active Days: <b className="text-[#58A6FF]">{activeDays}</b></span>
-              </div>
-            </div>
-            <div className="overflow-x-auto pb-2">
-              <div className="flex gap-[3px] min-w-max">
-                {weeks.map((week, wi) => (
-                  <div key={wi} className="flex flex-col gap-[3px]">
-                    {week.map((cell, di) => (
-                      <div
-                        key={di}
-                        className={`w-[10px] h-[10px] rounded-[2px] cursor-pointer transition-all duration-150 ${getHeatmapColor(cell.count)}`}
-                        title={`${cell.count} contributions on ${cell.date}`}
-                      />
-                    ))}
+            <div className="bg-[#161B22]/60 border border-[#30363D] rounded-[24px] p-6 shadow-xl">
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                <div className="flex-1">
+                  <div className="flex items-center gap-2 mb-1">
+                    <Calendar className="w-4 h-4 text-[#58A6FF]" />
+                    <h3 className="font-bold text-sm text-white">Coding Activity</h3>
+                    <span className="text-[10px] text-gray-500 ml-2">GitHub Contribution graph</span>
                   </div>
-                ))}
+                  <div className="mt-4 opacity-90 hover:opacity-100 transition-opacity">
+                    <ActivityHeatmap 
+                      activityData={calendarCells}
+                      theme="dark"
+                      platformName="GitHub"
+                    />
+                  </div>
+                </div>
+
+                <div className="flex md:flex-col gap-6 md:w-32 shrink-0">
+                  <div>
+                    <p className="text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-1">Longest Streak</p>
+                    <p className="text-xl font-black text-[#58A6FF]">{githubStats?.metadata?.streak || 0} <span className="text-[10px] font-bold">days</span></p>
+                  </div>
+                  <div>
+                    <p className="text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-1">Total Active Days</p>
+                    <p className="text-xl font-black text-[#58A6FF]">{activeDays} <span className="text-[10px] font-bold">days</span></p>
+                  </div>
+                </div>
               </div>
             </div>
           </motion.div>

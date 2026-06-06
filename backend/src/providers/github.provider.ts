@@ -16,12 +16,12 @@ export class GitHubProvider implements IProfileProvider {
    * Primary API: REST + GraphQL Hybrid
    */
   async fetchPrimary(username: string): Promise<any> {
-    const headers: Record<string, string> = {
+    let headers: Record<string, string> = {
       'User-Agent': 'Codeyx-Developer-Dashboard',
       'Accept': 'application/vnd.github.v3+json',
     };
     
-    const token = this.getRandomGithubToken();
+    let token = this.getRandomGithubToken();
     if (token) {
       headers['Authorization'] = `token ${token}`;
     }
@@ -31,12 +31,36 @@ export class GitHubProvider implements IProfileProvider {
     const orgsUrl = `https://api.github.com/users/${username}/orgs`;
     const eventsUrl = `https://api.github.com/users/${username}/events?per_page=100`;
 
-    const [userRes, reposRes, orgsRes, eventsRes] = await Promise.all([
-      axios.get(userUrl, { headers }),
-      axios.get(reposUrl, { headers }).catch(() => ({ data: [] })),
-      axios.get(orgsUrl, { headers }).catch(() => ({ data: [] })),
-      axios.get(eventsUrl, { headers }).catch(() => ({ data: [] })),
-    ]);
+    let userRes;
+    let reposRes;
+    let orgsRes;
+    let eventsRes;
+
+    try {
+      [userRes, reposRes, orgsRes, eventsRes] = await Promise.all([
+        axios.get(userUrl, { headers }),
+        axios.get(reposUrl, { headers }).catch(() => ({ data: [] })),
+        axios.get(orgsUrl, { headers }).catch(() => ({ data: [] })),
+        axios.get(eventsUrl, { headers }).catch(() => ({ data: [] })),
+      ]);
+    } catch (err: any) {
+      if (err.response?.status === 401 && token) {
+        console.warn('[GitHubProvider] API returned 401 Unauthorized. Retrying without token...');
+        headers = {
+          'User-Agent': 'Codeyx-Developer-Dashboard',
+          'Accept': 'application/vnd.github.v3+json',
+        };
+        token = null;
+        [userRes, reposRes, orgsRes, eventsRes] = await Promise.all([
+          axios.get(userUrl, { headers }),
+          axios.get(reposUrl, { headers }).catch(() => ({ data: [] })),
+          axios.get(orgsUrl, { headers }).catch(() => ({ data: [] })),
+          axios.get(eventsUrl, { headers }).catch(() => ({ data: [] })),
+        ]);
+      } else {
+        throw err;
+      }
+    }
 
     const user = userRes.data;
     if (!user || !user.login) {
@@ -206,14 +230,46 @@ export class GitHubProvider implements IProfileProvider {
         });
       });
     } else {
-      // Estimate daily count from REST events (e.g. PushEvents etc)
-      events.forEach((ev: any) => {
-        if (ev.created_at) {
-          const dateStr = ev.created_at.split('T')[0];
-          heatmapObj[dateStr] = (heatmapObj[dateStr] || 0) + 1;
+      // Fallback 1: Scrape from public user contributions page
+      let scrapedSuccess = false;
+      try {
+        const contributionsUrl = `https://github.com/users/${username}/contributions`;
+        const contribRes = await axios.get(contributionsUrl, {
+          headers: {
+            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+            'Accept': 'text/html',
+          },
+          timeout: 8000
+        });
+        const $contrib = cheerio.load(contribRes.data);
+        const elements = $contrib('rect.ContributionCalendar-day, td.ContributionCalendar-day');
+        if (elements.length > 0) {
+          elements.each((i, el) => {
+            const date = $contrib(el).attr('data-date');
+            const count = parseInt($contrib(el).attr('data-count') || '0', 10) || parseInt($contrib(el).attr('data-level') || '0', 10);
+            if (date && count > 0) {
+              heatmapObj[date] = count;
+            }
+          });
+          const totalText = $contrib('h2').text().replace(/[^0-9]/g, '').trim();
+          totalContributions = parseInt(totalText, 10) || Object.values(heatmapObj).reduce((a, b) => a + b, 0) || 0;
+          scrapedSuccess = true;
+          console.log(`[GitHubProvider] Successfully scraped ${Object.keys(heatmapObj).length} contributions for ${username}`);
         }
-      });
-      totalContributions = Object.values(heatmapObj).reduce((a, b) => a + b, 0) || 0;
+      } catch (contribErr: any) {
+        console.warn('[GitHubProvider] Scraped contributions fetch failed:', contribErr.message);
+      }
+
+      if (!scrapedSuccess) {
+        // Fallback 2: Estimate daily count from REST events (e.g. PushEvents etc)
+        events.forEach((ev: any) => {
+          if (ev.created_at) {
+            const dateStr = ev.created_at.split('T')[0];
+            heatmapObj[dateStr] = (heatmapObj[dateStr] || 0) + 1;
+          }
+        });
+        totalContributions = Object.values(heatmapObj).reduce((a, b) => a + b, 0) || 0;
+      }
     }
 
     const heatmap = Object.entries(heatmapObj).map(([date, count]) => ({
@@ -370,6 +426,30 @@ export class GitHubProvider implements IProfileProvider {
     const contributionsText = $('h2.f4.text-normal.mb-2').text().replace(/[^0-9]/g, '').trim();
     const contributions = parseInt(contributionsText) || 0;
 
+    // Parse contribution calendar heatmap via sub-scrape
+    const scrapedHeatmap: { date: string; count: number }[] = [];
+    try {
+      const contributionsUrl = `https://github.com/users/${username}/contributions`;
+      const contribRes = await axios.get(contributionsUrl, {
+        headers: {
+          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+          'Accept': 'text/html',
+        },
+        timeout: 8000
+      });
+      const $contrib = cheerio.load(contribRes.data);
+      const elements = $contrib('rect.ContributionCalendar-day, td.ContributionCalendar-day');
+      elements.each((i, el) => {
+        const date = $contrib(el).attr('data-date');
+        const count = parseInt($contrib(el).attr('data-count') || '0', 10) || parseInt($contrib(el).attr('data-level') || '0', 10);
+        if (date && count > 0) {
+          scrapedHeatmap.push({ date, count });
+        }
+      });
+    } catch (contribErr: any) {
+      console.warn('[GitHubProvider] fetchScraper contributions fetch failed:', contribErr.message);
+    }
+
     return {
       username,
       followers,
@@ -397,10 +477,10 @@ export class GitHubProvider implements IProfileProvider {
           commitsCount: contributions,
           prsCount: 0,
           issuesCount: 0,
-          totalContributions: contributions,
+          totalContributions: contributions || scrapedHeatmap.reduce((a, b) => a + b.count, 0) || 0,
           organizations: [],
           repositories: pinnedRepos,
-          heatmap: [],
+          heatmap: scrapedHeatmap,
           languages: []
         }
       }

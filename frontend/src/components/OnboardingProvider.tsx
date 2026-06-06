@@ -154,6 +154,8 @@ export function OnboardingProvider({ children }: { children: React.ReactNode }) 
             (dbProfile.skills && dbProfile.skills.length > 0)
           );
           
+          const hasUsername = !!(dbProfile.username && dbProfile.username.trim().length > 0);
+          
           if (isComplete) {
             // Existing user detected! Instate their profile and bypass onboarding.
             updateProfile({
@@ -172,7 +174,7 @@ export function OnboardingProvider({ children }: { children: React.ReactNode }) 
               firstName: user.firstName || '',
               lastName: user.lastName || '',
               isOnboarded: false,
-              step1Complete: profile.step1Complete || false
+              step1Complete: hasUsername || profile.step1Complete || false
             });
           }
         } else {

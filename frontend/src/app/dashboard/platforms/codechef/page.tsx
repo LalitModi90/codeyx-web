@@ -5,7 +5,7 @@ import { motion } from 'framer-motion';
 import { 
   Trophy, TrendingUp, Star, Award, Home, FileCode2, LineChart, 
   Hash, ClipboardList, RefreshCw, Search, Sparkles, 
-  BookOpen, Calendar, ShieldAlert, ArrowRight, AlertCircle
+  BookOpen, Calendar, ShieldAlert, ArrowRight, AlertCircle, Activity
 } from 'lucide-react';
 import { useUser } from '@clerk/nextjs';
 import { platformService } from '@/services/platform.service';
@@ -15,7 +15,7 @@ import ProfileHeader from '../../../../components/codechef/ProfileHeader';
 import StarProgressionChart from '../../../../components/codechef/StarProgressionChart';
 import ContestAnalytics from '../../../../components/codechef/ContestAnalytics';
 import ProblemsAnalytics from '../../../../components/codechef/ProblemsAnalytics';
-import ActivityHeatmap from '../../../../components/codechef/ActivityHeatmap';
+import ActivityHeatmap from '../../../../components/dashboard/ActivityHeatmap';
 import SubmissionTable from '../../../../components/codechef/SubmissionTable';
 import TopicMastery from '../../../../components/codechef/TopicMastery';
 import AchievementSection from '../../../../components/codechef/AchievementSection';
@@ -402,10 +402,35 @@ export default function CodeChefPage() {
                       </div>
                     </div>
 
-                    <ActivityHeatmap 
-                      activeDaysCount={chefData.heatmap?.length || 0}
-                      yearlyStreak={chefData.streak || 0}
-                    />
+                    <div className="bg-[#150F0A]/60 border border-amber-900/10 rounded-[24px] p-6 shadow-xl">
+                      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                        <div className="flex-1">
+                          <div className="flex items-center gap-2 mb-1">
+                            <Activity size={16} className="text-[#F1C40F]" />
+                            <h3 className="font-bold text-sm text-white">Coding Activity</h3>
+                            <span className="text-[10px] text-gray-500 ml-2">Keep the streak alive!</span>
+                          </div>
+                          <div className="mt-4 opacity-90 hover:opacity-100 transition-opacity">
+                            <ActivityHeatmap 
+                              activityData={chefData.heatmap || []}
+                              theme="dark"
+                              platformName="CodeChef"
+                            />
+                          </div>
+                        </div>
+
+                        <div className="flex md:flex-col gap-6 md:w-32 shrink-0">
+                          <div>
+                            <p className="text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-1">Longest Streak</p>
+                            <p className="text-xl font-black text-[#F1C40F]">{chefData.streak || 0} <span className="text-[10px] font-bold">days</span></p>
+                          </div>
+                          <div>
+                            <p className="text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-1">Total Active Days</p>
+                            <p className="text-xl font-black text-[#F1C40F]">{chefData.heatmap?.length || 0} <span className="text-[10px] font-bold">days</span></p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
                   </motion.div>
                 )}
 

@@ -15,7 +15,7 @@ import TopNavbar from '../../../../components/shared/TopNavbar';
 
 // ── Sub-Components ───────────────────────────────────────────────────────────
 import GHProfileHeader    from '../../../../components/github/ProfileHeader';
-import GHHeatmap          from '../../../../components/github/ContributionHeatmap';
+import ActivityHeatmap   from '../../../../components/dashboard/ActivityHeatmap';
 import GHRepos            from '../../../../components/github/PinnedRepositories';
 import GHRepoAnalytics    from '../../../../components/github/RepositoryAnalytics';
 import GHTechStack        from '../../../../components/github/TechnologyStack';
@@ -27,18 +27,19 @@ import GHDeployments      from '../../../../components/github/DeploymentAnalytic
 import GHAIInsights       from '../../../../components/github/AIInsights';
 
 const getLanguageColor = (lang: string) => {
+  const cleanLang = lang.trim().toLowerCase();
   const m: Record<string, string> = {
-    TypeScript:'#3178c6', JavaScript:'#f1e05a', Python:'#3572A5',
-    Go:'#00ADD8', Java:'#b07219', 'C++':'#f34b7d', Rust:'#dea584',
-    HTML:'#e34c26', CSS:'#563d7c', Vue:'#41b883', Ruby:'#701516',
-    'C#':'#178600', Dart:'#00B4AB', Shell:'#89e051', Swift:'#fa7343',
-    React:'#61dafb', 'Next.js':'#000000', 'Tailwind CSS':'#38bdf8',
-    'Node.js':'#339933', Express:'#000000', MongoDB:'#47A248',
-    GraphQL:'#e10098', Docker:'#2496ed', AWS:'#FF9900',
-    SCSS:'#c6538c', LESS:'#1d365d', PHP:'#4F5D95', Kotlin:'#A97BFF',
-    Svelte:'#ff3e00', 'Vue.js':'#41b883', Angular:'#dd1b16',
+    typescript:'#3178c6', javascript:'#f1e05a', python:'#3572A5',
+    go:'#00ADD8', java:'#b07219', 'c++':'#f34b7d', rust:'#dea584',
+    html:'#e34c26', css:'#563d7c', vue:'#41b883', ruby:'#701516',
+    'c#':'#178600', dart:'#00B4AB', shell:'#89e051', swift:'#fa7343',
+    react:'#61dafb', 'next.js':'#000000', 'tailwind css':'#38bdf8',
+    'node.js':'#339933', express:'#000000', mongodb:'#47A248',
+    graphql:'#e10098', docker:'#2496ed', aws:'#FF9900',
+    scss:'#c6538c', less:'#1d365d', php:'#4F5D95', kotlin:'#A97BFF',
+    svelte:'#ff3e00', 'vue.js':'#41b883', angular:'#dd1b16',
   };
-  return m[lang] || '#8b949e';
+  return m[cleanLang] || '#8b949e';
 };
 
 const AnimatedCounter = ({ value, prefix = '' }: { value: number; prefix?: string }) => {
@@ -324,7 +325,35 @@ export default function GitHubPage() {
                 {/* ── OVERVIEW ── */}
                 {activeTab === 'Overview' && (
                   <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
-                    <GHHeatmap calendarCells={calendarCells} totalContributions={profile.totalContributions} streak={profile.streak} />
+                    <div className="bg-[#161B22]/60 border border-[#30363D] rounded-[24px] p-6 shadow-xl">
+                      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                        <div className="flex-1">
+                          <div className="flex items-center gap-2 mb-1">
+                            <Activity size={16} className="text-[#58A6FF]" />
+                            <h3 className="font-bold text-sm text-white">Coding Activity</h3>
+                            <span className="text-[10px] text-gray-500 ml-2">Keep the streak alive!</span>
+                          </div>
+                          <div className="mt-4 opacity-90 hover:opacity-100 transition-opacity">
+                            <ActivityHeatmap 
+                              activityData={calendarCells}
+                              theme="dark"
+                              platformName="GitHub"
+                            />
+                          </div>
+                        </div>
+
+                        <div className="flex md:flex-col gap-6 md:w-32 shrink-0">
+                          <div>
+                            <p className="text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-1">Longest Streak</p>
+                            <p className="text-xl font-black text-[#58A6FF]">{profile.streak} <span className="text-[10px] font-bold">days</span></p>
+                          </div>
+                          <div>
+                            <p className="text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-1">Total Active Days</p>
+                            <p className="text-xl font-black text-[#58A6FF]">{calendarCells.filter(c => c.count > 0).length} <span className="text-[10px] font-bold">days</span></p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
                     <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
                       <GHRepoAnalytics profile={profile} repositories={repositories} />
                       <GHTechStack languages={languages} />
@@ -343,7 +372,35 @@ export default function GitHubPage() {
                 {/* ── CONTRIBUTIONS ── */}
                 {activeTab === 'Contributions' && (
                   <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
-                    <GHHeatmap calendarCells={calendarCells} totalContributions={profile.totalContributions} streak={profile.streak} expanded />
+                    <div className="bg-[#161B22]/60 border border-[#30363D] rounded-[24px] p-6 shadow-xl">
+                      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                        <div className="flex-1">
+                          <div className="flex items-center gap-2 mb-1">
+                            <Activity size={16} className="text-[#58A6FF]" />
+                            <h3 className="font-bold text-sm text-white">Coding Activity</h3>
+                            <span className="text-[10px] text-gray-500 ml-2">Keep the streak alive!</span>
+                          </div>
+                          <div className="mt-4 opacity-90 hover:opacity-100 transition-opacity">
+                            <ActivityHeatmap 
+                              activityData={calendarCells}
+                              theme="dark"
+                              platformName="GitHub"
+                            />
+                          </div>
+                        </div>
+
+                        <div className="flex md:flex-col gap-6 md:w-32 shrink-0">
+                          <div>
+                            <p className="text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-1">Longest Streak</p>
+                            <p className="text-xl font-black text-[#58A6FF]">{profile.streak} <span className="text-[10px] font-bold">days</span></p>
+                          </div>
+                          <div>
+                            <p className="text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-1">Total Active Days</p>
+                            <p className="text-xl font-black text-[#58A6FF]">{calendarCells.filter(c => c.count > 0).length} <span className="text-[10px] font-bold">days</span></p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
                   </motion.div>
                 )}
 

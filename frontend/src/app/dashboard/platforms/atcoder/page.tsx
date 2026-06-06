@@ -12,7 +12,7 @@ import { platformService } from '@/services/platform.service';
 import TopNavbar from '../../../../components/shared/TopNavbar';
 
 // Import newly created premium AtCoder components
-import ActivityHeatmap from '../../../../components/atcoder/ActivityHeatmap';
+import ActivityHeatmap from '../../../../components/dashboard/ActivityHeatmap';
 import SubmissionTable from '../../../../components/atcoder/SubmissionTable';
 import ContestAnalytics from '../../../../components/atcoder/ContestAnalytics';
 import LanguageAnalytics from '../../../../components/atcoder/LanguageAnalytics';
@@ -133,7 +133,7 @@ export default function AtCoderPage() {
   const currentRating = atCoderData?.rating || 0;
   const maxRating = atCoderData?.stats?.highestRating || atCoderData?.stats?.metadata?.highestRating || 0;
   const contestsCount = atCoderData?.stats?.contests || 0;
-  const totalSolved = atCoderData?.totalSolved || 0;
+  const totalSolved = atCoderData?.stats?.totalSolved || atCoderData?.totalSolved || 0;
   const globalRank = atCoderData?.stats?.globalRank || 0;
   
   const extraData = atCoderData?.stats?.extra || atCoderData?.stats?.metadata?.extra || {};
@@ -372,11 +372,35 @@ export default function AtCoderPage() {
                       ratingHistory={ratingHistory}
                     />
 
-                    <ActivityHeatmap 
-                      activityData={heatmapData}
-                      yearlyStreak={streakDays}
-                      activeDaysCount={heatmapData.length}
-                    />
+                    <div className="bg-[#0B1023]/60 border border-white/[0.08] backdrop-blur-md shadow-2xl rounded-[24px] p-6 shadow-xl">
+                      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                        <div className="flex-1">
+                          <div className="flex items-center gap-2 mb-1">
+                            <Activity size={16} className="text-[#FF8000]" />
+                            <h3 className="font-bold text-sm text-white">Coding Activity</h3>
+                            <span className="text-[10px] text-gray-500 ml-2">Keep the streak alive!</span>
+                          </div>
+                          <div className="mt-4 opacity-90 hover:opacity-100 transition-opacity">
+                            <ActivityHeatmap 
+                              activityData={heatmapData}
+                              theme="dark"
+                              platformName="AtCoder"
+                            />
+                          </div>
+                        </div>
+
+                        <div className="flex md:flex-col gap-6 md:w-32 shrink-0">
+                          <div>
+                            <p className="text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-1">Longest Streak</p>
+                            <p className="text-xl font-black text-[#FF8000]">{streakDays} <span className="text-[10px] font-bold">days</span></p>
+                          </div>
+                          <div>
+                            <p className="text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-1">Total Active Days</p>
+                            <p className="text-xl font-black text-[#FF8000]">{heatmapData.length} <span className="text-[10px] font-bold">days</span></p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
 
                     <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
                       <div className="xl:col-span-7">
