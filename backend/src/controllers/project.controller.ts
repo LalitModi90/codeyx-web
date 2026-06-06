@@ -439,6 +439,7 @@ export const getAllPublicProjects = async (req: Request, res: Response) => {
     const projects = await Project.aggregate([
       { $match: { visibility: 'public' } },
       { $sort: { featured: -1, createdAt: -1 } },
+      { $limit: 100 },
       {
         $lookup: {
           from: 'users',

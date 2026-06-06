@@ -35,7 +35,8 @@ export const getUniversities = async (req: Request, res: Response) => {
     }
     
     if (query && typeof query === 'string') {
-      filter.name = { $regex: query, $options: 'i' };
+      const escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      filter.name = { $regex: escapedQuery, $options: 'i' };
     }
     
     // Sort unverified/pending (false) first, then verified (true). Show newest first.

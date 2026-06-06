@@ -229,16 +229,18 @@ export const getLeaderboard = async (req: Request, res: Response) => {
             return res.json({ success: true, data: [] });
         }
 
-        // 2. Fetch ALL platform stats from DB
-        const allStats = await PlatformStats.find().lean();
+        const clerkIds = clerkUsers.map((u: any) => u.id);
+
+        // 2. Fetch platform stats from DB only for clerk users
+        const allStats = await PlatformStats.find({ userId: { $in: clerkIds } }).lean();
         const statsByUser: Record<string, any[]> = {};
         allStats.forEach((s: any) => {
             if (!statsByUser[s.userId]) statsByUser[s.userId] = [];
             statsByUser[s.userId].push(s);
         });
 
-        // Fetch ALL profiles from DB
-        const allProfiles = await Profile.find().lean();
+        // Fetch profiles from DB only for clerk users
+        const allProfiles = await Profile.find({ userId: { $in: clerkIds } }).lean();
         const profilesByUser: Record<string, any> = {};
         allProfiles.forEach((p: any) => {
             profilesByUser[p.userId] = p;

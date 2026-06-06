@@ -890,14 +890,16 @@ export const manualSyncFix = async (req: Request, res: Response) => {
         if (match && match[1]) {
             const slug = match[1];
             const titleSlug = slug.replace(/-/g, ' ');
-            const regexTitle = new RegExp(titleSlug, 'i');
+            const escapedSlug = slug.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const escapedTitleSlug = titleSlug.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const regexTitle = new RegExp(escapedTitleSlug, 'i');
             
             const masterProblem = await MasterProblem.findOne({
                 $or: [
                     { titleKey: slug },
-                    { titleKey: { $regex: slug, $options: 'i' } },
+                    { titleKey: { $regex: escapedSlug, $options: 'i' } },
                     { title: { $regex: regexTitle } },
-                    { link: { $regex: slug, $options: 'i' } }
+                    { link: { $regex: escapedSlug, $options: 'i' } }
                 ]
             });
             
@@ -922,7 +924,8 @@ export const debugMasterProblem = async (req: Request, res: Response) => {
   try {
     const title = req.query.title as string;
     if (!title) return res.status(400).json({ success: false, message: 'Missing title' });
-    const mp = await MasterProblem.find({ title: { $regex: new RegExp(title, 'i') } });
+    const escapedTitle = title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const mp = await MasterProblem.find({ title: { $regex: new RegExp(escapedTitle, 'i') } });
     return res.json({ success: true, count: mp.length, data: mp });
   } catch (err: any) {
     return res.status(500).json({ success: false, message: err.message });
