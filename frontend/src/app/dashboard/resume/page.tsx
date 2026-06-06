@@ -36,6 +36,14 @@ interface CertificationEntry {
   url: string;
 }
 
+interface ExperienceEntry {
+  company: string;
+  role: string;
+  duration: string;
+  location: string;
+  bullets: string;
+}
+
 interface ResumeState {
   name: string;
   phone: string;
@@ -46,6 +54,7 @@ interface ResumeState {
   leetcode: string;
   codechef: string;
   summary: string;
+  role?: string;
   skillsCategories: {
     languages: string;
     frontend: string;
@@ -53,6 +62,7 @@ interface ResumeState {
     fundamentals: string;
     tools: string;
   };
+  experience?: ExperienceEntry[];
   education: EducationEntry[];
   projects: ProjectEntry[];
   achievements: string[];
@@ -87,7 +97,7 @@ export default function ResumeBuilderPage() {
   const [aiFeedback, setAiFeedback] = useState<AiFeedback | null>(null);
   const [activeTab, setActiveTab] = useState<'edit' | 'ai'>('edit');
   const [fontFamily, setFontFamily] = useState<'serif' | 'sans'>('serif');
-  const [resumeStyle, setResumeStyle] = useState<'formatted' | 'ats'>('formatted');
+  const [resumeStyle, setResumeStyle] = useState<'formatted' | 'ats' | 'latex'>('formatted');
   const [connectedPlatforms, setConnectedPlatforms] = useState<any[]>([]);
   const [rawCertText, setRawCertText] = useState('');
   const [parsingCerts, setParsingCerts] = useState(false);
@@ -106,53 +116,79 @@ export default function ResumeBuilderPage() {
 
   // Core Resume State matching the uploaded image exactly
   const [resume, setResume] = useState<ResumeState>({
-    name: 'YOUR NAME',
-    phone: 'XXXXXXXXXX',
-    email: 'xxxxxx@xxxxxx.com',
-    location: 'XXXXXXXX, XXXXXXXX',
-    linkedin: 'linkedin.com/in/xxxxxx',
-    github: 'github.com/xxxxxx',
-    leetcode: 'leetcode.com/xxxxxx',
-    codechef: 'codechef.com/users/xxxxxx',
-    summary: 'Brief professional summary highlighting your key skills, experience, and career goals. Connect your GitHub/coding platforms to automatically load profile and project details.',
+    name: 'KRITI JAISWAL',
+    phone: '+91 XXXXX XXXXX',
+    email: 'portfolio.com',
+    location: 'India',
+    linkedin: 'linkedin.com/in/kriti-jaiswal',
+    github: 'github.com/kriti-jaiswal',
+    leetcode: 'leetcode.com/kriti-jaiswal',
+    codechef: 'codechef.com/users/kriti-jaiswal',
+    summary: 'Associate Software Engineer with experience in building robust and scalable microservices and RESTful APIs. Skilled in Java, Spring Boot, Angular, PostgreSQL, and software development best practices.',
+    role: 'Associate Software Engineer',
     skillsCategories: {
-      languages: 'Languages (e.g. Java, Python, JavaScript, SQL)',
-      frontend: 'Frontend (e.g. HTML, CSS, React)',
-      backend: 'Backend & DB (e.g. Node.js, Express, MongoDB)',
-      fundamentals: 'CS Fundamentals (e.g. DSA, DBMS, OS)',
-      tools: 'Tools & Technologies (e.g. Git, GitHub, VS Code, Postman)',
+      languages: 'Java, Spring Boot, Angular, PostgreSQL, Microservices',
+      frontend: 'HTML, CSS, Angular, Swagger, Responsive Design',
+      backend: 'RESTful APIs, Database Optimization, Spring Boot, PostgreSQL, Microservices',
+      fundamentals: 'Data Structures & Algorithms, OS, DBMS',
+      tools: 'Git, Maven, AWS, Swagger, Docker, Jenkins',
     },
+    experience: [
+      {
+        company: 'SomeCompany, India',
+        role: 'Associate Software Engineer',
+        duration: 'Present',
+        location: 'India',
+        bullets: 'Developed scalable enterprise applications.\nDesigned and implemented RESTful APIs.\nImproved application performance and reliability.\nOptimized backend services and database queries.\nCollaborated with cross-functional teams.'
+      },
+      {
+        company: 'Digital XYZ, India',
+        role: 'SDE Intern',
+        duration: 'Previous',
+        location: 'India',
+        bullets: 'Built REST APIs using Java and Spring Boot.\nManaged PostgreSQL databases.\nDeveloped Angular frontend applications.\nWorked on microservice-based architectures.'
+      }
+    ],
     education: [
       {
-        college: 'XXXXXXXX University / College',
+        college: 'Lovely Professional University',
         degree: 'Bachelor of Technology',
-        branch: 'Computer Science & Engineering',
-        year: '20XX – 20XX',
-        location: 'XXXXXXXX, India',
-        gpa: 'Current CGPA: X.XX',
+        branch: 'Computer Science',
+        year: 'Sep 2019 -- Jan 2023',
+        location: 'India',
+        gpa: 'CGPA: 8.5',
       }
     ],
     projects: [
       {
         id: '1',
-        title: 'Project Title 1',
+        title: 'E-Commerce Platform',
         techStack: ['React', 'Node.js', 'MongoDB'],
-        description: 'Detail your project implementation and achievements.\nHighlight key metrics (e.g. reduced loading time by 30%).\nList primary tools and APIs integrated.',
+        description: 'Developed a scalable e-commerce platform supporting 10,000+ users.\nTech Stack: React, Node.js, MongoDB.',
+        githubUrl: '',
+        liveUrl: '',
+        selected: true,
+      },
+      {
+        id: '2',
+        title: 'DevOps Pipeline Automation',
+        techStack: ['Jenkins', 'Docker', 'Kubernetes'],
+        description: 'Implemented CI/CD pipelines using Jenkins and Docker.\nTools: Jenkins, Docker, Kubernetes.',
         githubUrl: '',
         liveUrl: '',
         selected: true,
       }
     ],
     achievements: [
-      '**Coding Profile**: Connect LeetCode/CodeChef to fetch coding metrics.',
-      '**Academic Excellence**: List academic or competitive achievements here.'
+      '**Problem Solving**: Expert in analyzing complex problems and delivering efficient solutions.',
+      '**Team Leadership**: Experienced in leading and mentoring teams to achieve project goals.'
     ],
     certifications: [
       {
-        title: 'Google Cloud Certified Associate Cloud Engineer',
-        issuer: 'Google Cloud',
+        title: 'AWS Certified Solutions Architect',
+        issuer: 'Amazon Web Services',
         date: '2026',
-        url: 'https://credentials.google.com/...'
+        url: ''
       }
     ]
   });
@@ -244,6 +280,8 @@ export default function ResumeBuilderPage() {
               leetcode: leetcodeUrl !== 'leetcode.com/yourusername' ? leetcodeUrl : prev.leetcode,
               codechef: codechefUrl !== 'codechef.com/users/yourusername' ? codechefUrl : prev.codechef,
               summary: profile?.about || prev.summary,
+              role: prev.role,
+              experience: prev.experience,
               skillsCategories: {
                 languages: languages || prev.skillsCategories.languages,
                 frontend: otherSkills.split(', ').slice(0, 5).join(', ') || prev.skillsCategories.frontend,
@@ -294,9 +332,14 @@ export default function ResumeBuilderPage() {
 
   // Compute text for local score
   const getCompiledResumeText = () => {
-    let text = `${resume.name} ${resume.phone} ${resume.email} ${resume.location} ${resume.linkedin} ${resume.github} ${resume.leetcode} ${resume.codechef}\n`;
+    let text = `${resume.name} ${resume.role || ''} ${resume.phone} ${resume.email} ${resume.location} ${resume.linkedin} ${resume.github} ${resume.leetcode} ${resume.codechef}\n`;
     text += `${resume.summary}\n`;
     text += `${resume.skillsCategories.languages} ${resume.skillsCategories.frontend} ${resume.skillsCategories.backend} ${resume.skillsCategories.fundamentals} ${resume.skillsCategories.tools}\n`;
+    if (resume.experience) {
+      resume.experience.forEach(exp => {
+        text += `${exp.role} ${exp.company} ${exp.duration} ${exp.location} ${exp.bullets}\n`;
+      });
+    }
     resume.education.forEach(e => {
       text += `${e.college} ${e.degree} ${e.branch} ${e.year} ${e.location} ${e.gpa}\n`;
     });
@@ -505,6 +548,80 @@ export default function ResumeBuilderPage() {
             ],
           })
         );
+      }
+
+      // 2.5 Experience
+      if (resume.experience && resume.experience.length > 0) {
+        docChildren.push(createSectionHeader("Experience"));
+        resume.experience.forEach((exp) => {
+          docChildren.push(
+            new Paragraph({
+              spacing: { before: 60, after: 20 },
+              tabStops: [
+                {
+                  type: TabStopType.RIGHT,
+                  position: 9000,
+                },
+              ],
+              children: [
+                new TextRun({
+                  text: exp.role,
+                  bold: true,
+                  size: 20,
+                  font: fontName,
+                }),
+                new TextRun({
+                  text: `\t${exp.duration}`,
+                  bold: true,
+                  size: 18,
+                  font: fontName,
+                }),
+              ],
+            })
+          );
+
+          docChildren.push(
+            new Paragraph({
+              spacing: { after: 30 },
+              tabStops: [
+                {
+                  type: TabStopType.RIGHT,
+                  position: 9000,
+                },
+              ],
+              children: [
+                new TextRun({
+                  text: exp.company,
+                  italics: true,
+                  size: 19,
+                  font: fontName,
+                }),
+                new TextRun({
+                  text: `\t${exp.location || ''}`,
+                  italics: true,
+                  size: 19,
+                  font: fontName,
+                }),
+              ],
+            })
+          );
+
+          exp.bullets.split("\n").filter(Boolean).forEach((bullet) => {
+            docChildren.push(
+              new Paragraph({
+                bullet: { level: 0 },
+                spacing: { before: 15, after: 15 },
+                children: [
+                  new TextRun({
+                    text: bullet,
+                    size: 19,
+                    font: fontName,
+                  }),
+                ],
+              })
+            );
+          });
+        });
       }
 
       // 3. Technical Skills
@@ -764,6 +881,23 @@ export default function ResumeBuilderPage() {
     }
   };
 
+  // Experience Helpers
+  const addExperience = () => {
+    setResume({
+      ...resume,
+      experience: [
+        ...(resume.experience || []),
+        { company: 'Company Name', role: 'Job Title', duration: 'Present', location: 'Location', bullets: 'Bullet 1\nBullet 2' }
+      ]
+    });
+  };
+
+  const removeExperience = (index: number) => {
+    const updated = [...(resume.experience || [])];
+    updated.splice(index, 1);
+    setResume({ ...resume, experience: updated });
+  };
+
   // Education Helpers
   const addEducation = () => {
     setResume({
@@ -884,33 +1018,37 @@ export default function ResumeBuilderPage() {
               onClick={() => setResumeStyle('formatted')}
               className={`px-3 py-1.5 rounded flex items-center gap-1.5 ${resumeStyle === 'formatted' ? 'bg-[#FF8A00] text-black font-extrabold' : 'text-gray-400 hover:text-white'}`}
             >
-              📄 Formatted
+              📄 Format 1
             </button>
             <button
               onClick={() => setResumeStyle('ats')}
               className={`px-3 py-1.5 rounded flex items-center gap-1.5 ${resumeStyle === 'ats' ? 'bg-green-500 text-black font-extrabold' : 'text-gray-400 hover:text-white'}`}
             >
-              🤖 ATS Plain
+              🤖 Format 2
+            </button>
+            <button
+              onClick={() => setResumeStyle('latex')}
+              className={`px-3 py-1.5 rounded flex items-center gap-1.5 ${resumeStyle === 'latex' ? 'bg-purple-500 text-black font-extrabold' : 'text-gray-400 hover:text-white'}`}
+            >
+              🎓 Format 3
             </button>
           </div>
 
-          {/* Font selector — only for formatted mode */}
-          {resumeStyle === 'formatted' && (
-            <div className="flex bg-[#0e131f] border border-border p-1 rounded-lg text-xs font-semibold">
-              <button 
-                onClick={() => setFontFamily('serif')}
-                className={`px-3 py-1.5 rounded ${fontFamily === 'serif' ? 'bg-[#FF8A00] text-black font-extrabold' : 'text-gray-400'}`}
-              >
-                Serif (Georgia)
-              </button>
-              <button 
-                onClick={() => setFontFamily('sans')}
-                className={`px-3 py-1.5 rounded ${fontFamily === 'sans' ? 'bg-[#FF8A00] text-black font-extrabold' : 'text-gray-400'}`}
-              >
-                Sans-Serif (Arial)
-              </button>
-            </div>
-          )}
+          {/* Font selector — available for all modes */}
+          <div className="flex bg-[#0e131f] border border-border p-1 rounded-lg text-xs font-semibold">
+            <button 
+              onClick={() => setFontFamily('serif')}
+              className={`px-3 py-1.5 rounded ${fontFamily === 'serif' ? 'bg-[#FF8A00] text-black font-extrabold' : 'text-gray-400'}`}
+            >
+              Serif (Georgia)
+            </button>
+            <button 
+              onClick={() => setFontFamily('sans')}
+              className={`px-3 py-1.5 rounded ${fontFamily === 'sans' ? 'bg-[#FF8A00] text-black font-extrabold' : 'text-gray-400'}`}
+            >
+              Sans-Serif (Arial)
+            </button>
+          </div>
 
           <button 
             onClick={() => window.print()}
@@ -992,6 +1130,13 @@ export default function ResumeBuilderPage() {
                     placeholder="Full Name" 
                     value={resume.name}
                     onChange={(e) => setResume({ ...resume, name: e.target.value })}
+                    className="w-full px-3 py-2 bg-[#090b11] border border-border rounded-lg text-xs focus:ring-1 focus:ring-[#FF8A00] focus:outline-none text-white"
+                  />
+                  <input 
+                    type="text" 
+                    placeholder="Job Title / Role (e.g. Associate Software Engineer)" 
+                    value={resume.role || ''}
+                    onChange={(e) => setResume({ ...resume, role: e.target.value })}
                     className="w-full px-3 py-2 bg-[#090b11] border border-border rounded-lg text-xs focus:ring-1 focus:ring-[#FF8A00] focus:outline-none text-white"
                   />
                   <input 
@@ -1145,6 +1290,96 @@ export default function ResumeBuilderPage() {
                       </div>
                     );
                   })()}
+                </div>
+              </div>
+
+              {/* Work Experience */}
+              <div className="pt-4 border-t border-border/60">
+                <div className="flex justify-between items-center mb-3">
+                  <h3 className="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#FF8A00]" />
+                    Work Experience
+                  </h3>
+                  <button onClick={addExperience} className="p-1 hover:bg-white/10 rounded text-[#FF8A00]"><Plus className="h-4 w-4" /></button>
+                </div>
+                <div className="space-y-4">
+                  {(resume.experience || []).map((exp, idx) => (
+                    <div key={idx} className="p-3 bg-[#090b11] border border-border rounded-xl space-y-2 relative">
+                      <button onClick={() => removeExperience(idx)} className="absolute right-2 top-2 p-1 text-red-500 hover:bg-white/5 rounded"><Trash className="h-3.5 w-3.5" /></button>
+                      <div className="grid grid-cols-2 gap-2">
+                        <div>
+                          <label className="text-[9px] font-bold text-gray-400 block mb-0.5">Company Name</label>
+                          <input 
+                            type="text" 
+                            value={exp.company} 
+                            onChange={(e) => {
+                              const updated = [...(resume.experience || [])];
+                              updated[idx].company = e.target.value;
+                              setResume({ ...resume, experience: updated });
+                            }}
+                            className="w-full bg-[#05060a] border border-border px-2 py-1.5 rounded text-xs text-white focus:outline-none"
+                          />
+                        </div>
+                        <div>
+                          <label className="text-[9px] font-bold text-gray-400 block mb-0.5">Job Title</label>
+                          <input 
+                            type="text" 
+                            value={exp.role} 
+                            onChange={(e) => {
+                              const updated = [...(resume.experience || [])];
+                              updated[idx].role = e.target.value;
+                              setResume({ ...resume, experience: updated });
+                            }}
+                            className="w-full bg-[#05060a] border border-border px-2 py-1.5 rounded text-xs text-white focus:outline-none"
+                          />
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-2">
+                        <div>
+                          <label className="text-[9px] font-bold text-gray-400 block mb-0.5">Duration</label>
+                          <input 
+                            type="text" 
+                            value={exp.duration} 
+                            onChange={(e) => {
+                              const updated = [...(resume.experience || [])];
+                              updated[idx].duration = e.target.value;
+                              setResume({ ...resume, experience: updated });
+                            }}
+                            className="w-full bg-[#05060a] border border-border px-2 py-1.5 rounded text-xs text-white focus:outline-none"
+                          />
+                        </div>
+                        <div>
+                          <label className="text-[9px] font-bold text-gray-400 block mb-0.5">Location</label>
+                          <input 
+                            type="text" 
+                            value={exp.location} 
+                            onChange={(e) => {
+                              const updated = [...(resume.experience || [])];
+                              updated[idx].location = e.target.value;
+                              setResume({ ...resume, experience: updated });
+                            }}
+                            className="w-full bg-[#05060a] border border-border px-2 py-1.5 rounded text-xs text-white focus:outline-none"
+                          />
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="text-[9px] font-bold text-gray-400 block mb-0.5">Job Description (Bullets separated by newlines)</label>
+                        <textarea 
+                          rows={3}
+                          value={exp.bullets}
+                          onChange={(e) => {
+                            const updated = [...(resume.experience || [])];
+                            updated[idx].bullets = e.target.value;
+                            setResume({ ...resume, experience: updated });
+                          }}
+                          placeholder="e.g. Developed scalable enterprise applications..."
+                          className="w-full p-2 bg-[#05060a] border border-border rounded text-xs text-white focus:outline-none resize-none"
+                        />
+                      </div>
+                    </div>
+                  ))}
                 </div>
               </div>
 
@@ -1579,7 +1814,7 @@ export default function ResumeBuilderPage() {
             <div
               id="resume-pdf-sheet"
               className="w-full max-w-[800px] min-h-[1050px] bg-white text-black shadow-2xl p-[0.4in] border border-gray-200 select-text print:shadow-none print:border-none print:m-0 print:p-[0.3in]"
-              style={{ fontFamily: 'Arial, Helvetica, sans-serif', fontSize: '10.5px', lineHeight: '1.5' }}
+              style={{ fontFamily: fontFamily === 'serif' ? 'Georgia, Times New Roman, serif' : 'Arial, Helvetica, sans-serif', fontSize: '10.5px', lineHeight: '1.5' }}
             >
               {/* Header */}
               <div style={{ textAlign: 'center', marginBottom: '8px' }}>
@@ -1844,8 +2079,176 @@ export default function ResumeBuilderPage() {
                 </ul>
               </div>
             )}
-
           </div>
+          )}
+
+          {/* ── CLASSIC LATEX VIEW ── */}
+          {resumeStyle === 'latex' && (
+            <div
+              id="resume-pdf-sheet"
+              className="w-full max-w-[800px] min-h-[1050px] bg-white text-black shadow-2xl p-[0.35in] border border-gray-200 select-text print:shadow-none print:border-none print:m-0 print:p-[0.35in]"
+              style={{ fontFamily: fontFamily === 'serif' ? 'Georgia, serif' : 'Arial, Helvetica, sans-serif', fontSize: '9px', lineHeight: '1.25' }}
+            >
+              {/* Centered Name and Subtitles */}
+              <div className="text-center mb-2">
+                <h1 className="text-xl font-bold tracking-tight text-black mb-0.5">{resume.name}</h1>
+                {resume.role && <div className="text-[10px] text-gray-800 font-semibold mb-0.5">{resume.role}</div>}
+                <div className="flex flex-wrap justify-center items-center gap-x-2 text-[8px] text-gray-800">
+                  {resume.email && <span>{resume.email}</span>}
+                  {resume.phone && <span>| {resume.phone}</span>}
+                  {resume.location && <span>| {resume.location}</span>}
+                  {resume.linkedin && (
+                    <span>
+                      | <a href={`https://${resume.linkedin.replace(/^https?:\/\//, '')}`} target="_blank" rel="noreferrer" className="hover:underline">LinkedIn</a>
+                    </span>
+                  )}
+                  {resume.github && (
+                    <span>
+                      | <a href={`https://${resume.github.replace(/^https?:\/\//, '')}`} target="_blank" rel="noreferrer" className="hover:underline">GitHub</a>
+                    </span>
+                  )}
+                </div>
+              </div>
+
+              {/* SUMMARY Section */}
+              {resume.summary && (
+                <div className="mb-2.5">
+                  <h2 className="text-[10px] font-bold uppercase border-b border-black pb-0.5 mb-1 text-black">Summary</h2>
+                  <p className="text-[8.5px] text-gray-900 leading-normal text-justify">
+                    {renderFormattedText(resume.summary)}
+                  </p>
+                </div>
+              )}
+
+              {/* EXPERIENCE Section */}
+              {resume.experience && resume.experience.length > 0 && (
+                <div className="mb-2.5">
+                  <h2 className="text-[10px] font-bold uppercase border-b border-black pb-0.5 mb-1 text-black">Experience</h2>
+                  <div className="space-y-1.5">
+                    {resume.experience.map((exp, idx) => (
+                      <div key={idx} className="text-[8.5px]">
+                        <div className="flex justify-between items-baseline text-black">
+                          <span className="font-extrabold">{exp.role}</span>
+                          <span className="font-bold text-[8px]">{exp.duration}</span>
+                        </div>
+                        <div className="flex justify-between items-baseline text-gray-700 italic mt-0.5">
+                          <span>{exp.company}</span>
+                          <span>{exp.location}</span>
+                        </div>
+                        <ul className="list-disc pl-4 mt-0.5 space-y-0.5 text-gray-955 leading-normal">
+                          {exp.bullets.split('\n').filter(Boolean).map((bullet, i) => (
+                            <li key={i}>{renderFormattedText(bullet)}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* SKILLS Section */}
+              <div className="mb-2.5">
+                <h2 className="text-[10px] font-bold uppercase border-b border-black pb-0.5 mb-1 text-black">Skills</h2>
+                <div className="grid grid-cols-3 gap-y-0.5 text-[8.5px] text-gray-955">
+                  {Object.entries(resume.skillsCategories).map(([key, value]) => {
+                    const skillList = value.split(',').map(s => s.trim()).filter(Boolean);
+                    return skillList.map((skill, idx) => (
+                      <div key={`${key}-${idx}`}>{skill}</div>
+                    ));
+                  })}
+                </div>
+              </div>
+
+              {/* EDUCATION Section */}
+              {resume.education.length > 0 && (
+                <div className="mb-2.5">
+                  <h2 className="text-[10px] font-bold uppercase border-b border-black pb-0.5 mb-1 text-black">Education</h2>
+                  <div className="space-y-1.5">
+                    {resume.education.map((edu, idx) => (
+                      <div key={idx} className="text-[8.5px]">
+                        <div className="flex justify-between items-baseline text-black">
+                          <span className="font-extrabold">{edu.college}</span>
+                          <span className="font-bold text-[8px]">{edu.year}</span>
+                        </div>
+                        <div className="flex justify-between items-baseline text-gray-700 italic mt-0.5">
+                          <span>{edu.degree} {edu.branch && `in ${edu.branch}`}</span>
+                          <span>{edu.location}</span>
+                        </div>
+                        {edu.gpa && (
+                          <div className="text-[8px] text-gray-800 mt-0.5">{edu.gpa}</div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* PROJECTS Section */}
+              {resume.projects.filter(p => p.selected).length > 0 && (
+                <div className="mb-2.5">
+                  <h2 className="text-[10px] font-bold uppercase border-b border-black pb-0.5 mb-1 text-black">Projects</h2>
+                  <div className="space-y-1.5">
+                    {resume.projects.filter(p => p.selected).map((proj) => (
+                      <div key={proj.id} className="text-[8.5px]">
+                        <div className="flex justify-between items-baseline text-black">
+                          <span className="font-extrabold">{proj.title}</span>
+                          <span className="font-bold text-[8px]"></span>
+                        </div>
+                        <div className="text-gray-700 italic mt-0.5">Tech Stack: {proj.techStack.join(', ')}</div>
+                        <ul className="list-disc pl-4 mt-0.5 space-y-0.5 text-gray-955 leading-normal">
+                          {proj.description.split('\n').filter(Boolean).map((bullet, i) => (
+                            <li key={i}>{renderFormattedText(bullet)}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* STRENGTHS Section */}
+              {resume.achievements.length > 0 && (
+                <div className="mb-2.5">
+                  <h2 className="text-[10px] font-bold uppercase border-b border-black pb-0.5 mb-1 text-black">Strengths</h2>
+                  <div className="space-y-1 text-[8.5px] text-gray-955">
+                    {resume.achievements.map((ach, idx) => {
+                      const regex = /\*\*(.*?)\*\*(.*)/;
+                      const match = ach.match(regex);
+                      if (match) {
+                        return (
+                          <div key={idx} className="mb-1">
+                            <strong className="text-black font-extrabold">{match[1]}</strong>
+                            <p className="text-[8px] text-gray-800 mt-0.5">{match[2].replace(/^\s*:\s*/, '')}</p>
+                          </div>
+                        );
+                      }
+                      return (
+                        <div key={idx} className="mb-1">{ach}</div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {/* CERTIFICATES Section */}
+              {resume.certifications && resume.certifications.length > 0 && (
+                <div className="mb-2.5">
+                  <h2 className="text-[10px] font-bold uppercase border-b border-black pb-0.5 mb-1 text-black">Certificates</h2>
+                  <div className="space-y-1">
+                    {resume.certifications.map((cert, idx) => (
+                      <div key={idx} className="text-[8.5px] flex justify-between items-baseline">
+                        <div>
+                          <span className="font-extrabold text-black">{cert.title}</span>
+                          {cert.issuer && <span className="text-gray-800"> — {cert.issuer}</span>}
+                        </div>
+                        <span className="font-bold text-[8px] text-black">{cert.date}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+            </div>
           )}
 
         </main>
@@ -1981,7 +2384,7 @@ export default function ResumeBuilderPage() {
             background-color: white !important;
             color: black !important;
           }
-          header, aside, footer, nav, button, select, input, textarea {
+          header, aside, footer, nav, button, select, nav, button, select, input, textarea {
             display: none !important;
           }
           #resume-pdf-sheet {
@@ -1989,7 +2392,7 @@ export default function ResumeBuilderPage() {
             max-width: 100% !important;
             box-shadow: none !important;
             border: none !important;
-            padding: 0.1in 0.2in !important;
+            padding: ${resumeStyle === 'latex' ? '0.5in' : '0.1in 0.2in'} !important;
             margin: 0 !important;
             min-height: auto !important;
             display: block !important;
