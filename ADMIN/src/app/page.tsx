@@ -32,7 +32,7 @@ export default function AdminDashboardPage() {
     setIsLoading(true);
     try {
       const token = await getToken();
-      const headers = token ? { Authorization: `Bearer ${token}` } : {};
+      const headers: Record<string, string> = token ? { Authorization: `Bearer ${token}` } : {};
       const [usersRes, projectsRes, sheetsRes] = await Promise.all([
         fetch(`${API_BASE_URL}/leaderboard?all=true`, { headers }).then(r => r.json().catch(() => ({}))),
         fetch(`${API_BASE_URL}/projects/public/all/explore`, { headers }).then(r => r.json().catch(() => ({}))),
