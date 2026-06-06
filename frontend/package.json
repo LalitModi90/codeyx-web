@@ -2,6 +2,7 @@
   "name": "coderyx-next",
   "version": "0.1.2",
   "private": true,
+  "type": "module",
   "scripts": {
     "predev": "npm install",
     "dev": "next dev",
