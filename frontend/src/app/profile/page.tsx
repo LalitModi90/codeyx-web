@@ -15,12 +15,14 @@ import { profileService } from '@/services/profile.service';
 import { platformService } from '@/services/platform.service';
 import { projectService } from '@/services/project.service';
 import { useSocket } from '@/hooks/useSocket';
+import AddUniversityModal from '@/components/AddUniversityModal';
 
 const mockFollowersList: any[] = [];
 const mockFollowingList: any[] = [];
 export default function PublicProfilePage() {
   const params = useParams();
   const { user, isLoaded } = useUser();
+  const { getToken } = useAuth();
   const urlUsername = params?.username as string | undefined;
 
   const targetUserId = urlUsername && urlUsername.startsWith('user_') ? urlUsername : (isLoaded && user ? user.id : '');
@@ -103,12 +105,12 @@ export default function PublicProfilePage() {
   const [isFollowingProfile, setIsFollowingProfile] = useState(foundUser ? foundUser.isFollowing : false);
   const socket = useSocket();
 
-  const { getToken } = useAuth();
   const [colleges, setColleges] = useState<any[]>([]);
   const [loadingColleges, setLoadingColleges] = useState(false);
   const [collegeInput, setCollegeInput] = useState('');
   const [showCollegeDropdown, setShowCollegeDropdown] = useState(false);
   const [isSavingCollege, setIsSavingCollege] = useState(false);
+  const [isAddingNewUni, setIsAddingNewUni] = useState(false);
   
   const [showAddUniModal, setShowAddUniModal] = useState(false);
   const [reqUniName, setReqUniName] = useState('');
@@ -141,6 +143,8 @@ export default function PublicProfilePage() {
     const delay = setTimeout(fetchColleges, 300);
     return () => clearTimeout(delay);
   }, [collegeInput]);
+
+
 
   const handleSaveCollege = async (selectedName: string) => {
     setIsSavingCollege(true);
@@ -219,8 +223,15 @@ export default function PublicProfilePage() {
     portfolio: '',
     linkedin: '',
     twitter: '',
-    instagram: ''
+    instagram: '',
+    verificationStatus: 'UNVERIFIED_STUDENT'
   });
+
+  React.useEffect(() => {
+    if (isEditing) {
+      setCollegeInput(profile.college && profile.college !== 'Add College' && profile.college !== '—' ? profile.college : '');
+    }
+  }, [isEditing, profile.college]);
 
   const isCollegeRejected = isOwnProfile && profile.college && profile.college.startsWith('Rejected:');
   const rejectedCollegeName = isCollegeRejected ? profile.college.replace('Rejected:', '').trim() : '';
@@ -492,7 +503,8 @@ export default function PublicProfilePage() {
         portfolio: pData.portfolio || (isOwnProfile ? 'Add Portfolio' : '—'),
         linkedin: pData.socialLinks?.linkedin || (isOwnProfile ? 'Add LinkedIn' : '—'),
         twitter: pData.socialLinks?.twitter || (isOwnProfile ? 'Add Twitter' : '—'),
-        instagram: pData.socialLinks?.instagram || (isOwnProfile ? 'Add Instagram' : '—')
+        instagram: pData.socialLinks?.instagram || (isOwnProfile ? 'Add Instagram' : '—'),
+        verificationStatus: pData.verificationStatus || 'UNVERIFIED_STUDENT'
       }));
 
       if (pData.skills && Array.isArray(pData.skills)) {
@@ -589,9 +601,9 @@ export default function PublicProfilePage() {
 
     const loadPlatformStats = async () => {
       try {
-        // Use public endpoint when viewing another user's profile to avoid 403
+        const token = isOwnProfile ? await getToken() : undefined;
         const statsRes = isOwnProfile
-          ? await platformService.getAllPlatformStats(targetUserId)
+          ? await platformService.getAllPlatformStats(targetUserId, token)
           : await platformService.getPublicPlatformStats(targetUserId);
         const pArray = Array.isArray(statsRes) ? statsRes : (Array.isArray(statsRes.data) ? statsRes.data : (statsRes.data?.data || []));
 
@@ -1169,18 +1181,40 @@ export default function PublicProfilePage() {
 
                 <div className="space-y-4 text-sm mt-auto">
                   {[
-                    { label: 'Job Role', value: profile.jobRole },
-                    { label: 'College', value: profile.college },
-                    { label: 'Degree', value: profile.degree },
-                    { label: 'Branch', value: profile.branch },
-                    { label: 'Year', value: profile.year },
-                    { label: 'Email', value: profile.email },
+                    { label: 'Job Role', value: profile.jobRole, component: null },
+                    { 
+                      label: 'College', 
+                      value: profile.college, 
+                      component: (
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="text-gray-700 dark:text-gray-300 font-medium">{profile.college}</span>
+                          {profile.verificationStatus === 'VERIFIED_STUDENT' && (
+                            <span className="text-[9px] font-black uppercase bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 py-0.5 px-2 rounded-full flex items-center gap-1">
+                              <Check size={8} className="stroke-[3]" />
+                              Verified Student
+                            </span>
+                          )}
+                          {profile.verificationStatus === 'PENDING_INSTITUTION_REVIEW' && (
+                            <span className="text-[9px] font-black uppercase bg-yellow-500/10 border border-yellow-500/20 text-yellow-400 py-0.5 px-2 rounded-full">
+                              Verification Pending
+                            </span>
+                          )}
+
+                        </div>
+                      ) 
+                    },
+                    { label: 'Degree', value: profile.degree, component: null },
+                    { label: 'Branch', value: profile.branch, component: null },
+                    { label: 'Year', value: profile.year, component: null },
+                    { label: 'Email', value: profile.email, component: null },
                   ].map((item, i) => (
-                    <div key={i} className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4">
-                      <span className="text-gray-500 font-medium w-32 flex items-center gap-2">
+                    <div key={i} className="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-4">
+                      <span className="text-gray-500 font-medium w-32 flex items-center gap-2 shrink-0 pt-0.5">
                         <Target size={14} className="opacity-50" /> {item.label}
                       </span>
-                      <span className="text-gray-700 dark:text-gray-300 font-medium">{item.value}</span>
+                      {item.component ? item.component : (
+                        <span className="text-gray-700 dark:text-gray-300 font-medium">{item.value}</span>
+                      )}
                     </div>
                   ))}
                 </div>
@@ -1921,10 +1955,76 @@ export default function PublicProfilePage() {
                   <h4 className="text-sm font-bold text-black dark:text-white mt-2 border-b border-gray-200 dark:border-white/5 pb-2">Academic & Contact</h4>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                    <div className="flex flex-col gap-1.5">
+                    <div className="flex flex-col gap-1.5 relative">
                       <label htmlFor="edit-college" className="text-xs font-bold text-gray-600 dark:text-gray-400 uppercase tracking-wider">College</label>
-                      <input id="edit-college" name="college" defaultValue={profile.college && profile.college !== 'Add College' && profile.college !== '—' ? profile.college : ''} placeholder="Your college or university" className="w-full bg-white dark:bg-[#1A1A1D] border border-gray-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-black dark:text-white focus:outline-none focus:border-orange-500/50 transition-colors" />
-                      <p className="text-[10px] text-gray-500">Must exactly match a verified college in our database, or be "Other".</p>
+                      <input 
+                        id="edit-college" 
+                        name="college" 
+                        value={collegeInput}
+                        onChange={(e) => {
+                          setCollegeInput(e.target.value);
+                          setShowCollegeDropdown(true);
+                        }}
+                        onFocus={() => setShowCollegeDropdown(true)}
+                        onBlur={() => setTimeout(() => setShowCollegeDropdown(false), 200)}
+                        placeholder="Your college or university" 
+                        className="w-full bg-white dark:bg-[#1A1A1D] border border-gray-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-black dark:text-white focus:outline-none focus:border-orange-500/50 transition-colors" 
+                      />
+                      {showCollegeDropdown && collegeInput.trim() !== '' && (
+                        <div className="absolute z-[100] w-full left-0 top-[100%] mt-1 bg-white dark:bg-[#1A1A1D] border border-gray-200 dark:border-white/10 rounded-xl shadow-2xl max-h-48 overflow-y-auto scrollbar-thin">
+                          {loadingColleges ? (
+                            <div className="p-3 text-xs text-gray-400 text-center animate-pulse">Searching...</div>
+                          ) : colleges.length > 0 ? (
+                            colleges.map((college) => (
+                              <button
+                                key={college._id || college.id}
+                                type="button"
+                                onMouseDown={() => {
+                                  setCollegeInput(college.name);
+                                  setShowCollegeDropdown(false);
+                                }}
+                                className="w-full text-left px-4 py-3 text-xs text-black dark:text-white hover:bg-gray-100 dark:hover:bg-white/5 transition-all truncate border-b border-gray-200 dark:border-white/5 last:border-0 flex items-center justify-between"
+                              >
+                                <span>{college.name}</span>
+                                {college.verified && (
+                                  <span title="Verified">
+                                    <Check size={12} className="text-blue-500" />
+                                  </span>
+                                )}
+                              </button>
+                            ))
+                          ) : (
+                            <div className="p-3 text-center">
+                              <p className="text-xs text-gray-400 mb-2">No matching college found.</p>
+                              <button
+                                type="button"
+                                onMouseDown={(e) => {
+                                  e.preventDefault();
+                                  setIsAddingNewUni(true);
+                                  setShowCollegeDropdown(false);
+                                }}
+                                className="text-xs font-bold text-orange-500 hover:underline"
+                              >
+                                Request to add it
+                              </button>
+                            </div>
+                          )}
+                          {colleges.length > 0 && !loadingColleges && (
+                            <button
+                              type="button"
+                              onMouseDown={(e) => {
+                                e.preventDefault();
+                                setIsAddingNewUni(true);
+                                setShowCollegeDropdown(false);
+                              }}
+                              className="w-full p-3 text-xs font-bold text-orange-500 hover:bg-gray-100 dark:hover:bg-white/5 border-t border-gray-200 dark:border-white/5 transition-colors flex justify-center items-center gap-1"
+                            >
+                              Can't find yours? Add it
+                            </button>
+                          )}
+                        </div>
+                      )}
+                      <p className="text-[10px] text-gray-500">Must exactly match a verified college in our database, or request to add it.</p>
                     </div>
                     <div className="flex flex-col gap-1.5">
                       <label htmlFor="edit-degree" className="text-xs font-bold text-gray-600 dark:text-gray-400 uppercase tracking-wider">Degree</label>
@@ -3043,6 +3143,17 @@ export default function PublicProfilePage() {
           </motion.div>
         </div>
       )}
+      
+      <AddUniversityModal 
+        isOpen={isAddingNewUni} 
+        onClose={() => setIsAddingNewUni(false)}
+        initialName={collegeInput}
+        onSuccess={(name) => {
+          setCollegeInput(name);
+          setIsAddingNewUni(false);
+          setShowCollegeDropdown(false);
+        }}
+      />
     </div>
   );
 }

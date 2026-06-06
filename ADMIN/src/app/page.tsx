@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useAuth } from "@clerk/nextjs";
+import { API_BASE_URL } from "@/lib/api";
 
 export default function AdminDashboardPage() {
   const { getToken } = useAuth();
@@ -30,10 +31,12 @@ export default function AdminDashboardPage() {
   const fetchDashboardData = async () => {
     setIsLoading(true);
     try {
+      const token = await getToken();
+      const headers = token ? { Authorization: `Bearer ${token}` } : {};
       const [usersRes, projectsRes, sheetsRes] = await Promise.all([
-        fetch("http://localhost:5005/api/leaderboard?all=true").then(r => r.json().catch(() => ({}))),
-        fetch("http://localhost:5005/api/projects/public/all/explore").then(r => r.json().catch(() => ({}))),
-        fetch("http://localhost:5005/api/sheets").then(r => r.json().catch(() => ({})))
+        fetch(`${API_BASE_URL}/leaderboard?all=true`, { headers }).then(r => r.json().catch(() => ({}))),
+        fetch(`${API_BASE_URL}/projects/public/all/explore`, { headers }).then(r => r.json().catch(() => ({}))),
+        fetch(`${API_BASE_URL}/sheets`, { headers }).then(r => r.json().catch(() => ({})))
       ]);
 
       const usersCount = usersRes?.data?.length || 0;
@@ -63,7 +66,7 @@ export default function AdminDashboardPage() {
     setSyncResult(null);
     try {
       const token = await getToken();
-      const res = await fetch('http://localhost:5005/api/admin/force-sync', {
+      const res = await fetch(`${API_BASE_URL}/admin/force-sync`, {
         method: 'POST',
         headers: { 
           'Content-Type': 'application/json',

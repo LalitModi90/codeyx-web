@@ -28,3 +28,9 @@ dist/
 # TypeScript
 *.tsbuildinfo
 next-env.d.ts
+
+
+.next/
+.env
+.env.local
+.env.*

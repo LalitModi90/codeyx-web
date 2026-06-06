@@ -119,6 +119,17 @@ export const getProfile = async (req: Request, res: Response) => {
       
       if (profile) {
         profileData = profile.toObject();
+        
+        // Fetch matching User model to merge university verification status
+        const userRec = await User.findOne({ clerkUserId: profile.userId }).lean();
+        if (userRec) {
+          profileData.institutionId = userRec.institutionId || null;
+          profileData.institutionName = userRec.institutionName || '';
+          profileData.studentEmail = userRec.studentEmail || '';
+          profileData.verificationStatus = userRec.verificationStatus || 'UNVERIFIED_STUDENT';
+          profileData.emailVerified = userRec.emailVerified || false;
+        }
+
         await redisClient.set(`profile:${userId}`, JSON.stringify(profileData), 'EX', 3600); // 1 hour TTL
       }
     }

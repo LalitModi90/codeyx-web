@@ -3,16 +3,23 @@
 import React, { useState, useEffect } from "react";
 import { Search, Filter, ExternalLink, CheckCircle, XCircle, Star, Trash2, RefreshCw } from "lucide-react";
 import Link from "next/link";
+import { API_BASE_URL } from "@/lib/api";
+import { useAuth } from "@clerk/nextjs";
 
 export default function ProjectsModerationPage() {
   const [searchTerm, setSearchTerm] = useState("");
   const [projects, setProjects] = useState<any[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
+  const { getToken } = useAuth();
+
   const fetchProjects = async () => {
     setIsLoading(true);
     try {
-      const res = await fetch("http://localhost:5005/api/projects/public/all/explore");
+      const token = await getToken();
+      const res = await fetch(`${API_BASE_URL}/projects/public/all/explore`, {
+        headers: token ? { Authorization: `Bearer ${token}` } : {}
+      });
       const data = await res.json();
       if (data.success) {
         setProjects(data.data);

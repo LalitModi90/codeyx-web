@@ -199,3 +199,676 @@ Stack: MongoServerError: E11000 duplicate key error collection: codeyx.profiles 
 2026-06-04T16:01:35.734Z - ✅ Successfully synced 0 profiles with usernames.
 2026-06-04T16:01:35.734Z - 🔄 Synchronizing User collection usernames to match Profile collection usernames...
 2026-06-04T16:01:36.142Z - ✅ Successfully matched 0 User usernames with their Profile usernames.
+2026-06-04T16:42:12.674Z - 🔄 Starting Clerk to MongoDB sync...
+2026-06-04T16:42:13.740Z - Clerk API result type: object, isArray: false
+2026-06-04T16:42:13.741Z - Resolved clerkUsers count: 22
+2026-06-04T16:42:14.801Z - ✅ Clerk sync complete: imported 0 missing users to MongoDB.
+2026-06-04T16:42:14.861Z - 🔄 Starting profile username synchronization migration...
+2026-06-04T16:42:14.893Z - [Debug Profile] Profile for user_3EeqDtUU9MIiq7YlAQILLfhZ6OV: {"socialLinks":{"github":"","instagram":"","linkedin":"","twitter":"","website":""},"publicSettings":{"isPublic":true,"showProjects":true,"showSkills":true},"_id":"6a2106abdb7b365cbc78af5a","userId":"user_3EeqDtUU9MIiq7YlAQILLfhZ6OV","__v":0,"about":"","bannerUrl":"","bio":"","branch":"","college":"","courses":[],"createdAt":"2026-06-04T05:01:31.353Z","degree":"","email":"anony5323@gmail.com","jobRole":"","location":"","name":"Anony Hhj","portfolio":"","skills":[],"updatedAt":"2026-06-04T15:46:32.646Z","username":"anony5323_386865","year":""}
+2026-06-04T16:42:14.922Z - Found 0 profiles with missing username.
+2026-06-04T16:42:14.922Z - ✅ Successfully synced 0 profiles with usernames.
+2026-06-04T16:42:14.923Z - 🔄 Synchronizing User collection usernames to match Profile collection usernames...
+2026-06-04T16:42:15.701Z - ✅ Successfully matched 0 User usernames with their Profile usernames.
+2026-06-04T16:43:32.761Z - 🔄 Starting Clerk to MongoDB sync...
+2026-06-04T16:43:33.619Z - Clerk API result type: object, isArray: false
+2026-06-04T16:43:33.619Z - Resolved clerkUsers count: 22
+2026-06-04T16:43:44.575Z - 🔄 Starting Clerk to MongoDB sync...
+2026-06-04T16:43:45.548Z - Clerk API result type: object, isArray: false
+2026-06-04T16:43:45.549Z - Resolved clerkUsers count: 22
+2026-06-04T16:43:47.197Z - ✅ Clerk sync complete: imported 0 missing users to MongoDB.
+2026-06-04T16:43:47.276Z - 🔄 Starting profile username synchronization migration...
+2026-06-04T16:43:47.306Z - [Debug Profile] Profile for user_3EeqDtUU9MIiq7YlAQILLfhZ6OV: {"socialLinks":{"github":"","instagram":"","linkedin":"","twitter":"","website":""},"publicSettings":{"isPublic":true,"showProjects":true,"showSkills":true},"_id":"6a2106abdb7b365cbc78af5a","userId":"user_3EeqDtUU9MIiq7YlAQILLfhZ6OV","__v":0,"about":"","bannerUrl":"","bio":"","branch":"","college":"","courses":[],"createdAt":"2026-06-04T05:01:31.353Z","degree":"","email":"anony5323@gmail.com","jobRole":"","location":"","name":"Anony Hhj","portfolio":"","skills":[],"updatedAt":"2026-06-04T15:46:32.646Z","username":"anony5323_386865","year":""}
+2026-06-04T16:43:47.336Z - Found 0 profiles with missing username.
+2026-06-04T16:43:47.336Z - ✅ Successfully synced 0 profiles with usernames.
+2026-06-04T16:43:47.337Z - 🔄 Synchronizing User collection usernames to match Profile collection usernames...
+2026-06-04T16:43:48.436Z - ✅ Successfully matched 0 User usernames with their Profile usernames.
+2026-06-04T16:44:03.292Z - 🔄 Starting Clerk to MongoDB sync...
+2026-06-04T16:44:04.099Z - Clerk API result type: object, isArray: false
+2026-06-04T16:44:04.100Z - Resolved clerkUsers count: 22
+2026-06-04T16:44:05.428Z - ✅ Clerk sync complete: imported 0 missing users to MongoDB.
+2026-06-04T16:44:05.461Z - 🔄 Starting profile username synchronization migration...
+2026-06-04T16:44:05.478Z - [Debug Profile] Profile for user_3EeqDtUU9MIiq7YlAQILLfhZ6OV: {"socialLinks":{"github":"","instagram":"","linkedin":"","twitter":"","website":""},"publicSettings":{"isPublic":true,"showProjects":true,"showSkills":true},"_id":"6a2106abdb7b365cbc78af5a","userId":"user_3EeqDtUU9MIiq7YlAQILLfhZ6OV","__v":0,"about":"","bannerUrl":"","bio":"","branch":"","college":"","courses":[],"createdAt":"2026-06-04T05:01:31.353Z","degree":"","email":"anony5323@gmail.com","jobRole":"","location":"","name":"Anony Hhj","portfolio":"","skills":[],"updatedAt":"2026-06-04T15:46:32.646Z","username":"anony5323_386865","year":""}
+2026-06-04T16:44:05.496Z - Found 0 profiles with missing username.
+2026-06-04T16:44:05.497Z - ✅ Successfully synced 0 profiles with usernames.
+2026-06-04T16:44:05.497Z - 🔄 Synchronizing User collection usernames to match Profile collection usernames...
+2026-06-04T16:44:06.415Z - ✅ Successfully matched 0 User usernames with their Profile usernames.
+2026-06-04T16:44:38.568Z - 🔄 Starting Clerk to MongoDB sync...
+2026-06-04T16:44:49.559Z - 🔄 Starting Clerk to MongoDB sync...
+2026-06-04T16:44:50.536Z - Clerk API result type: object, isArray: false
+2026-06-04T16:44:50.536Z - Resolved clerkUsers count: 21
+2026-06-04T16:44:51.220Z - ✅ Clerk sync complete: imported 0 missing users to MongoDB.
+2026-06-04T16:44:51.254Z - 🔄 Starting profile username synchronization migration...
+2026-06-04T16:44:51.273Z - [Debug Profile] Profile for user_3EeqDtUU9MIiq7YlAQILLfhZ6OV: {"socialLinks":{"github":"","instagram":"","linkedin":"","twitter":"","website":""},"publicSettings":{"isPublic":true,"showProjects":true,"showSkills":true},"_id":"6a2106abdb7b365cbc78af5a","userId":"user_3EeqDtUU9MIiq7YlAQILLfhZ6OV","__v":0,"about":"","bannerUrl":"","bio":"","branch":"","college":"","courses":[],"createdAt":"2026-06-04T05:01:31.353Z","degree":"","email":"anony5323@gmail.com","jobRole":"","location":"","name":"Anony Hhj","portfolio":"","skills":[],"updatedAt":"2026-06-04T15:46:32.646Z","username":"anony5323_386865","year":""}
+2026-06-04T16:44:51.289Z - Found 0 profiles with missing username.
+2026-06-04T16:44:51.290Z - ✅ Successfully synced 0 profiles with usernames.
+2026-06-04T16:44:51.290Z - 🔄 Synchronizing User collection usernames to match Profile collection usernames...
+2026-06-04T16:44:51.712Z - ✅ Successfully matched 0 User usernames with their Profile usernames.
+2026-06-04T16:50:46.461Z - 🔄 Starting Clerk to MongoDB sync...
+2026-06-04T16:50:47.563Z - Clerk API result type: object, isArray: false
+2026-06-04T16:50:47.563Z - Resolved clerkUsers count: 22
+2026-06-04T16:50:47.630Z - [Startup Sync] Missing User/Profile for Clerk ID user_3EgDq5oKPHELCFtD36Lurx0RNV8. Syncing...
+2026-06-04T16:50:47.652Z - [Startup Sync] Creating User record for Clerk ID user_3EgDq5oKPHELCFtD36Lurx0RNV8...
+2026-06-04T16:50:47.729Z - ⚠️ Error during Clerk to MongoDB sync: E11000 duplicate key error collection: codeyx.users index: email_1 dup key: { email: "lalitmodi7878065@gmail.com" }
+Stack: MongoServerError: E11000 duplicate key error collection: codeyx.users index: email_1 dup key: { email: "lalitmodi7878065@gmail.com" }
+    at InsertOneOperation.handleOk (F:\Codeyx\backend\node_modules\mongodb\src\operations\insert.ts:79:13)
+    at executeOperationWithRetries (F:\Codeyx\backend\node_modules\mongodb\src\operations\execute_operation.ts:267:26)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async executeOperation (F:\Codeyx\backend\node_modules\mongodb\src\operations\execute_operation.ts:127:12)
+    at async Collection.insertOne (F:\Codeyx\backend\node_modules\mongodb\src\collection.ts:294:12)
+    at async model.$__save (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:428:16)
+    at async model.save (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:667:5)
+    at async model.create (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:2747:5)
+    at async syncAllClerkUsers (F:\Codeyx\backend\src\database\connectDB.ts:84:11)
+    at async connectDB (F:\Codeyx\backend\src\database\connectDB.ts:205:5)
+2026-06-04T16:50:47.840Z - 🔄 Starting profile username synchronization migration...
+2026-06-04T16:50:47.873Z - [Debug Profile] Profile for user_3EeqDtUU9MIiq7YlAQILLfhZ6OV: {"socialLinks":{"github":"","instagram":"","linkedin":"","twitter":"","website":""},"publicSettings":{"isPublic":true,"showProjects":true,"showSkills":true},"_id":"6a2106abdb7b365cbc78af5a","userId":"user_3EeqDtUU9MIiq7YlAQILLfhZ6OV","__v":0,"about":"","bannerUrl":"","bio":"","branch":"","college":"","courses":[],"createdAt":"2026-06-04T05:01:31.353Z","degree":"","email":"anony5323@gmail.com","jobRole":"","location":"","name":"Anony Hhj","portfolio":"","skills":[],"updatedAt":"2026-06-04T15:46:32.646Z","username":"anony5323_386865","year":""}
+2026-06-04T16:50:47.901Z - Found 0 profiles with missing username.
+2026-06-04T16:50:47.902Z - ✅ Successfully synced 0 profiles with usernames.
+2026-06-04T16:50:47.903Z - 🔄 Synchronizing User collection usernames to match Profile collection usernames...
+2026-06-04T16:50:48.872Z - ✅ Successfully matched 0 User usernames with their Profile usernames.
+2026-06-04T16:52:18.329Z - 🔄 Starting Clerk to MongoDB sync...
+2026-06-04T16:52:19.357Z - Clerk API result type: object, isArray: false
+2026-06-04T16:52:19.357Z - Resolved clerkUsers count: 22
+2026-06-04T16:52:19.603Z - [Startup Sync] Missing User/Profile for Clerk ID user_3EgDq5oKPHELCFtD36Lurx0RNV8. Syncing...
+2026-06-04T16:52:19.629Z - [Startup Sync] Creating User record for Clerk ID user_3EgDq5oKPHELCFtD36Lurx0RNV8...
+2026-06-04T16:52:19.684Z - ⚠️ Error during Clerk to MongoDB sync: E11000 duplicate key error collection: codeyx.users index: email_1 dup key: { email: "lalitmodi7878065@gmail.com" }
+Stack: MongoServerError: E11000 duplicate key error collection: codeyx.users index: email_1 dup key: { email: "lalitmodi7878065@gmail.com" }
+    at InsertOneOperation.handleOk (F:\Codeyx\backend\node_modules\mongodb\src\operations\insert.ts:79:13)
+    at executeOperationWithRetries (F:\Codeyx\backend\node_modules\mongodb\src\operations\execute_operation.ts:267:26)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async executeOperation (F:\Codeyx\backend\node_modules\mongodb\src\operations\execute_operation.ts:127:12)
+    at async Collection.insertOne (F:\Codeyx\backend\node_modules\mongodb\src\collection.ts:294:12)
+    at async model.$__save (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:428:16)
+    at async model.save (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:667:5)
+    at async model.create (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:2747:5)
+    at async syncAllClerkUsers (F:\Codeyx\backend\src\database\connectDB.ts:84:11)
+    at async connectDB (F:\Codeyx\backend\src\database\connectDB.ts:205:5)
+2026-06-04T16:52:19.769Z - 🔄 Starting profile username synchronization migration...
+2026-06-04T16:52:19.801Z - [Debug Profile] Profile for user_3EeqDtUU9MIiq7YlAQILLfhZ6OV: {"socialLinks":{"github":"","instagram":"","linkedin":"","twitter":"","website":""},"publicSettings":{"isPublic":true,"showProjects":true,"showSkills":true},"_id":"6a2106abdb7b365cbc78af5a","userId":"user_3EeqDtUU9MIiq7YlAQILLfhZ6OV","__v":0,"about":"","bannerUrl":"","bio":"","branch":"","college":"","courses":[],"createdAt":"2026-06-04T05:01:31.353Z","degree":"","email":"anony5323@gmail.com","jobRole":"","location":"","name":"Anony Hhj","portfolio":"","skills":[],"updatedAt":"2026-06-04T15:46:32.646Z","username":"anony5323_386865","year":""}
+2026-06-04T16:52:19.830Z - Found 0 profiles with missing username.
+2026-06-04T16:52:19.831Z - ✅ Successfully synced 0 profiles with usernames.
+2026-06-04T16:52:19.831Z - 🔄 Synchronizing User collection usernames to match Profile collection usernames...
+2026-06-04T16:52:20.750Z - ✅ Successfully matched 0 User usernames with their Profile usernames.
+2026-06-04T16:52:45.102Z - 🔄 Starting Clerk to MongoDB sync...
+2026-06-04T16:52:46.247Z - Clerk API result type: object, isArray: false
+2026-06-04T16:52:46.247Z - Resolved clerkUsers count: 22
+2026-06-04T16:52:46.327Z - [Startup Sync] Missing User/Profile for Clerk ID user_3EgDq5oKPHELCFtD36Lurx0RNV8. Syncing...
+2026-06-04T16:52:46.365Z - [Startup Sync] Creating User record for Clerk ID user_3EgDq5oKPHELCFtD36Lurx0RNV8...
+2026-06-04T16:52:46.403Z - ⚠️ Error during Clerk to MongoDB sync: E11000 duplicate key error collection: codeyx.users index: email_1 dup key: { email: "lalitmodi7878065@gmail.com" }
+Stack: MongoServerError: E11000 duplicate key error collection: codeyx.users index: email_1 dup key: { email: "lalitmodi7878065@gmail.com" }
+    at InsertOneOperation.handleOk (F:\Codeyx\backend\node_modules\mongodb\src\operations\insert.ts:79:13)
+    at executeOperationWithRetries (F:\Codeyx\backend\node_modules\mongodb\src\operations\execute_operation.ts:267:26)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async executeOperation (F:\Codeyx\backend\node_modules\mongodb\src\operations\execute_operation.ts:127:12)
+    at async Collection.insertOne (F:\Codeyx\backend\node_modules\mongodb\src\collection.ts:294:12)
+    at async model.$__save (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:428:16)
+    at async model.save (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:667:5)
+    at async model.create (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:2747:5)
+    at async syncAllClerkUsers (F:\Codeyx\backend\src\database\connectDB.ts:84:11)
+    at async connectDB (F:\Codeyx\backend\src\database\connectDB.ts:205:5)
+2026-06-04T16:52:46.521Z - 🔄 Starting profile username synchronization migration...
+2026-06-04T16:52:46.569Z - [Debug Profile] Profile for user_3EeqDtUU9MIiq7YlAQILLfhZ6OV: {"socialLinks":{"github":"","instagram":"","linkedin":"","twitter":"","website":""},"publicSettings":{"isPublic":true,"showProjects":true,"showSkills":true},"_id":"6a2106abdb7b365cbc78af5a","userId":"user_3EeqDtUU9MIiq7YlAQILLfhZ6OV","__v":0,"about":"","bannerUrl":"","bio":"","branch":"","college":"","courses":[],"createdAt":"2026-06-04T05:01:31.353Z","degree":"","email":"anony5323@gmail.com","jobRole":"","location":"","name":"Anony Hhj","portfolio":"","skills":[],"updatedAt":"2026-06-04T15:46:32.646Z","username":"anony5323_386865","year":""}
+2026-06-04T16:52:46.631Z - Found 0 profiles with missing username.
+2026-06-04T16:52:46.631Z - ✅ Successfully synced 0 profiles with usernames.
+2026-06-04T16:52:46.632Z - 🔄 Synchronizing User collection usernames to match Profile collection usernames...
+2026-06-04T16:52:47.785Z - ✅ Successfully matched 0 User usernames with their Profile usernames.
+2026-06-04T16:53:03.304Z - 🔄 Starting Clerk to MongoDB sync...
+2026-06-04T16:53:04.344Z - Clerk API result type: object, isArray: false
+2026-06-04T16:53:04.344Z - Resolved clerkUsers count: 22
+2026-06-04T16:53:04.403Z - [Startup Sync] Missing User/Profile for Clerk ID user_3EgDq5oKPHELCFtD36Lurx0RNV8. Syncing...
+2026-06-04T16:53:04.418Z - [Startup Sync] Creating User record for Clerk ID user_3EgDq5oKPHELCFtD36Lurx0RNV8...
+2026-06-04T16:53:04.454Z - ⚠️ Error during Clerk to MongoDB sync: E11000 duplicate key error collection: codeyx.users index: email_1 dup key: { email: "lalitmodi7878065@gmail.com" }
+Stack: MongoServerError: E11000 duplicate key error collection: codeyx.users index: email_1 dup key: { email: "lalitmodi7878065@gmail.com" }
+    at InsertOneOperation.handleOk (F:\Codeyx\backend\node_modules\mongodb\src\operations\insert.ts:79:13)
+    at executeOperationWithRetries (F:\Codeyx\backend\node_modules\mongodb\src\operations\execute_operation.ts:267:26)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async executeOperation (F:\Codeyx\backend\node_modules\mongodb\src\operations\execute_operation.ts:127:12)
+    at async Collection.insertOne (F:\Codeyx\backend\node_modules\mongodb\src\collection.ts:294:12)
+    at async model.$__save (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:428:16)
+    at async model.save (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:667:5)
+    at async model.create (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:2747:5)
+    at async syncAllClerkUsers (F:\Codeyx\backend\src\database\connectDB.ts:84:11)
+    at async connectDB (F:\Codeyx\backend\src\database\connectDB.ts:205:5)
+2026-06-04T16:53:04.502Z - 🔄 Starting profile username synchronization migration...
+2026-06-04T16:53:04.519Z - [Debug Profile] Profile for user_3EeqDtUU9MIiq7YlAQILLfhZ6OV: {"socialLinks":{"github":"","instagram":"","linkedin":"","twitter":"","website":""},"publicSettings":{"isPublic":true,"showProjects":true,"showSkills":true},"_id":"6a2106abdb7b365cbc78af5a","userId":"user_3EeqDtUU9MIiq7YlAQILLfhZ6OV","__v":0,"about":"","bannerUrl":"","bio":"","branch":"","college":"","courses":[],"createdAt":"2026-06-04T05:01:31.353Z","degree":"","email":"anony5323@gmail.com","jobRole":"","location":"","name":"Anony Hhj","portfolio":"","skills":[],"updatedAt":"2026-06-04T15:46:32.646Z","username":"anony5323_386865","year":""}
+2026-06-04T16:53:04.533Z - Found 0 profiles with missing username.
+2026-06-04T16:53:04.533Z - ✅ Successfully synced 0 profiles with usernames.
+2026-06-04T16:53:04.534Z - 🔄 Synchronizing User collection usernames to match Profile collection usernames...
+2026-06-04T16:53:05.147Z - ✅ Successfully matched 0 User usernames with their Profile usernames.
+2026-06-04T16:53:31.063Z - 🔄 Starting Clerk to MongoDB sync...
+2026-06-04T16:53:32.144Z - Clerk API result type: object, isArray: false
+2026-06-04T16:53:32.145Z - Resolved clerkUsers count: 22
+2026-06-04T16:53:32.269Z - [Startup Sync] Missing User/Profile for Clerk ID user_3EgDq5oKPHELCFtD36Lurx0RNV8. Syncing...
+2026-06-04T16:53:32.325Z - [Startup Sync] Creating User record for Clerk ID user_3EgDq5oKPHELCFtD36Lurx0RNV8...
+2026-06-04T16:53:32.395Z - ⚠️ Error during Clerk to MongoDB sync: E11000 duplicate key error collection: codeyx.users index: email_1 dup key: { email: "lalitmodi7878065@gmail.com" }
+Stack: MongoServerError: E11000 duplicate key error collection: codeyx.users index: email_1 dup key: { email: "lalitmodi7878065@gmail.com" }
+    at InsertOneOperation.handleOk (F:\Codeyx\backend\node_modules\mongodb\src\operations\insert.ts:79:13)
+    at executeOperationWithRetries (F:\Codeyx\backend\node_modules\mongodb\src\operations\execute_operation.ts:267:26)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async executeOperation (F:\Codeyx\backend\node_modules\mongodb\src\operations\execute_operation.ts:127:12)
+    at async Collection.insertOne (F:\Codeyx\backend\node_modules\mongodb\src\collection.ts:294:12)
+    at async model.$__save (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:428:16)
+    at async model.save (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:667:5)
+    at async model.create (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:2747:5)
+    at async syncAllClerkUsers (F:\Codeyx\backend\src\database\connectDB.ts:84:11)
+    at async connectDB (F:\Codeyx\backend\src\database\connectDB.ts:205:5)
+2026-06-04T16:53:32.543Z - 🔄 Starting profile username synchronization migration...
+2026-06-04T16:53:32.593Z - [Debug Profile] Profile for user_3EeqDtUU9MIiq7YlAQILLfhZ6OV: {"socialLinks":{"github":"","instagram":"","linkedin":"","twitter":"","website":""},"publicSettings":{"isPublic":true,"showProjects":true,"showSkills":true},"_id":"6a2106abdb7b365cbc78af5a","userId":"user_3EeqDtUU9MIiq7YlAQILLfhZ6OV","__v":0,"about":"","bannerUrl":"","bio":"","branch":"","college":"","courses":[],"createdAt":"2026-06-04T05:01:31.353Z","degree":"","email":"anony5323@gmail.com","jobRole":"","location":"","name":"Anony Hhj","portfolio":"","skills":[],"updatedAt":"2026-06-04T15:46:32.646Z","username":"anony5323_386865","year":""}
+2026-06-04T16:53:32.637Z - Found 0 profiles with missing username.
+2026-06-04T16:53:32.637Z - ✅ Successfully synced 0 profiles with usernames.
+2026-06-04T16:53:32.638Z - 🔄 Synchronizing User collection usernames to match Profile collection usernames...
+2026-06-04T16:53:33.649Z - ✅ Successfully matched 0 User usernames with their Profile usernames.
+2026-06-04T16:54:17.360Z - 🔄 Starting Clerk to MongoDB sync...
+2026-06-04T16:54:18.429Z - Clerk API result type: object, isArray: false
+2026-06-04T16:54:18.430Z - Resolved clerkUsers count: 22
+2026-06-04T16:54:18.649Z - [Startup Sync] Missing User/Profile for Clerk ID user_3EgDq5oKPHELCFtD36Lurx0RNV8. Syncing...
+2026-06-04T16:54:18.705Z - [Startup Sync] Creating User record for Clerk ID user_3EgDq5oKPHELCFtD36Lurx0RNV8...
+2026-06-04T16:54:18.743Z - ⚠️ Error during Clerk to MongoDB sync: E11000 duplicate key error collection: codeyx.users index: email_1 dup key: { email: "lalitmodi7878065@gmail.com" }
+Stack: MongoServerError: E11000 duplicate key error collection: codeyx.users index: email_1 dup key: { email: "lalitmodi7878065@gmail.com" }
+    at InsertOneOperation.handleOk (F:\Codeyx\backend\node_modules\mongodb\src\operations\insert.ts:79:13)
+    at executeOperationWithRetries (F:\Codeyx\backend\node_modules\mongodb\src\operations\execute_operation.ts:267:26)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async executeOperation (F:\Codeyx\backend\node_modules\mongodb\src\operations\execute_operation.ts:127:12)
+    at async Collection.insertOne (F:\Codeyx\backend\node_modules\mongodb\src\collection.ts:294:12)
+    at async model.$__save (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:428:16)
+    at async model.save (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:667:5)
+    at async model.create (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:2747:5)
+    at async syncAllClerkUsers (F:\Codeyx\backend\src\database\connectDB.ts:84:11)
+    at async connectDB (F:\Codeyx\backend\src\database\connectDB.ts:205:5)
+2026-06-04T16:54:18.862Z - 🔄 Starting profile username synchronization migration...
+2026-06-04T16:54:18.911Z - [Debug Profile] Profile for user_3EeqDtUU9MIiq7YlAQILLfhZ6OV: {"socialLinks":{"github":"","instagram":"","linkedin":"","twitter":"","website":""},"publicSettings":{"isPublic":true,"showProjects":true,"showSkills":true},"_id":"6a2106abdb7b365cbc78af5a","userId":"user_3EeqDtUU9MIiq7YlAQILLfhZ6OV","__v":0,"about":"","bannerUrl":"","bio":"","branch":"","college":"","courses":[],"createdAt":"2026-06-04T05:01:31.353Z","degree":"","email":"anony5323@gmail.com","jobRole":"","location":"","name":"Anony Hhj","portfolio":"","skills":[],"updatedAt":"2026-06-04T15:46:32.646Z","username":"anony5323_386865","year":""}
+2026-06-04T16:54:18.957Z - Found 0 profiles with missing username.
+2026-06-04T16:54:18.958Z - ✅ Successfully synced 0 profiles with usernames.
+2026-06-04T16:54:18.958Z - 🔄 Synchronizing User collection usernames to match Profile collection usernames...
+2026-06-04T16:54:20.239Z - ✅ Successfully matched 0 User usernames with their Profile usernames.
+2026-06-04T16:56:42.696Z - 🔄 Starting Clerk to MongoDB sync...
+2026-06-04T16:56:43.551Z - Clerk API result type: object, isArray: false
+2026-06-04T16:56:43.552Z - Resolved clerkUsers count: 22
+2026-06-04T16:56:43.593Z - [Startup Sync] Missing User/Profile for Clerk ID user_3EgDq5oKPHELCFtD36Lurx0RNV8. Syncing...
+2026-06-04T16:56:43.609Z - [Startup Sync] Creating User record for Clerk ID user_3EgDq5oKPHELCFtD36Lurx0RNV8...
+2026-06-04T16:56:43.644Z - ⚠️ Error during Clerk to MongoDB sync: E11000 duplicate key error collection: codeyx.users index: email_1 dup key: { email: "lalitmodi7878065@gmail.com" }
+Stack: MongoServerError: E11000 duplicate key error collection: codeyx.users index: email_1 dup key: { email: "lalitmodi7878065@gmail.com" }
+    at InsertOneOperation.handleOk (F:\Codeyx\backend\node_modules\mongodb\src\operations\insert.ts:79:13)
+    at executeOperationWithRetries (F:\Codeyx\backend\node_modules\mongodb\src\operations\execute_operation.ts:267:26)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async executeOperation (F:\Codeyx\backend\node_modules\mongodb\src\operations\execute_operation.ts:127:12)
+    at async Collection.insertOne (F:\Codeyx\backend\node_modules\mongodb\src\collection.ts:294:12)
+    at async model.$__save (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:428:16)
+    at async model.save (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:667:5)
+    at async model.create (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:2747:5)
+    at async syncAllClerkUsers (F:\Codeyx\backend\src\database\connectDB.ts:84:11)
+    at async connectDB (F:\Codeyx\backend\src\database\connectDB.ts:205:5)
+2026-06-04T16:56:43.694Z - 🔄 Starting profile username synchronization migration...
+2026-06-04T16:56:43.707Z - [Debug Profile] Profile for user_3EeqDtUU9MIiq7YlAQILLfhZ6OV: {"socialLinks":{"github":"","instagram":"","linkedin":"","twitter":"","website":""},"publicSettings":{"isPublic":true,"showProjects":true,"showSkills":true},"_id":"6a2106abdb7b365cbc78af5a","userId":"user_3EeqDtUU9MIiq7YlAQILLfhZ6OV","__v":0,"about":"","bannerUrl":"","bio":"","branch":"","college":"","courses":[],"createdAt":"2026-06-04T05:01:31.353Z","degree":"","email":"anony5323@gmail.com","jobRole":"","location":"","name":"Anony Hhj","portfolio":"","skills":[],"updatedAt":"2026-06-04T15:46:32.646Z","username":"anony5323_386865","year":""}
+2026-06-04T16:56:43.721Z - Found 0 profiles with missing username.
+2026-06-04T16:56:43.722Z - ✅ Successfully synced 0 profiles with usernames.
+2026-06-04T16:56:43.722Z - 🔄 Synchronizing User collection usernames to match Profile collection usernames...
+2026-06-04T16:56:44.139Z - ✅ Successfully matched 0 User usernames with their Profile usernames.
+2026-06-04T16:58:24.278Z - 🔄 Starting Clerk to MongoDB sync...
+2026-06-04T16:58:25.531Z - Clerk API result type: object, isArray: false
+2026-06-04T16:58:25.532Z - Resolved clerkUsers count: 22
+2026-06-04T16:58:25.991Z - [Startup Sync] Missing User/Profile for Clerk ID user_3EgDq5oKPHELCFtD36Lurx0RNV8. Syncing...
+2026-06-04T16:58:26.064Z - [Startup Sync] Creating User record for Clerk ID user_3EgDq5oKPHELCFtD36Lurx0RNV8...
+2026-06-04T16:58:26.137Z - ⚠️ Error during Clerk to MongoDB sync: E11000 duplicate key error collection: codeyx.users index: email_1 dup key: { email: "lalitmodi7878065@gmail.com" }
+Stack: MongoServerError: E11000 duplicate key error collection: codeyx.users index: email_1 dup key: { email: "lalitmodi7878065@gmail.com" }
+    at InsertOneOperation.handleOk (F:\Codeyx\backend\node_modules\mongodb\src\operations\insert.ts:79:13)
+    at executeOperationWithRetries (F:\Codeyx\backend\node_modules\mongodb\src\operations\execute_operation.ts:267:26)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async executeOperation (F:\Codeyx\backend\node_modules\mongodb\src\operations\execute_operation.ts:127:12)
+    at async Collection.insertOne (F:\Codeyx\backend\node_modules\mongodb\src\collection.ts:294:12)
+    at async model.$__save (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:428:16)
+    at async model.save (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:667:5)
+    at async model.create (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:2747:5)
+    at async syncAllClerkUsers (F:\Codeyx\backend\src\database\connectDB.ts:84:11)
+    at async connectDB (F:\Codeyx\backend\src\database\connectDB.ts:205:5)
+2026-06-04T16:58:26.220Z - 🔄 Starting profile username synchronization migration...
+2026-06-04T16:58:26.252Z - [Debug Profile] Profile for user_3EeqDtUU9MIiq7YlAQILLfhZ6OV: {"socialLinks":{"github":"","instagram":"","linkedin":"","twitter":"","website":""},"publicSettings":{"isPublic":true,"showProjects":true,"showSkills":true},"_id":"6a2106abdb7b365cbc78af5a","userId":"user_3EeqDtUU9MIiq7YlAQILLfhZ6OV","__v":0,"about":"","bannerUrl":"","bio":"","branch":"","college":"","courses":[],"createdAt":"2026-06-04T05:01:31.353Z","degree":"","email":"anony5323@gmail.com","jobRole":"","location":"","name":"Anony Hhj","portfolio":"","skills":[],"updatedAt":"2026-06-04T15:46:32.646Z","username":"anony5323_386865","year":""}
+2026-06-04T16:58:26.297Z - Found 0 profiles with missing username.
+2026-06-04T16:58:26.297Z - ✅ Successfully synced 0 profiles with usernames.
+2026-06-04T16:58:26.297Z - 🔄 Synchronizing User collection usernames to match Profile collection usernames...
+2026-06-04T16:58:27.540Z - ✅ Successfully matched 0 User usernames with their Profile usernames.
+2026-06-05T02:55:45.765Z - 🔄 Starting Clerk to MongoDB sync...
+2026-06-05T02:55:47.312Z - Clerk API result type: object, isArray: false
+2026-06-05T02:55:47.314Z - Resolved clerkUsers count: 22
+2026-06-05T02:55:47.511Z - [Startup Sync] Missing User/Profile for Clerk ID user_3EgDq5oKPHELCFtD36Lurx0RNV8. Syncing...
+2026-06-05T02:55:47.580Z - [Startup Sync] Creating User record for Clerk ID user_3EgDq5oKPHELCFtD36Lurx0RNV8...
+2026-06-05T02:55:47.688Z - ⚠️ Error during Clerk to MongoDB sync: E11000 duplicate key error collection: codeyx.users index: email_1 dup key: { email: "lalitmodi7878065@gmail.com" }
+Stack: MongoServerError: E11000 duplicate key error collection: codeyx.users index: email_1 dup key: { email: "lalitmodi7878065@gmail.com" }
+    at InsertOneOperation.handleOk (F:\Codeyx\backend\node_modules\mongodb\src\operations\insert.ts:79:13)
+    at executeOperationWithRetries (F:\Codeyx\backend\node_modules\mongodb\src\operations\execute_operation.ts:267:26)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async executeOperation (F:\Codeyx\backend\node_modules\mongodb\src\operations\execute_operation.ts:127:12)
+    at async Collection.insertOne (F:\Codeyx\backend\node_modules\mongodb\src\collection.ts:294:12)
+    at async model.$__save (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:428:16)
+    at async model.save (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:667:5)
+    at async model.create (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:2747:5)
+    at async syncAllClerkUsers (F:\Codeyx\backend\src\database\connectDB.ts:84:11)
+    at async connectDB (F:\Codeyx\backend\src\database\connectDB.ts:205:5)
+2026-06-05T02:55:47.896Z - 🔄 Starting profile username synchronization migration...
+2026-06-05T02:55:47.944Z - [Debug Profile] Profile for user_3EeqDtUU9MIiq7YlAQILLfhZ6OV: {"socialLinks":{"github":"","instagram":"","linkedin":"","twitter":"","website":""},"publicSettings":{"isPublic":true,"showProjects":true,"showSkills":true},"_id":"6a2106abdb7b365cbc78af5a","userId":"user_3EeqDtUU9MIiq7YlAQILLfhZ6OV","__v":0,"about":"","bannerUrl":"","bio":"","branch":"","college":"","courses":[],"createdAt":"2026-06-04T05:01:31.353Z","degree":"","email":"anony5323@gmail.com","jobRole":"","location":"","name":"Anony Hhj","portfolio":"","skills":[],"updatedAt":"2026-06-04T15:46:32.646Z","username":"anony5323_386865","year":""}
+2026-06-05T02:55:47.980Z - Found 0 profiles with missing username.
+2026-06-05T02:55:47.981Z - ✅ Successfully synced 0 profiles with usernames.
+2026-06-05T02:55:47.981Z - 🔄 Synchronizing User collection usernames to match Profile collection usernames...
+2026-06-05T02:55:49.274Z - ✅ Successfully matched 0 User usernames with their Profile usernames.
+2026-06-05T03:25:11.500Z - 🔄 Starting Clerk to MongoDB sync...
+2026-06-05T03:25:12.645Z - Clerk API result type: object, isArray: false
+2026-06-05T03:25:12.646Z - Resolved clerkUsers count: 23
+2026-06-05T03:25:12.713Z - [Startup Sync] Missing User/Profile for Clerk ID user_3EhQWvsBWkYG6RD8b6wkNad5VOn. Syncing...
+2026-06-05T03:25:12.738Z - [Startup Sync] Creating User record for Clerk ID user_3EhQWvsBWkYG6RD8b6wkNad5VOn...
+2026-06-05T03:25:12.794Z - ⚠️ Error during Clerk to MongoDB sync: E11000 duplicate key error collection: codeyx.users index: email_1 dup key: { email: "codeyx6@gmail.com" }
+Stack: MongoServerError: E11000 duplicate key error collection: codeyx.users index: email_1 dup key: { email: "codeyx6@gmail.com" }
+    at InsertOneOperation.handleOk (F:\Codeyx\backend\node_modules\mongodb\src\operations\insert.ts:79:13)
+    at executeOperationWithRetries (F:\Codeyx\backend\node_modules\mongodb\src\operations\execute_operation.ts:267:26)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async executeOperation (F:\Codeyx\backend\node_modules\mongodb\src\operations\execute_operation.ts:127:12)
+    at async Collection.insertOne (F:\Codeyx\backend\node_modules\mongodb\src\collection.ts:294:12)
+    at async model.$__save (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:428:16)
+    at async model.save (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:667:5)
+    at async model.create (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:2747:5)
+    at async syncAllClerkUsers (F:\Codeyx\backend\src\database\connectDB.ts:84:11)
+    at async connectDB (F:\Codeyx\backend\src\database\connectDB.ts:205:5)
+2026-06-05T03:25:12.908Z - 🔄 Starting profile username synchronization migration...
+2026-06-05T03:25:12.932Z - [Debug Profile] Profile for user_3EeqDtUU9MIiq7YlAQILLfhZ6OV: {"socialLinks":{"github":"","instagram":"","linkedin":"","twitter":"","website":""},"publicSettings":{"isPublic":true,"showProjects":true,"showSkills":true},"_id":"6a2106abdb7b365cbc78af5a","userId":"user_3EeqDtUU9MIiq7YlAQILLfhZ6OV","__v":0,"about":"","bannerUrl":"","bio":"","branch":"","college":"","courses":[],"createdAt":"2026-06-04T05:01:31.353Z","degree":"","email":"anony5323@gmail.com","jobRole":"","location":"","name":"Anony Hhj","portfolio":"","skills":[],"updatedAt":"2026-06-04T15:46:32.646Z","username":"anony5323_386865","year":""}
+2026-06-05T03:25:12.959Z - Found 0 profiles with missing username.
+2026-06-05T03:25:12.959Z - ✅ Successfully synced 0 profiles with usernames.
+2026-06-05T03:25:12.959Z - 🔄 Synchronizing User collection usernames to match Profile collection usernames...
+2026-06-05T03:25:13.757Z - ✅ Successfully matched 0 User usernames with their Profile usernames.
+2026-06-05T03:27:51.858Z - 🔄 Starting Clerk to MongoDB sync...
+2026-06-05T03:27:52.694Z - Clerk API result type: object, isArray: false
+2026-06-05T03:27:52.694Z - Resolved clerkUsers count: 23
+2026-06-05T03:27:52.781Z - [Startup Sync] Missing User/Profile for Clerk ID user_3EhQWvsBWkYG6RD8b6wkNad5VOn. Syncing...
+2026-06-05T03:27:52.822Z - [Startup Sync] Creating User record for Clerk ID user_3EhQWvsBWkYG6RD8b6wkNad5VOn...
+2026-06-05T03:27:52.878Z - ⚠️ Error during Clerk to MongoDB sync: E11000 duplicate key error collection: codeyx.users index: email_1 dup key: { email: "codeyx6@gmail.com" }
+Stack: MongoServerError: E11000 duplicate key error collection: codeyx.users index: email_1 dup key: { email: "codeyx6@gmail.com" }
+    at InsertOneOperation.handleOk (F:\Codeyx\backend\node_modules\mongodb\src\operations\insert.ts:79:13)
+    at executeOperationWithRetries (F:\Codeyx\backend\node_modules\mongodb\src\operations\execute_operation.ts:267:26)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async executeOperation (F:\Codeyx\backend\node_modules\mongodb\src\operations\execute_operation.ts:127:12)
+    at async Collection.insertOne (F:\Codeyx\backend\node_modules\mongodb\src\collection.ts:294:12)
+    at async model.$__save (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:428:16)
+    at async model.save (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:667:5)
+    at async model.create (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:2747:5)
+    at async syncAllClerkUsers (F:\Codeyx\backend\src\database\connectDB.ts:84:11)
+    at async connectDB (F:\Codeyx\backend\src\database\connectDB.ts:205:5)
+2026-06-05T03:27:52.967Z - 🔄 Starting profile username synchronization migration...
+2026-06-05T03:27:52.993Z - [Debug Profile] Profile for user_3EeqDtUU9MIiq7YlAQILLfhZ6OV: {"socialLinks":{"github":"","instagram":"","linkedin":"","twitter":"","website":""},"publicSettings":{"isPublic":true,"showProjects":true,"showSkills":true},"_id":"6a2106abdb7b365cbc78af5a","userId":"user_3EeqDtUU9MIiq7YlAQILLfhZ6OV","__v":0,"about":"","bannerUrl":"","bio":"","branch":"","college":"","courses":[],"createdAt":"2026-06-04T05:01:31.353Z","degree":"","email":"anony5323@gmail.com","jobRole":"","location":"","name":"Anony Hhj","portfolio":"","skills":[],"updatedAt":"2026-06-04T15:46:32.646Z","username":"anony5323_386865","year":""}
+2026-06-05T03:27:53.019Z - Found 0 profiles with missing username.
+2026-06-05T03:27:53.019Z - ✅ Successfully synced 0 profiles with usernames.
+2026-06-05T03:27:53.020Z - 🔄 Synchronizing User collection usernames to match Profile collection usernames...
+2026-06-05T03:27:53.923Z - ✅ Successfully matched 0 User usernames with their Profile usernames.
+2026-06-05T03:28:07.595Z - 🔄 Starting Clerk to MongoDB sync...
+2026-06-05T03:28:08.872Z - Clerk API result type: object, isArray: false
+2026-06-05T03:28:08.873Z - Resolved clerkUsers count: 23
+2026-06-05T03:28:08.932Z - [Startup Sync] Missing User/Profile for Clerk ID user_3EhQWvsBWkYG6RD8b6wkNad5VOn. Syncing...
+2026-06-05T03:28:08.959Z - [Startup Sync] Creating User record for Clerk ID user_3EhQWvsBWkYG6RD8b6wkNad5VOn...
+2026-06-05T03:28:09.016Z - ⚠️ Error during Clerk to MongoDB sync: E11000 duplicate key error collection: codeyx.users index: email_1 dup key: { email: "codeyx6@gmail.com" }
+Stack: MongoServerError: E11000 duplicate key error collection: codeyx.users index: email_1 dup key: { email: "codeyx6@gmail.com" }
+    at InsertOneOperation.handleOk (F:\Codeyx\backend\node_modules\mongodb\src\operations\insert.ts:79:13)
+    at executeOperationWithRetries (F:\Codeyx\backend\node_modules\mongodb\src\operations\execute_operation.ts:267:26)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async executeOperation (F:\Codeyx\backend\node_modules\mongodb\src\operations\execute_operation.ts:127:12)
+    at async Collection.insertOne (F:\Codeyx\backend\node_modules\mongodb\src\collection.ts:294:12)
+    at async model.$__save (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:428:16)
+    at async model.save (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:667:5)
+    at async model.create (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:2747:5)
+    at async syncAllClerkUsers (F:\Codeyx\backend\src\database\connectDB.ts:84:11)
+    at async connectDB (F:\Codeyx\backend\src\database\connectDB.ts:205:5)
+2026-06-05T03:28:09.124Z - 🔄 Starting profile username synchronization migration...
+2026-06-05T03:28:09.154Z - [Debug Profile] Profile for user_3EeqDtUU9MIiq7YlAQILLfhZ6OV: {"socialLinks":{"github":"","instagram":"","linkedin":"","twitter":"","website":""},"publicSettings":{"isPublic":true,"showProjects":true,"showSkills":true},"_id":"6a2106abdb7b365cbc78af5a","userId":"user_3EeqDtUU9MIiq7YlAQILLfhZ6OV","__v":0,"about":"","bannerUrl":"","bio":"","branch":"","college":"","courses":[],"createdAt":"2026-06-04T05:01:31.353Z","degree":"","email":"anony5323@gmail.com","jobRole":"","location":"","name":"Anony Hhj","portfolio":"","skills":[],"updatedAt":"2026-06-04T15:46:32.646Z","username":"anony5323_386865","year":""}
+2026-06-05T03:28:09.178Z - Found 0 profiles with missing username.
+2026-06-05T03:28:09.178Z - ✅ Successfully synced 0 profiles with usernames.
+2026-06-05T03:28:09.179Z - 🔄 Synchronizing User collection usernames to match Profile collection usernames...
+2026-06-05T03:28:10.085Z - ✅ Successfully matched 0 User usernames with their Profile usernames.
+2026-06-05T03:30:31.826Z - 🔄 Starting Clerk to MongoDB sync...
+2026-06-05T03:30:33.083Z - Clerk API result type: object, isArray: false
+2026-06-05T03:30:33.083Z - Resolved clerkUsers count: 23
+2026-06-05T03:30:33.140Z - [Startup Sync] Missing User/Profile for Clerk ID user_3EhQWvsBWkYG6RD8b6wkNad5VOn. Syncing...
+2026-06-05T03:30:33.165Z - [Startup Sync] Creating User record for Clerk ID user_3EhQWvsBWkYG6RD8b6wkNad5VOn...
+2026-06-05T03:30:33.206Z - ⚠️ Error during Clerk to MongoDB sync: E11000 duplicate key error collection: codeyx.users index: email_1 dup key: { email: "codeyx6@gmail.com" }
+Stack: MongoServerError: E11000 duplicate key error collection: codeyx.users index: email_1 dup key: { email: "codeyx6@gmail.com" }
+    at InsertOneOperation.handleOk (F:\Codeyx\backend\node_modules\mongodb\src\operations\insert.ts:79:13)
+    at executeOperationWithRetries (F:\Codeyx\backend\node_modules\mongodb\src\operations\execute_operation.ts:267:26)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async executeOperation (F:\Codeyx\backend\node_modules\mongodb\src\operations\execute_operation.ts:127:12)
+    at async Collection.insertOne (F:\Codeyx\backend\node_modules\mongodb\src\collection.ts:294:12)
+    at async model.$__save (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:428:16)
+    at async model.save (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:667:5)
+    at async model.create (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:2747:5)
+    at async syncAllClerkUsers (F:\Codeyx\backend\src\database\connectDB.ts:84:11)
+    at async connectDB (F:\Codeyx\backend\src\database\connectDB.ts:205:5)
+2026-06-05T03:30:33.306Z - 🔄 Starting profile username synchronization migration...
+2026-06-05T03:30:33.334Z - [Debug Profile] Profile for user_3EeqDtUU9MIiq7YlAQILLfhZ6OV: {"socialLinks":{"github":"","instagram":"","linkedin":"","twitter":"","website":""},"publicSettings":{"isPublic":true,"showProjects":true,"showSkills":true},"_id":"6a2106abdb7b365cbc78af5a","userId":"user_3EeqDtUU9MIiq7YlAQILLfhZ6OV","__v":0,"about":"","bannerUrl":"","bio":"","branch":"","college":"","courses":[],"createdAt":"2026-06-04T05:01:31.353Z","degree":"","email":"anony5323@gmail.com","jobRole":"","location":"","name":"Anony Hhj","portfolio":"","skills":[],"updatedAt":"2026-06-04T15:46:32.646Z","username":"anony5323_386865","year":""}
+2026-06-05T03:30:33.357Z - Found 0 profiles with missing username.
+2026-06-05T03:30:33.358Z - ✅ Successfully synced 0 profiles with usernames.
+2026-06-05T03:30:33.358Z - 🔄 Synchronizing User collection usernames to match Profile collection usernames...
+2026-06-05T03:30:34.372Z - ✅ Successfully matched 0 User usernames with their Profile usernames.
+2026-06-05T03:37:53.109Z - 🔄 Starting Clerk to MongoDB sync...
+2026-06-05T03:37:54.124Z - Clerk API result type: object, isArray: false
+2026-06-05T03:37:54.125Z - Resolved clerkUsers count: 23
+2026-06-05T03:37:54.182Z - [Startup Sync] Missing User/Profile for Clerk ID user_3EhQWvsBWkYG6RD8b6wkNad5VOn. Syncing...
+2026-06-05T03:37:54.210Z - [Startup Sync] Creating User record for Clerk ID user_3EhQWvsBWkYG6RD8b6wkNad5VOn...
+2026-06-05T03:37:54.260Z - ⚠️ Error during Clerk to MongoDB sync: E11000 duplicate key error collection: codeyx.users index: email_1 dup key: { email: "codeyx6@gmail.com" }
+Stack: MongoServerError: E11000 duplicate key error collection: codeyx.users index: email_1 dup key: { email: "codeyx6@gmail.com" }
+    at InsertOneOperation.handleOk (F:\Codeyx\backend\node_modules\mongodb\src\operations\insert.ts:79:13)
+    at executeOperationWithRetries (F:\Codeyx\backend\node_modules\mongodb\src\operations\execute_operation.ts:267:26)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async executeOperation (F:\Codeyx\backend\node_modules\mongodb\src\operations\execute_operation.ts:127:12)
+    at async Collection.insertOne (F:\Codeyx\backend\node_modules\mongodb\src\collection.ts:294:12)
+    at async model.$__save (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:428:16)
+    at async model.save (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:667:5)
+    at async model.create (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:2747:5)
+    at async syncAllClerkUsers (F:\Codeyx\backend\src\database\connectDB.ts:84:11)
+    at async connectDB (F:\Codeyx\backend\src\database\connectDB.ts:205:5)
+2026-06-05T03:37:54.397Z - 🔄 Starting profile username synchronization migration...
+2026-06-05T03:37:54.430Z - [Debug Profile] Profile for user_3EeqDtUU9MIiq7YlAQILLfhZ6OV: {"socialLinks":{"github":"","instagram":"","linkedin":"","twitter":"","website":""},"publicSettings":{"isPublic":true,"showProjects":true,"showSkills":true},"_id":"6a2106abdb7b365cbc78af5a","userId":"user_3EeqDtUU9MIiq7YlAQILLfhZ6OV","__v":0,"about":"","bannerUrl":"","bio":"","branch":"","college":"","courses":[],"createdAt":"2026-06-04T05:01:31.353Z","degree":"","email":"anony5323@gmail.com","jobRole":"","location":"","name":"Anony Hhj","portfolio":"","skills":[],"updatedAt":"2026-06-04T15:46:32.646Z","username":"anony5323_386865","year":""}
+2026-06-05T03:37:54.457Z - Found 0 profiles with missing username.
+2026-06-05T03:37:54.458Z - ✅ Successfully synced 0 profiles with usernames.
+2026-06-05T03:37:54.458Z - 🔄 Synchronizing User collection usernames to match Profile collection usernames...
+2026-06-05T03:37:55.349Z - ✅ Successfully matched 0 User usernames with their Profile usernames.
+2026-06-05T03:50:40.575Z - 🔄 Starting Clerk to MongoDB sync...
+2026-06-05T03:50:41.427Z - Clerk API result type: object, isArray: false
+2026-06-05T03:50:41.427Z - Resolved clerkUsers count: 23
+2026-06-05T03:50:41.508Z - [Startup Sync] Missing User/Profile for Clerk ID user_3EhQWvsBWkYG6RD8b6wkNad5VOn. Syncing...
+2026-06-05T03:50:41.546Z - [Startup Sync] Creating User record for Clerk ID user_3EhQWvsBWkYG6RD8b6wkNad5VOn...
+2026-06-05T03:50:41.768Z - ⚠️ Error during Clerk to MongoDB sync: E11000 duplicate key error collection: codeyx.users index: email_1 dup key: { email: "codeyx6@gmail.com" }
+Stack: MongoServerError: E11000 duplicate key error collection: codeyx.users index: email_1 dup key: { email: "codeyx6@gmail.com" }
+    at InsertOneOperation.handleOk (F:\Codeyx\backend\node_modules\mongodb\src\operations\insert.ts:79:13)
+    at executeOperationWithRetries (F:\Codeyx\backend\node_modules\mongodb\src\operations\execute_operation.ts:267:26)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async executeOperation (F:\Codeyx\backend\node_modules\mongodb\src\operations\execute_operation.ts:127:12)
+    at async Collection.insertOne (F:\Codeyx\backend\node_modules\mongodb\src\collection.ts:294:12)
+    at async model.$__save (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:428:16)
+    at async model.save (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:667:5)
+    at async model.create (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:2747:5)
+    at async syncAllClerkUsers (F:\Codeyx\backend\src\database\connectDB.ts:84:11)
+    at async connectDB (F:\Codeyx\backend\src\database\connectDB.ts:205:5)
+2026-06-05T03:50:42.677Z - 🔄 Starting profile username synchronization migration...
+2026-06-05T03:50:42.753Z - [Debug Profile] Profile for user_3EeqDtUU9MIiq7YlAQILLfhZ6OV: {"socialLinks":{"github":"","instagram":"","linkedin":"","twitter":"","website":""},"publicSettings":{"isPublic":true,"showProjects":true,"showSkills":true},"_id":"6a2106abdb7b365cbc78af5a","userId":"user_3EeqDtUU9MIiq7YlAQILLfhZ6OV","__v":0,"about":"","bannerUrl":"","bio":"","branch":"","college":"","courses":[],"createdAt":"2026-06-04T05:01:31.353Z","degree":"","email":"anony5323@gmail.com","jobRole":"","location":"","name":"Anony Hhj","portfolio":"","skills":[],"updatedAt":"2026-06-04T15:46:32.646Z","username":"anony5323_386865","year":""}
+2026-06-05T03:50:42.818Z - Found 0 profiles with missing username.
+2026-06-05T03:50:42.819Z - ✅ Successfully synced 0 profiles with usernames.
+2026-06-05T03:50:42.820Z - 🔄 Synchronizing User collection usernames to match Profile collection usernames...
+2026-06-05T03:50:43.502Z - ✅ Successfully matched 0 User usernames with their Profile usernames.
+2026-06-05T03:55:36.365Z - 🔄 Starting Clerk to MongoDB sync...
+2026-06-05T03:55:37.307Z - Clerk API result type: object, isArray: false
+2026-06-05T03:55:37.307Z - Resolved clerkUsers count: 23
+2026-06-05T03:55:37.363Z - [Startup Sync] Missing User/Profile for Clerk ID user_3EhQWvsBWkYG6RD8b6wkNad5VOn. Syncing...
+2026-06-05T03:55:37.383Z - [Startup Sync] Creating User record for Clerk ID user_3EhQWvsBWkYG6RD8b6wkNad5VOn...
+2026-06-05T03:55:37.426Z - ⚠️ Error during Clerk to MongoDB sync: E11000 duplicate key error collection: codeyx.users index: email_1 dup key: { email: "codeyx6@gmail.com" }
+Stack: MongoServerError: E11000 duplicate key error collection: codeyx.users index: email_1 dup key: { email: "codeyx6@gmail.com" }
+    at InsertOneOperation.handleOk (F:\Codeyx\backend\node_modules\mongodb\src\operations\insert.ts:79:13)
+    at executeOperationWithRetries (F:\Codeyx\backend\node_modules\mongodb\src\operations\execute_operation.ts:267:26)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async executeOperation (F:\Codeyx\backend\node_modules\mongodb\src\operations\execute_operation.ts:127:12)
+    at async Collection.insertOne (F:\Codeyx\backend\node_modules\mongodb\src\collection.ts:294:12)
+    at async model.$__save (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:428:16)
+    at async model.save (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:667:5)
+    at async model.create (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:2747:5)
+    at async syncAllClerkUsers (F:\Codeyx\backend\src\database\connectDB.ts:84:11)
+    at async connectDB (F:\Codeyx\backend\src\database\connectDB.ts:205:5)
+2026-06-05T03:55:37.510Z - 🔄 Starting profile username synchronization migration...
+2026-06-05T03:55:37.545Z - [Debug Profile] Profile for user_3EeqDtUU9MIiq7YlAQILLfhZ6OV: {"socialLinks":{"github":"","instagram":"","linkedin":"","twitter":"","website":""},"publicSettings":{"isPublic":true,"showProjects":true,"showSkills":true},"_id":"6a2106abdb7b365cbc78af5a","userId":"user_3EeqDtUU9MIiq7YlAQILLfhZ6OV","__v":0,"about":"","bannerUrl":"","bio":"","branch":"","college":"","courses":[],"createdAt":"2026-06-04T05:01:31.353Z","degree":"","email":"anony5323@gmail.com","jobRole":"","location":"","name":"Anony Hhj","portfolio":"","skills":[],"updatedAt":"2026-06-04T15:46:32.646Z","username":"anony5323_386865","year":""}
+2026-06-05T03:55:37.570Z - Found 0 profiles with missing username.
+2026-06-05T03:55:37.571Z - ✅ Successfully synced 0 profiles with usernames.
+2026-06-05T03:55:37.572Z - 🔄 Synchronizing User collection usernames to match Profile collection usernames...
+2026-06-05T03:55:38.434Z - ✅ Successfully matched 0 User usernames with their Profile usernames.
+2026-06-05T04:00:52.018Z - 🔄 Starting Clerk to MongoDB sync...
+2026-06-05T04:00:53.180Z - Clerk API result type: object, isArray: false
+2026-06-05T04:00:53.181Z - Resolved clerkUsers count: 23
+2026-06-05T04:00:53.232Z - [Startup Sync] Missing User/Profile for Clerk ID user_3EhQWvsBWkYG6RD8b6wkNad5VOn. Syncing...
+2026-06-05T04:00:53.259Z - [Startup Sync] Creating User record for Clerk ID user_3EhQWvsBWkYG6RD8b6wkNad5VOn...
+2026-06-05T04:00:53.292Z - ⚠️ Error during Clerk to MongoDB sync: E11000 duplicate key error collection: codeyx.users index: email_1 dup key: { email: "codeyx6@gmail.com" }
+Stack: MongoServerError: E11000 duplicate key error collection: codeyx.users index: email_1 dup key: { email: "codeyx6@gmail.com" }
+    at InsertOneOperation.handleOk (F:\Codeyx\backend\node_modules\mongodb\src\operations\insert.ts:79:13)
+    at executeOperationWithRetries (F:\Codeyx\backend\node_modules\mongodb\src\operations\execute_operation.ts:267:26)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async executeOperation (F:\Codeyx\backend\node_modules\mongodb\src\operations\execute_operation.ts:127:12)
+    at async Collection.insertOne (F:\Codeyx\backend\node_modules\mongodb\src\collection.ts:294:12)
+    at async model.$__save (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:428:16)
+    at async model.save (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:667:5)
+    at async model.create (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:2747:5)
+    at async syncAllClerkUsers (F:\Codeyx\backend\src\database\connectDB.ts:84:11)
+    at async connectDB (F:\Codeyx\backend\src\database\connectDB.ts:205:5)
+2026-06-05T04:00:53.449Z - 🔄 Starting profile username synchronization migration...
+2026-06-05T04:00:53.476Z - [Debug Profile] Profile for user_3EeqDtUU9MIiq7YlAQILLfhZ6OV: {"socialLinks":{"github":"","instagram":"","linkedin":"","twitter":"","website":""},"publicSettings":{"isPublic":true,"showProjects":true,"showSkills":true},"_id":"6a2106abdb7b365cbc78af5a","userId":"user_3EeqDtUU9MIiq7YlAQILLfhZ6OV","__v":0,"about":"","bannerUrl":"","bio":"","branch":"","college":"","courses":[],"createdAt":"2026-06-04T05:01:31.353Z","degree":"","email":"anony5323@gmail.com","jobRole":"","location":"","name":"Anony Hhj","portfolio":"","skills":[],"updatedAt":"2026-06-04T15:46:32.646Z","username":"anony5323_386865","year":""}
+2026-06-05T04:00:53.499Z - Found 0 profiles with missing username.
+2026-06-05T04:00:53.499Z - ✅ Successfully synced 0 profiles with usernames.
+2026-06-05T04:00:53.500Z - 🔄 Synchronizing User collection usernames to match Profile collection usernames...
+2026-06-05T04:00:54.236Z - ✅ Successfully matched 0 User usernames with their Profile usernames.
+2026-06-05T04:06:19.562Z - 🔄 Starting Clerk to MongoDB sync...
+2026-06-05T04:06:20.865Z - Clerk API result type: object, isArray: false
+2026-06-05T04:06:20.865Z - Resolved clerkUsers count: 23
+2026-06-05T04:06:20.966Z - [Startup Sync] Missing User/Profile for Clerk ID user_3EhQWvsBWkYG6RD8b6wkNad5VOn. Syncing...
+2026-06-05T04:06:21.002Z - [Startup Sync] Creating User record for Clerk ID user_3EhQWvsBWkYG6RD8b6wkNad5VOn...
+2026-06-05T04:06:21.066Z - ⚠️ Error during Clerk to MongoDB sync: E11000 duplicate key error collection: codeyx.users index: email_1 dup key: { email: "codeyx6@gmail.com" }
+Stack: MongoServerError: E11000 duplicate key error collection: codeyx.users index: email_1 dup key: { email: "codeyx6@gmail.com" }
+    at InsertOneOperation.handleOk (F:\Codeyx\backend\node_modules\mongodb\src\operations\insert.ts:79:13)
+    at executeOperationWithRetries (F:\Codeyx\backend\node_modules\mongodb\src\operations\execute_operation.ts:267:26)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async executeOperation (F:\Codeyx\backend\node_modules\mongodb\src\operations\execute_operation.ts:127:12)
+    at async Collection.insertOne (F:\Codeyx\backend\node_modules\mongodb\src\collection.ts:294:12)
+    at async model.$__save (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:428:16)
+    at async model.save (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:667:5)
+    at async model.create (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:2747:5)
+    at async syncAllClerkUsers (F:\Codeyx\backend\src\database\connectDB.ts:84:11)
+    at async connectDB (F:\Codeyx\backend\src\database\connectDB.ts:205:5)
+2026-06-05T04:06:21.230Z - 🔄 Starting profile username synchronization migration...
+2026-06-05T04:06:21.269Z - [Debug Profile] Profile for user_3EeqDtUU9MIiq7YlAQILLfhZ6OV: {"socialLinks":{"github":"","instagram":"","linkedin":"","twitter":"","website":""},"publicSettings":{"isPublic":true,"showProjects":true,"showSkills":true},"_id":"6a2106abdb7b365cbc78af5a","userId":"user_3EeqDtUU9MIiq7YlAQILLfhZ6OV","__v":0,"about":"","bannerUrl":"","bio":"","branch":"","college":"","courses":[],"createdAt":"2026-06-04T05:01:31.353Z","degree":"","email":"anony5323@gmail.com","jobRole":"","location":"","name":"Anony Hhj","portfolio":"","skills":[],"updatedAt":"2026-06-04T15:46:32.646Z","username":"anony5323_386865","year":""}
+2026-06-05T04:06:21.308Z - Found 0 profiles with missing username.
+2026-06-05T04:06:21.309Z - ✅ Successfully synced 0 profiles with usernames.
+2026-06-05T04:06:21.309Z - 🔄 Synchronizing User collection usernames to match Profile collection usernames...
+2026-06-05T04:06:22.507Z - ✅ Successfully matched 0 User usernames with their Profile usernames.
+2026-06-05T04:06:36.911Z - 🔄 Starting Clerk to MongoDB sync...
+2026-06-05T04:06:37.988Z - Clerk API result type: object, isArray: false
+2026-06-05T04:06:37.993Z - Resolved clerkUsers count: 23
+2026-06-05T04:06:38.083Z - [Startup Sync] Missing User/Profile for Clerk ID user_3EhQWvsBWkYG6RD8b6wkNad5VOn. Syncing...
+2026-06-05T04:06:38.115Z - [Startup Sync] Creating User record for Clerk ID user_3EhQWvsBWkYG6RD8b6wkNad5VOn...
+2026-06-05T04:06:38.160Z - ⚠️ Error during Clerk to MongoDB sync: E11000 duplicate key error collection: codeyx.users index: email_1 dup key: { email: "codeyx6@gmail.com" }
+Stack: MongoServerError: E11000 duplicate key error collection: codeyx.users index: email_1 dup key: { email: "codeyx6@gmail.com" }
+    at InsertOneOperation.handleOk (F:\Codeyx\backend\node_modules\mongodb\src\operations\insert.ts:79:13)
+    at executeOperationWithRetries (F:\Codeyx\backend\node_modules\mongodb\src\operations\execute_operation.ts:267:26)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async executeOperation (F:\Codeyx\backend\node_modules\mongodb\src\operations\execute_operation.ts:127:12)
+    at async Collection.insertOne (F:\Codeyx\backend\node_modules\mongodb\src\collection.ts:294:12)
+    at async model.$__save (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:428:16)
+    at async model.save (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:667:5)
+    at async model.create (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:2747:5)
+    at async syncAllClerkUsers (F:\Codeyx\backend\src\database\connectDB.ts:84:11)
+    at async connectDB (F:\Codeyx\backend\src\database\connectDB.ts:205:5)
+2026-06-05T04:06:38.272Z - 🔄 Starting profile username synchronization migration...
+2026-06-05T04:06:38.292Z - [Debug Profile] Profile for user_3EeqDtUU9MIiq7YlAQILLfhZ6OV: {"socialLinks":{"github":"","instagram":"","linkedin":"","twitter":"","website":""},"publicSettings":{"isPublic":true,"showProjects":true,"showSkills":true},"_id":"6a2106abdb7b365cbc78af5a","userId":"user_3EeqDtUU9MIiq7YlAQILLfhZ6OV","__v":0,"about":"","bannerUrl":"","bio":"","branch":"","college":"","courses":[],"createdAt":"2026-06-04T05:01:31.353Z","degree":"","email":"anony5323@gmail.com","jobRole":"","location":"","name":"Anony Hhj","portfolio":"","skills":[],"updatedAt":"2026-06-04T15:46:32.646Z","username":"anony5323_386865","year":""}
+2026-06-05T04:06:38.319Z - Found 0 profiles with missing username.
+2026-06-05T04:06:38.319Z - ✅ Successfully synced 0 profiles with usernames.
+2026-06-05T04:06:38.320Z - 🔄 Synchronizing User collection usernames to match Profile collection usernames...
+2026-06-05T04:06:39.265Z - ✅ Successfully matched 0 User usernames with their Profile usernames.
+2026-06-05T04:13:07.188Z - 🔄 Starting Clerk to MongoDB sync...
+2026-06-05T04:13:08.493Z - Clerk API result type: object, isArray: false
+2026-06-05T04:13:08.493Z - Resolved clerkUsers count: 23
+2026-06-05T04:13:09.008Z - [Startup Sync] Missing User/Profile for Clerk ID user_3EhQWvsBWkYG6RD8b6wkNad5VOn. Syncing...
+2026-06-05T04:13:09.239Z - [Startup Sync] Creating User record for Clerk ID user_3EhQWvsBWkYG6RD8b6wkNad5VOn...
+2026-06-05T04:13:09.289Z - ⚠️ Error during Clerk to MongoDB sync: E11000 duplicate key error collection: codeyx.users index: email_1 dup key: { email: "codeyx6@gmail.com" }
+Stack: MongoServerError: E11000 duplicate key error collection: codeyx.users index: email_1 dup key: { email: "codeyx6@gmail.com" }
+    at InsertOneOperation.handleOk (F:\Codeyx\backend\node_modules\mongodb\src\operations\insert.ts:79:13)
+    at executeOperationWithRetries (F:\Codeyx\backend\node_modules\mongodb\src\operations\execute_operation.ts:267:26)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async executeOperation (F:\Codeyx\backend\node_modules\mongodb\src\operations\execute_operation.ts:127:12)
+    at async Collection.insertOne (F:\Codeyx\backend\node_modules\mongodb\src\collection.ts:294:12)
+    at async model.$__save (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:428:16)
+    at async model.save (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:667:5)
+    at async model.create (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:2747:5)
+    at async syncAllClerkUsers (F:\Codeyx\backend\src\database\connectDB.ts:84:11)
+    at async connectDB (F:\Codeyx\backend\src\database\connectDB.ts:359:5)
+2026-06-05T04:13:09.448Z - 🔄 Starting profile username synchronization migration...
+2026-06-05T04:13:09.475Z - [Debug Profile] Profile for user_3EeqDtUU9MIiq7YlAQILLfhZ6OV: {"socialLinks":{"github":"","instagram":"","linkedin":"","twitter":"","website":""},"publicSettings":{"isPublic":true,"showProjects":true,"showSkills":true},"_id":"6a2106abdb7b365cbc78af5a","userId":"user_3EeqDtUU9MIiq7YlAQILLfhZ6OV","__v":0,"about":"","bannerUrl":"","bio":"","branch":"","college":"","courses":[],"createdAt":"2026-06-04T05:01:31.353Z","degree":"","email":"anony5323@gmail.com","jobRole":"","location":"","name":"Anony Hhj","portfolio":"","skills":[],"updatedAt":"2026-06-04T15:46:32.646Z","username":"anony5323_386865","year":""}
+2026-06-05T04:13:09.526Z - Found 0 profiles with missing username.
+2026-06-05T04:13:09.527Z - ✅ Successfully synced 0 profiles with usernames.
+2026-06-05T04:13:09.527Z - 🔄 Synchronizing User collection usernames to match Profile collection usernames...
+2026-06-05T04:13:10.667Z - ✅ Successfully matched 0 User usernames with their Profile usernames.
+2026-06-05T04:13:15.802Z - [University Seed] Seeding complete. Added: 64, Skipped: 31
+2026-06-05T04:15:20.635Z - 🔄 Starting Clerk to MongoDB sync...
+2026-06-05T04:15:22.056Z - Clerk API result type: object, isArray: false
+2026-06-05T04:15:22.056Z - Resolved clerkUsers count: 23
+2026-06-05T04:15:22.129Z - [Startup Sync] Missing User/Profile for Clerk ID user_3EhQWvsBWkYG6RD8b6wkNad5VOn. Syncing...
+2026-06-05T04:15:22.163Z - [Startup Sync] Creating User record for Clerk ID user_3EhQWvsBWkYG6RD8b6wkNad5VOn...
+2026-06-05T04:15:22.206Z - ⚠️ Error during Clerk to MongoDB sync: E11000 duplicate key error collection: codeyx.users index: email_1 dup key: { email: "codeyx6@gmail.com" }
+Stack: MongoServerError: E11000 duplicate key error collection: codeyx.users index: email_1 dup key: { email: "codeyx6@gmail.com" }
+    at InsertOneOperation.handleOk (F:\Codeyx\backend\node_modules\mongodb\src\operations\insert.ts:79:13)
+    at executeOperationWithRetries (F:\Codeyx\backend\node_modules\mongodb\src\operations\execute_operation.ts:267:26)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async executeOperation (F:\Codeyx\backend\node_modules\mongodb\src\operations\execute_operation.ts:127:12)
+    at async Collection.insertOne (F:\Codeyx\backend\node_modules\mongodb\src\collection.ts:294:12)
+    at async model.$__save (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:428:16)
+    at async model.save (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:667:5)
+    at async model.create (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:2747:5)
+    at async syncAllClerkUsers (F:\Codeyx\backend\src\database\connectDB.ts:84:11)
+    at async connectDB (F:\Codeyx\backend\src\database\connectDB.ts:392:5)
+2026-06-05T04:15:22.348Z - 🔄 Starting profile username synchronization migration...
+2026-06-05T04:15:22.380Z - [Debug Profile] Profile for user_3EeqDtUU9MIiq7YlAQILLfhZ6OV: {"socialLinks":{"github":"","instagram":"","linkedin":"","twitter":"","website":""},"publicSettings":{"isPublic":true,"showProjects":true,"showSkills":true},"_id":"6a2106abdb7b365cbc78af5a","userId":"user_3EeqDtUU9MIiq7YlAQILLfhZ6OV","__v":0,"about":"","bannerUrl":"","bio":"","branch":"","college":"","courses":[],"createdAt":"2026-06-04T05:01:31.353Z","degree":"","email":"anony5323@gmail.com","jobRole":"","location":"","name":"Anony Hhj","portfolio":"","skills":[],"updatedAt":"2026-06-04T15:46:32.646Z","username":"anony5323_386865","year":""}
+2026-06-05T04:15:22.412Z - Found 0 profiles with missing username.
+2026-06-05T04:15:22.412Z - ✅ Successfully synced 0 profiles with usernames.
+2026-06-05T04:15:22.412Z - 🔄 Synchronizing User collection usernames to match Profile collection usernames...
+2026-06-05T04:15:23.614Z - ✅ Successfully matched 0 User usernames with their Profile usernames.
+2026-06-05T04:15:30.175Z - [University Seed] Seeding complete. Added: 32, Skipped: 96
+2026-06-05T04:16:05.658Z - 🔄 Starting Clerk to MongoDB sync...
+2026-06-05T04:16:08.661Z - Clerk API result type: object, isArray: false
+2026-06-05T04:16:08.662Z - Resolved clerkUsers count: 23
+2026-06-05T04:16:08.801Z - [Startup Sync] Missing User/Profile for Clerk ID user_3EhQWvsBWkYG6RD8b6wkNad5VOn. Syncing...
+2026-06-05T04:16:08.835Z - [Startup Sync] Creating User record for Clerk ID user_3EhQWvsBWkYG6RD8b6wkNad5VOn...
+2026-06-05T04:16:08.887Z - ⚠️ Error during Clerk to MongoDB sync: E11000 duplicate key error collection: codeyx.users index: email_1 dup key: { email: "codeyx6@gmail.com" }
+Stack: MongoServerError: E11000 duplicate key error collection: codeyx.users index: email_1 dup key: { email: "codeyx6@gmail.com" }
+    at InsertOneOperation.handleOk (F:\Codeyx\backend\node_modules\mongodb\src\operations\insert.ts:79:13)
+    at executeOperationWithRetries (F:\Codeyx\backend\node_modules\mongodb\src\operations\execute_operation.ts:267:26)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async executeOperation (F:\Codeyx\backend\node_modules\mongodb\src\operations\execute_operation.ts:127:12)
+    at async Collection.insertOne (F:\Codeyx\backend\node_modules\mongodb\src\collection.ts:294:12)
+    at async model.$__save (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:428:16)
+    at async model.save (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:667:5)
+    at async model.create (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:2747:5)
+    at async syncAllClerkUsers (F:\Codeyx\backend\src\database\connectDB.ts:84:11)
+    at async connectDB (F:\Codeyx\backend\src\database\connectDB.ts:393:5)
+2026-06-05T04:16:09.052Z - 🔄 Starting profile username synchronization migration...
+2026-06-05T04:16:09.086Z - [Debug Profile] Profile for user_3EeqDtUU9MIiq7YlAQILLfhZ6OV: {"socialLinks":{"github":"","instagram":"","linkedin":"","twitter":"","website":""},"publicSettings":{"isPublic":true,"showProjects":true,"showSkills":true},"_id":"6a2106abdb7b365cbc78af5a","userId":"user_3EeqDtUU9MIiq7YlAQILLfhZ6OV","__v":0,"about":"","bannerUrl":"","bio":"","branch":"","college":"","courses":[],"createdAt":"2026-06-04T05:01:31.353Z","degree":"","email":"anony5323@gmail.com","jobRole":"","location":"","name":"Anony Hhj","portfolio":"","skills":[],"updatedAt":"2026-06-04T15:46:32.646Z","username":"anony5323_386865","year":""}
+2026-06-05T04:16:09.118Z - Found 0 profiles with missing username.
+2026-06-05T04:16:09.119Z - ✅ Successfully synced 0 profiles with usernames.
+2026-06-05T04:16:09.119Z - 🔄 Synchronizing User collection usernames to match Profile collection usernames...
+2026-06-05T04:16:10.323Z - ✅ Successfully matched 0 User usernames with their Profile usernames.
+2026-06-05T04:16:15.841Z - [University Seed] Seeding complete. Added: 0, Skipped: 128. Total universities in database: 176
+2026-06-05T04:29:29.413Z - 🔄 Starting Clerk to MongoDB sync...
+2026-06-05T04:29:30.440Z - Clerk API result type: object, isArray: false
+2026-06-05T04:29:30.441Z - Resolved clerkUsers count: 23
+2026-06-05T04:29:30.508Z - [Startup Sync] Missing User/Profile for Clerk ID user_3EhQWvsBWkYG6RD8b6wkNad5VOn. Syncing...
+2026-06-05T04:29:30.540Z - [Startup Sync] Creating User record for Clerk ID user_3EhQWvsBWkYG6RD8b6wkNad5VOn...
+2026-06-05T04:29:30.598Z - ⚠️ Error during Clerk to MongoDB sync: E11000 duplicate key error collection: codeyx.users index: email_1 dup key: { email: "codeyx6@gmail.com" }
+Stack: MongoServerError: E11000 duplicate key error collection: codeyx.users index: email_1 dup key: { email: "codeyx6@gmail.com" }
+    at InsertOneOperation.handleOk (F:\Codeyx\backend\node_modules\mongodb\src\operations\insert.ts:79:13)
+    at executeOperationWithRetries (F:\Codeyx\backend\node_modules\mongodb\src\operations\execute_operation.ts:267:26)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async executeOperation (F:\Codeyx\backend\node_modules\mongodb\src\operations\execute_operation.ts:127:12)
+    at async Collection.insertOne (F:\Codeyx\backend\node_modules\mongodb\src\collection.ts:294:12)
+    at async model.$__save (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:428:16)
+    at async model.save (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:667:5)
+    at async model.create (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:2747:5)
+    at async syncAllClerkUsers (F:\Codeyx\backend\src\database\connectDB.ts:84:11)
+    at async connectDB (F:\Codeyx\backend\src\database\connectDB.ts:393:5)
+2026-06-05T04:29:30.694Z - 🔄 Starting profile username synchronization migration...
+2026-06-05T04:29:30.727Z - [Debug Profile] Profile for user_3EeqDtUU9MIiq7YlAQILLfhZ6OV: {"socialLinks":{"github":"","instagram":"","linkedin":"","twitter":"","website":""},"publicSettings":{"isPublic":true,"showProjects":true,"showSkills":true},"_id":"6a2106abdb7b365cbc78af5a","userId":"user_3EeqDtUU9MIiq7YlAQILLfhZ6OV","__v":0,"about":"","bannerUrl":"","bio":"","branch":"","college":"","courses":[],"createdAt":"2026-06-04T05:01:31.353Z","degree":"","email":"anony5323@gmail.com","jobRole":"","location":"","name":"Anony Hhj","portfolio":"","skills":[],"updatedAt":"2026-06-04T15:46:32.646Z","username":"anony5323_386865","year":""}
+2026-06-05T04:29:30.758Z - Found 0 profiles with missing username.
+2026-06-05T04:29:30.759Z - ✅ Successfully synced 0 profiles with usernames.
+2026-06-05T04:29:30.760Z - 🔄 Synchronizing User collection usernames to match Profile collection usernames...
+2026-06-05T04:29:31.716Z - ✅ Successfully matched 0 User usernames with their Profile usernames.
+2026-06-05T04:29:36.238Z - [University Seed] Seeding complete. Added: 0, Skipped: 128. Total universities in database: 176
+2026-06-06T01:53:08.751Z - 🔄 Starting Clerk to MongoDB sync...
+2026-06-06T01:53:10.426Z - Clerk API result type: object, isArray: false
+2026-06-06T01:53:10.426Z - Resolved clerkUsers count: 23
+2026-06-06T01:53:10.537Z - [Startup Sync] Missing User/Profile for Clerk ID user_3EhQWvsBWkYG6RD8b6wkNad5VOn. Syncing...
+2026-06-06T01:53:10.563Z - [Startup Sync] Creating User record for Clerk ID user_3EhQWvsBWkYG6RD8b6wkNad5VOn...
+2026-06-06T01:53:10.723Z - ⚠️ Error during Clerk to MongoDB sync: E11000 duplicate key error collection: codeyx.users index: email_1 dup key: { email: "codeyx6@gmail.com" }
+Stack: MongoServerError: E11000 duplicate key error collection: codeyx.users index: email_1 dup key: { email: "codeyx6@gmail.com" }
+    at InsertOneOperation.handleOk (F:\Codeyx\backend\node_modules\mongodb\src\operations\insert.ts:79:13)
+    at executeOperationWithRetries (F:\Codeyx\backend\node_modules\mongodb\src\operations\execute_operation.ts:267:26)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async executeOperation (F:\Codeyx\backend\node_modules\mongodb\src\operations\execute_operation.ts:127:12)
+    at async Collection.insertOne (F:\Codeyx\backend\node_modules\mongodb\src\collection.ts:294:12)
+    at async model.$__save (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:428:16)
+    at async model.save (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:667:5)
+    at async model.create (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:2747:5)
+    at async syncAllClerkUsers (F:\Codeyx\backend\src\database\connectDB.ts:84:11)
+    at async connectDB (F:\Codeyx\backend\src\database\connectDB.ts:393:5)
+2026-06-06T01:53:10.795Z - 🔄 Starting profile username synchronization migration...
+2026-06-06T01:53:10.842Z - [Debug Profile] Profile for user_3EeqDtUU9MIiq7YlAQILLfhZ6OV: {"socialLinks":{"github":"","instagram":"","linkedin":"","twitter":"","website":""},"publicSettings":{"isPublic":true,"showProjects":true,"showSkills":true},"_id":"6a2106abdb7b365cbc78af5a","userId":"user_3EeqDtUU9MIiq7YlAQILLfhZ6OV","__v":0,"about":"","bannerUrl":"","bio":"","branch":"","college":"","courses":[],"createdAt":"2026-06-04T05:01:31.353Z","degree":"","email":"anony5323@gmail.com","jobRole":"","location":"","name":"Anony Hhj","portfolio":"","skills":[],"updatedAt":"2026-06-04T15:46:32.646Z","username":"anony5323_386865","year":""}
+2026-06-06T01:53:10.886Z - Found 0 profiles with missing username.
+2026-06-06T01:53:10.887Z - ✅ Successfully synced 0 profiles with usernames.
+2026-06-06T01:53:10.887Z - 🔄 Synchronizing User collection usernames to match Profile collection usernames...
+2026-06-06T01:53:12.326Z - ✅ Successfully matched 0 User usernames with their Profile usernames.
+2026-06-06T01:53:18.798Z - [University Seed] Seeding complete. Added: 0, Skipped: 128. Total universities in database: 176
+2026-06-06T01:56:09.184Z - 🔄 Starting Clerk to MongoDB sync...
+2026-06-06T01:56:10.194Z - Clerk API result type: object, isArray: false
+2026-06-06T01:56:10.194Z - Resolved clerkUsers count: 23
+2026-06-06T01:56:10.247Z - [Startup Sync] Missing User/Profile for Clerk ID user_3EhQWvsBWkYG6RD8b6wkNad5VOn. Syncing...
+2026-06-06T01:56:10.270Z - [Startup Sync] Creating User record for Clerk ID user_3EhQWvsBWkYG6RD8b6wkNad5VOn...
+2026-06-06T01:56:10.330Z - ⚠️ Error during Clerk to MongoDB sync: E11000 duplicate key error collection: codeyx.users index: email_1 dup key: { email: "codeyx6@gmail.com" }
+Stack: MongoServerError: E11000 duplicate key error collection: codeyx.users index: email_1 dup key: { email: "codeyx6@gmail.com" }
+    at InsertOneOperation.handleOk (F:\Codeyx\backend\node_modules\mongodb\src\operations\insert.ts:79:13)
+    at executeOperationWithRetries (F:\Codeyx\backend\node_modules\mongodb\src\operations\execute_operation.ts:267:26)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async executeOperation (F:\Codeyx\backend\node_modules\mongodb\src\operations\execute_operation.ts:127:12)
+    at async Collection.insertOne (F:\Codeyx\backend\node_modules\mongodb\src\collection.ts:294:12)
+    at async model.$__save (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:428:16)
+    at async model.save (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:667:5)
+    at async model.create (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:2747:5)
+    at async syncAllClerkUsers (F:\Codeyx\backend\src\database\connectDB.ts:84:11)
+    at async connectDB (F:\Codeyx\backend\src\database\connectDB.ts:393:5)
+2026-06-06T01:56:10.375Z - 🔄 Starting profile username synchronization migration...
+2026-06-06T01:56:10.402Z - [Debug Profile] Profile for user_3EeqDtUU9MIiq7YlAQILLfhZ6OV: {"socialLinks":{"github":"","instagram":"","linkedin":"","twitter":"","website":""},"publicSettings":{"isPublic":true,"showProjects":true,"showSkills":true},"_id":"6a2106abdb7b365cbc78af5a","userId":"user_3EeqDtUU9MIiq7YlAQILLfhZ6OV","__v":0,"about":"","bannerUrl":"","bio":"","branch":"","college":"","courses":[],"createdAt":"2026-06-04T05:01:31.353Z","degree":"","email":"anony5323@gmail.com","jobRole":"","location":"","name":"Anony Hhj","portfolio":"","skills":[],"updatedAt":"2026-06-04T15:46:32.646Z","username":"anony5323_386865","year":""}
+2026-06-06T01:56:10.425Z - Found 0 profiles with missing username.
+2026-06-06T01:56:10.425Z - ✅ Successfully synced 0 profiles with usernames.
+2026-06-06T01:56:10.426Z - 🔄 Synchronizing User collection usernames to match Profile collection usernames...
+2026-06-06T01:56:12.027Z - ✅ Successfully matched 0 User usernames with their Profile usernames.
+2026-06-06T01:56:20.071Z - [University Seed] Seeding complete. Added: 0, Skipped: 128. Total universities in database: 176
+2026-06-06T01:58:03.508Z - 🔄 Starting Clerk to MongoDB sync...
+2026-06-06T01:58:04.639Z - Clerk API result type: object, isArray: false
+2026-06-06T01:58:04.639Z - Resolved clerkUsers count: 23
+2026-06-06T01:58:05.145Z - [Startup Sync] Missing User/Profile for Clerk ID user_3EgDq5oKPHELCFtD36Lurx0RNV8. Syncing...
+2026-06-06T01:58:05.179Z - [Startup Sync] Creating User record for Clerk ID user_3EgDq5oKPHELCFtD36Lurx0RNV8...
+2026-06-06T01:58:05.230Z - ⚠️ Error during Clerk to MongoDB sync: E11000 duplicate key error collection: codeyx.users index: email_1 dup key: { email: "lalitmodi7878065@gmail.com" }
+Stack: MongoServerError: E11000 duplicate key error collection: codeyx.users index: email_1 dup key: { email: "lalitmodi7878065@gmail.com" }
+    at InsertOneOperation.handleOk (F:\Codeyx\backend\node_modules\mongodb\src\operations\insert.ts:79:13)
+    at executeOperationWithRetries (F:\Codeyx\backend\node_modules\mongodb\src\operations\execute_operation.ts:267:26)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async executeOperation (F:\Codeyx\backend\node_modules\mongodb\src\operations\execute_operation.ts:127:12)
+    at async Collection.insertOne (F:\Codeyx\backend\node_modules\mongodb\src\collection.ts:294:12)
+    at async model.$__save (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:428:16)
+    at async model.save (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:667:5)
+    at async model.create (F:\Codeyx\backend\node_modules\mongoose\lib\model.js:2747:5)
+    at async syncAllClerkUsers (F:\Codeyx\backend\src\database\connectDB.ts:84:11)
+    at async connectDB (F:\Codeyx\backend\src\database\connectDB.ts:393:5)
+2026-06-06T01:58:05.300Z - 🔄 Starting profile username synchronization migration...
+2026-06-06T01:58:05.337Z - [Debug Profile] Profile for user_3EeqDtUU9MIiq7YlAQILLfhZ6OV: {"socialLinks":{"github":"","instagram":"","linkedin":"","twitter":"","website":""},"publicSettings":{"isPublic":true,"showProjects":true,"showSkills":true},"_id":"6a2106abdb7b365cbc78af5a","userId":"user_3EeqDtUU9MIiq7YlAQILLfhZ6OV","__v":0,"about":"","bannerUrl":"","bio":"","branch":"","college":"","courses":[],"createdAt":"2026-06-04T05:01:31.353Z","degree":"","email":"anony5323@gmail.com","jobRole":"","location":"","name":"Anony Hhj","portfolio":"","skills":[],"updatedAt":"2026-06-04T15:46:32.646Z","username":"anony5323_386865","year":""}
+2026-06-06T01:58:05.369Z - Found 0 profiles with missing username.
+2026-06-06T01:58:05.369Z - ✅ Successfully synced 0 profiles with usernames.
+2026-06-06T01:58:05.370Z - 🔄 Synchronizing User collection usernames to match Profile collection usernames...
+2026-06-06T01:58:06.380Z - Syncing username for user_3EhQWvsBWkYG6RD8b6wkNad5VOn: changing User username from "codeyx6_889307" to "monika_103"
+2026-06-06T01:58:06.420Z - ✅ Successfully matched 1 User usernames with their Profile usernames.
+2026-06-06T01:58:13.282Z - [University Seed] Seeding complete. Added: 0, Skipped: 128. Total universities in database: 176
+2026-06-06T02:18:26.017Z - 🔄 Starting Clerk to MongoDB sync...
+2026-06-06T02:18:27.080Z - Clerk API result type: object, isArray: false
+2026-06-06T02:18:27.080Z - Resolved clerkUsers count: 22
+2026-06-06T02:18:29.143Z - ✅ Clerk sync complete: imported 0 missing users to MongoDB.
+2026-06-06T02:18:29.283Z - 🔄 Starting profile username synchronization migration...
+2026-06-06T02:18:29.330Z - [Debug Profile] Profile for user_3EeqDtUU9MIiq7YlAQILLfhZ6OV: {"socialLinks":{"github":"","instagram":"","linkedin":"","twitter":"","website":""},"publicSettings":{"isPublic":true,"showProjects":true,"showSkills":true},"_id":"6a2106abdb7b365cbc78af5a","userId":"user_3EeqDtUU9MIiq7YlAQILLfhZ6OV","__v":0,"about":"","bannerUrl":"","bio":"","branch":"","college":"","courses":[],"createdAt":"2026-06-04T05:01:31.353Z","degree":"","email":"anony5323@gmail.com","jobRole":"","location":"","name":"Anony Hhj","portfolio":"","skills":[],"updatedAt":"2026-06-04T15:46:32.646Z","username":"anony5323_386865","year":""}
+2026-06-06T02:18:29.392Z - Found 0 profiles with missing username.
+2026-06-06T02:18:29.394Z - ✅ Successfully synced 0 profiles with usernames.
+2026-06-06T02:18:29.395Z - 🔄 Synchronizing User collection usernames to match Profile collection usernames...
+2026-06-06T02:18:31.318Z - Syncing username for user_3EgDq5oKPHELCFtD36Lurx0RNV8: changing User username from "lalitmodi7878065_178231" to "lalit_modi"
+2026-06-06T02:18:31.596Z - ✅ Successfully matched 1 User usernames with their Profile usernames.
+2026-06-06T02:18:36.887Z - [University Seed] Seeding complete. Added: 0, Skipped: 128. Total universities in database: 176
+2026-06-06T02:25:38.335Z - 🔄 Starting Clerk to MongoDB sync...
+2026-06-06T02:25:39.425Z - Clerk API result type: object, isArray: false
+2026-06-06T02:25:39.429Z - Resolved clerkUsers count: 22
+2026-06-06T02:25:42.189Z - ✅ Clerk sync complete: imported 0 missing users to MongoDB.
+2026-06-06T02:25:42.327Z - 🔄 Starting profile username synchronization migration...
+2026-06-06T02:25:42.390Z - [Debug Profile] Profile for user_3EeqDtUU9MIiq7YlAQILLfhZ6OV: {"socialLinks":{"github":"","instagram":"","linkedin":"","twitter":"","website":""},"publicSettings":{"isPublic":true,"showProjects":true,"showSkills":true},"_id":"6a2106abdb7b365cbc78af5a","userId":"user_3EeqDtUU9MIiq7YlAQILLfhZ6OV","__v":0,"about":"","bannerUrl":"","bio":"","branch":"","college":"","courses":[],"createdAt":"2026-06-04T05:01:31.353Z","degree":"","email":"anony5323@gmail.com","jobRole":"","location":"","name":"Anony Hhj","portfolio":"","skills":[],"updatedAt":"2026-06-04T15:46:32.646Z","username":"anony5323_386865","year":""}
+2026-06-06T02:25:42.466Z - Found 0 profiles with missing username.
+2026-06-06T02:25:42.467Z - ✅ Successfully synced 0 profiles with usernames.
+2026-06-06T02:25:42.467Z - 🔄 Synchronizing User collection usernames to match Profile collection usernames...
+2026-06-06T02:25:44.720Z - ✅ Successfully matched 0 User usernames with their Profile usernames.
+2026-06-06T02:25:54.475Z - [University Seed] Seeding complete. Added: 0, Skipped: 128. Total universities in database: 176

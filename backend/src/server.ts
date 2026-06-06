@@ -45,6 +45,8 @@ import { Profile } from './models/profile.model';
 import { University } from './models/university.model';
 import { User } from './models/user.model';
 import { sendUniversityRejectionEmail } from './services/mail.service';
+import { protectRoute } from './middlewares/clerk.middleware';
+import { requireAdmin } from './middlewares/admin.middleware';
 
 const app = express();
 // Disable X-Powered-By header to remove framework details leakage
@@ -69,6 +71,7 @@ import { PlatformStats } from './models/platformStats.model';
 import { UserActivity } from './models/UserActivity';
 import { UserProgress } from './models/UserProgress';
 import { MasterProblem } from './models/MasterProblem';
+
 
 
 
@@ -135,7 +138,7 @@ app.use(
   })
 );
 
-app.use(morgan('dev'));
+app.use(morgan(process.env.NODE_ENV === 'production' ? 'combined' : 'dev'));
 
 // Data sanitization against NoSQL query injection
 // Note: express-mongo-sanitize is removed because it is incompatible with Express 5 (req.query is read-only).
@@ -219,7 +222,8 @@ app.get('/api/settings', async (req, res) => {
   }
 });
 
-app.get('/api/sync-user-usernames', async (req, res) => {
+// [ADMIN ONLY] Sync user usernames from Profile → User collection
+app.get('/api/sync-user-usernames', protectRoute, requireAdmin, async (req, res) => {
   try {
     const profiles = await Profile.find({});
     let updatedCount = 0;
@@ -240,7 +244,8 @@ app.get('/api/sync-user-usernames', async (req, res) => {
   }
 });
 
-app.get('/api/diag-uni', async (req, res) => {
+// [ADMIN ONLY] University diagnostics — returns sensitive profile + email data
+app.get('/api/diag-uni', protectRoute, requireAdmin, async (req, res) => {
   try {
     const profiles = await Profile.find({ college: { $exists: true } });
     const formattedProfiles = profiles
@@ -316,4 +321,4 @@ const gracefulShutdown = (signal: string) => {
 process.on('SIGTERM', () => gracefulShutdown('SIGTERM'));
 process.on('SIGINT', () => gracefulShutdown('SIGINT'));
 
-// Trigger nodemon restart 18
+// Trigger nodemon restart 20

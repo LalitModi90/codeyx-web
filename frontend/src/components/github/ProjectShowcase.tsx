@@ -449,14 +449,14 @@ export default function ProjectShowcase({ repositories, userId }: Props) {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.05 }}
               onClick={() => setSelectedProject(repo)}
-              className="group p-5 rounded-xl border bg-[#111216] border-white/5 hover:border-[#58A6FF]/40 hover:bg-[#111216]/80 hover:shadow-[0_0_24px_rgba(88,166,255,0.1)] transition-all duration-300 relative overflow-hidden flex flex-col gap-3 cursor-pointer"
+              className="group p-5 rounded-xl border bg-[#111216] border-white/5 hover:border-[#58A6FF]/40 hover:bg-[#111216]/80 hover:shadow-[0_0_24px_rgba(88,166,255,0.1)] transition-all duration-300 relative flex flex-col gap-3 cursor-pointer"
             >
               {/* Overlay Thumbnail Preview */}
               {repo.screenshotUrl && (
-                <div className="absolute inset-0 bg-cover bg-center opacity-10 mix-blend-overlay group-hover:opacity-20 transition-opacity pointer-events-none" style={{ backgroundImage: `url(${repo.screenshotUrl})` }} />
+                <div className="absolute inset-0 rounded-xl bg-cover bg-center opacity-10 mix-blend-overlay group-hover:opacity-20 transition-opacity pointer-events-none" style={{ backgroundImage: `url(${repo.screenshotUrl})` }} />
               )}
 
-              <div className="absolute inset-0 bg-gradient-to-br from-[#58A6FF]/[0.015] to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
+              <div className="absolute inset-0 rounded-xl bg-gradient-to-br from-[#58A6FF]/[0.015] to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
 
               {/* Header */}
               <div className="flex items-start justify-between gap-2 relative z-10">
@@ -477,12 +477,29 @@ export default function ProjectShowcase({ repositories, userId }: Props) {
                       </span>
                       {isOwner ? (
                         <div className="relative">
+                          <button
+                            onClick={(e) => handleToggleVisibility(e, repo)}
+                            className={`group flex items-center gap-1.5 px-2 py-0.5 rounded-full border transition-all duration-300 ${
+                              repo.visibility === 'public' 
+                                ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/20 shadow-[0_0_10px_rgba(16,185,129,0.1)]' 
+                                : 'bg-white/[0.02] border-white/10 text-gray-500 hover:bg-white/[0.05] hover:text-gray-300'
+                            } ${i === 0 && showVisibilityTour ? 'ring-2 ring-[#58A6FF] ring-offset-2 ring-offset-[#0D1117] relative z-30' : ''}`}
+                            title="Toggle visibility"
+                          >
+                            <div className={`relative w-5 h-2.5 rounded-full transition-colors duration-300 flex items-center ${repo.visibility === 'public' ? 'bg-emerald-500/40' : 'bg-white/20'}`}>
+                              <div className={`absolute w-3 h-3 rounded-full bg-white shadow-sm transition-transform duration-300 ${repo.visibility === 'public' ? 'translate-x-2.5 shadow-emerald-500/50' : '-translate-x-0.5 shadow-black/50'}`} />
+                            </div>
+                            <span className="text-[8px] font-black uppercase tracking-widest mt-0.5">
+                              {repo.visibility}
+                            </span>
+                          </button>
+
                           {i === 0 && showVisibilityTour && (
                             <motion.div 
                               initial={{ opacity: 0, y: 10 }}
                               animate={{ opacity: 1, y: 0 }}
                               exit={{ opacity: 0, scale: 0.9 }}
-                              className="absolute bottom-full mb-3 left-1/2 -translate-x-1/2 w-48 bg-[#58A6FF] p-3 rounded-2xl shadow-[0_10px_30px_rgba(88,166,255,0.3)] z-50"
+                              className="absolute bottom-full mb-3 left-1/2 -translate-x-1/2 w-48 bg-[#58A6FF] p-3 rounded-2xl shadow-[0_10px_30px_rgba(88,166,255,0.3)] z-50 pointer-events-auto"
                             >
                               <div className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-[#58A6FF] rotate-45" />
                               <div className="flex flex-col items-center gap-2 relative z-10">
@@ -498,22 +515,6 @@ export default function ProjectShowcase({ repositories, userId }: Props) {
                               </div>
                             </motion.div>
                           )}
-                          <button
-                            onClick={(e) => handleToggleVisibility(e, repo)}
-                            className={`group flex items-center gap-1.5 px-2 py-0.5 rounded-full border transition-all duration-300 ${
-                              repo.visibility === 'public' 
-                                ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/20 shadow-[0_0_10px_rgba(16,185,129,0.1)]' 
-                                : 'bg-white/[0.02] border-white/10 text-gray-500 hover:bg-white/[0.05] hover:text-gray-300'
-                            } ${i === 0 && showVisibilityTour ? 'ring-2 ring-[#58A6FF] ring-offset-2 ring-offset-[#0D1117] relative z-40' : ''}`}
-                            title="Toggle visibility"
-                          >
-                            <div className={`relative w-5 h-2.5 rounded-full transition-colors duration-300 flex items-center ${repo.visibility === 'public' ? 'bg-emerald-500/40' : 'bg-white/20'}`}>
-                              <div className={`absolute w-3 h-3 rounded-full bg-white shadow-sm transition-transform duration-300 ${repo.visibility === 'public' ? 'translate-x-2.5 shadow-emerald-500/50' : '-translate-x-0.5 shadow-black/50'}`} />
-                            </div>
-                            <span className="text-[8px] font-black uppercase tracking-widest mt-0.5">
-                              {repo.visibility}
-                            </span>
-                          </button>
                         </div>
                       ) : (
                         <span className={`text-[7px] font-black uppercase px-1.5 py-0.5 rounded border flex items-center gap-0.5 ${repo.visibility === 'public' ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400' : 'bg-white/[0.02] border-white/5 text-gray-500'}`}>

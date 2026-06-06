@@ -64,6 +64,75 @@ export default function OnboardingPage() {
   const [submitError, setSubmitError] = useState('');
   const [isCollegeRequested, setIsCollegeRequested] = useState(false);
 
+  // Student Email Verification States
+  const [studentEmail, setStudentEmail] = useState('');
+  const [selectedCollege, setSelectedCollege] = useState<any | null>(null);
+  const [otpSent, setOtpSent] = useState(false);
+  const [otpSending, setOtpSending] = useState(false);
+  const [otpVerified, setOtpVerified] = useState(false);
+  const [otpInput, setOtpInput] = useState('');
+  const [otpVerifying, setOtpVerifying] = useState(false);
+  const [verificationError, setVerificationError] = useState('');
+  const [verificationSuccess, setVerificationSuccess] = useState('');
+
+  const handleSendOTP = async () => {
+    if (!studentEmail || !studentEmail.includes('@')) {
+      setVerificationError('Please enter a valid student email address.');
+      return;
+    }
+    setVerificationError('');
+    setVerificationSuccess('');
+    setOtpSending(true);
+    try {
+      const response = await profileService.sendVerificationOtp(
+        studentEmail,
+        selectedCollege?._id || selectedCollege?.id || undefined,
+        !selectedCollege ? collegeInput : undefined
+      );
+      if (response.success) {
+        if (response.status === 'PENDING_INSTITUTION_REVIEW') {
+          setOtpVerified(true);
+          setVerificationSuccess('New institution review requested! You can now continue onboarding.');
+        } else if (response.status === 'VERIFIED_STUDENT') {
+          setOtpVerified(true);
+          setVerificationSuccess('Successfully verified student email! You are marked as a VERIFIED STUDENT.');
+        } else {
+          setOtpSent(true);
+          setVerificationSuccess('OTP sent successfully to your student email.');
+        }
+      }
+    } catch (err: any) {
+      setVerificationError(err.message || 'Failed to verify email. Please verify domain matches the selected institution.');
+    } finally {
+      setOtpSending(false);
+    }
+  };
+
+  const handleVerifyOTP = async () => {
+    if (!otpInput || otpInput.length < 6) {
+      setVerificationError('Please enter a valid 6-digit OTP.');
+      return;
+    }
+    setVerificationError('');
+    setVerificationSuccess('');
+    setOtpVerifying(true);
+    try {
+      const response = await profileService.verifyVerificationOtp(
+        otpInput,
+        studentEmail,
+        selectedCollege?._id || selectedCollege?.id
+      );
+      if (response.success && response.status === 'VERIFIED_STUDENT') {
+        setOtpVerified(true);
+        setVerificationSuccess('Successfully verified! You are marked as a VERIFIED STUDENT.');
+      }
+    } catch (err: any) {
+      setVerificationError(err.message || 'Invalid or expired OTP.');
+    } finally {
+      setOtpVerifying(false);
+    }
+  };
+
   useEffect(() => {
     if (isLoaded && user?.primaryEmailAddress?.emailAddress && !email) {
       setEmail(user.primaryEmailAddress.emailAddress);
@@ -201,12 +270,6 @@ export default function OnboardingPage() {
       }
       if (!collegeInput.trim()) {
         alert("Please select or enter your college.");
-        return;
-      }
-      
-      const exactMatch = colleges.some(c => c.name.toLowerCase() === collegeInput.toLowerCase().trim());
-      if (!exactMatch && !isCollegeRequested) {
-        alert("Please select a verified college from the dropdown list, or click 'Add Institution' to request adding it.");
         return;
       }
     }
@@ -355,6 +418,12 @@ export default function OnboardingPage() {
                           setCollegeInput(e.target.value);
                           setIsCollegeRequested(false);
                           setShowCollegeDropdown(true);
+                          setSelectedCollege(null);
+                          setOtpVerified(false);
+                          setOtpSent(false);
+                          setOtpInput('');
+                          setVerificationSuccess('');
+                          setVerificationError('');
                         }}
                         onFocus={() => setShowCollegeDropdown(true)}
                         onBlur={() => setTimeout(() => setShowCollegeDropdown(false), 200)}
@@ -364,13 +433,21 @@ export default function OnboardingPage() {
                     {showCollegeDropdown && collegeInput.trim() !== '' && (
                       <div className="absolute z-50 w-full mt-1 bg-[#101014] border border-white/5 rounded-xl shadow-2xl max-h-60 overflow-y-auto scrollbar-thin">
                         {loadingColleges ? (
-                          <div className="p-4 text-xs text-[#A1A1AA] text-center">Searching...</div>
+                           <div className="p-4 text-xs text-[#A1A1AA] text-center">Searching...</div>
                         ) : colleges.length > 0 ? (
                           colleges.map((college) => (
                             <button
                               key={college._id || college.id}
                               type="button"
-                              onMouseDown={() => setCollegeInput(college.name)}
+                              onMouseDown={() => {
+                                setCollegeInput(college.name);
+                                setSelectedCollege(college);
+                                setOtpVerified(false);
+                                setOtpSent(false);
+                                setOtpInput('');
+                                setVerificationSuccess('');
+                                setVerificationError('');
+                              }}
                               className="w-full text-left px-4 py-2.5 text-xs text-[#FAFAFA] hover:bg-white/5 transition-all truncate border-b border-white/5 last:border-0 flex items-center justify-between"
                             >
                               <span>{college.name}</span>
@@ -413,6 +490,8 @@ export default function OnboardingPage() {
                       </div>
                     )}
                   </div>
+
+
 
                   {/* Degree Input */}
                   <SmartInput 

@@ -3,14 +3,9 @@
 import React, { useState, useEffect } from "react";
 import { Save, User, Key, Globe, Shield, Database, RefreshCw, Megaphone } from "lucide-react";
 import { useAuth } from "@clerk/nextjs";
+import { API_BASE_URL } from "@/lib/api";
 
-const getApiUrl = () => {
-  if (typeof window !== "undefined" && window.location.hostname === "localhost") {
-    return "http://localhost:5005/api";
-  }
-  return process.env.NEXT_PUBLIC_API_URL || "http://localhost:5005/api";
-};
-const API_URL = getApiUrl();
+const API_URL = API_BASE_URL;
 
 export default function SettingsPage() {
   const [activeTab, setActiveTab] = useState('general');

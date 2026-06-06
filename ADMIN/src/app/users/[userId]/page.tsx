@@ -8,6 +8,7 @@ import {
   Briefcase, Github, Globe, RefreshCw, AlertTriangle, Send, X, CheckSquare, Square
 } from "lucide-react";
 import Link from "next/link";
+import { API_BASE_URL } from "@/lib/api";
 
 export default function UserAdminProfilePage() {
   const { userId } = useParams();
@@ -32,7 +33,7 @@ export default function UserAdminProfilePage() {
     setIsLoading(true);
     try {
       // 1. Fetch user profile from leaderboard detail endpoint
-      const profileRes = await fetch(`http://localhost:5005/api/leaderboard/user/${userId}`);
+      const profileRes = await fetch(`${API_BASE_URL}/leaderboard/user/${userId}`);
       const profileData = await profileRes.json();
       
       if (!profileData.success) {
@@ -44,7 +45,7 @@ export default function UserAdminProfilePage() {
 
       // 2. Fetch user's projects
       const token = await getToken();
-      const projectsRes = await fetch(`http://localhost:5005/api/projects/${userId}`, {
+      const projectsRes = await fetch(`${API_BASE_URL}/projects/${userId}`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       const projectsData = await projectsRes.json();
@@ -70,7 +71,7 @@ export default function UserAdminProfilePage() {
     setIsSending(true);
     try {
       const token = await getToken();
-      const res = await fetch(`http://localhost:5005/api/admin/notify`, {
+      const res = await fetch(`${API_BASE_URL}/admin/notify`, {
         method: "POST",
         headers: { 
           "Content-Type": "application/json",
@@ -105,7 +106,7 @@ export default function UserAdminProfilePage() {
 
     try {
       const token = await getToken();
-      const res = await fetch("http://localhost:5005/api/admin/ban-user", {
+      const res = await fetch(`${API_BASE_URL}/admin/ban-user`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

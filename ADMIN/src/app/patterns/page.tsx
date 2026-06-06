@@ -2,16 +2,23 @@
 
 import React, { useState, useEffect } from "react";
 import { Search, Network, RefreshCw, Layers, Edit2, Trash2 } from "lucide-react";
+import { API_BASE_URL } from "@/lib/api";
+import { useAuth } from "@clerk/nextjs";
 
 export default function PatternsPage() {
   const [searchTerm, setSearchTerm] = useState("");
   const [categories, setCategories] = useState<any[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
+  const { getToken } = useAuth();
+
   const fetchPatterns = async () => {
     setIsLoading(true);
     try {
-      const res = await fetch("http://localhost:5005/api/patterns/categories");
+      const token = await getToken();
+      const res = await fetch(`${API_BASE_URL}/patterns/categories`, {
+        headers: token ? { Authorization: `Bearer ${token}` } : {}
+      });
       const data = await res.json();
       if (data.success) {
         setCategories(data.data);

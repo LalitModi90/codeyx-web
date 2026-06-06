@@ -3,14 +3,9 @@
 import React, { useState, useEffect, useRef } from "react";
 import { RefreshCw, CheckCircle, XCircle, Clock, Zap, Users, ChevronRight, Play, Pause } from "lucide-react";
 import { useAuth } from "@clerk/nextjs";
+import { API_BASE_URL } from "@/lib/api";
 
-const getApiUrl = () => {
-  if (typeof window !== "undefined" && window.location.hostname === "localhost") {
-    return "http://localhost:5005/api";
-  }
-  return process.env.NEXT_PUBLIC_API_URL || "http://localhost:5005/api";
-};
-const API_URL = getApiUrl();
+const API_URL = API_BASE_URL;
 const DELAY_BETWEEN_SYNCS_MS = 3000; // 3s delay between each user to avoid rate limits
 
 type SyncStatus = "idle" | "pending" | "syncing" | "done" | "error";

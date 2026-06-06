@@ -239,21 +239,30 @@ export default function CodeyxDashboard() {
   // Fetch REAL LeetCode Stats
   const { data: leetcodeRes, isLoading: lcLoading } = useQuery({
     queryKey: ['platformStats', 'leetcode', userId],
-    queryFn: () => platformService.getPlatformStats('leetcode', userId),
+    queryFn: async () => {
+      const token = await getToken();
+      return platformService.getPlatformStats('leetcode', userId, token);
+    },
     enabled: !!userId,
   });
 
   // Fetch REAL GitHub Stats
   const { data: githubRes, isLoading: gitLoading } = useQuery({
     queryKey: ['platformStats', 'github', userId],
-    queryFn: () => platformService.getPlatformStats('github', userId),
+    queryFn: async () => {
+      const token = await getToken();
+      return platformService.getPlatformStats('github', userId, token);
+    },
     enabled: !!userId,
   });
 
   // Fetch REAL Codechef Stats
   const { data: codechefRes, isLoading: ccLoading } = useQuery({
     queryKey: ['platformStats', 'codechef', userId],
-    queryFn: () => platformService.getPlatformStats('codechef', userId),
+    queryFn: async () => {
+      const token = await getToken();
+      return platformService.getPlatformStats('codechef', userId, token);
+    },
     enabled: !!userId,
   });
 

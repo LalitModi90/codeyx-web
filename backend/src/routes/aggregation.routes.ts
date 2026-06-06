@@ -1,7 +1,9 @@
 import { Router, Request, Response } from 'express';
 import { FallbackManager } from '../services/fallbackManager';
+import { aggregationLimiter } from '../middlewares/rateLimiter.middleware';
 
 const router = Router();
+router.use(aggregationLimiter);
 const manager = FallbackManager.getInstance();
 
 /**

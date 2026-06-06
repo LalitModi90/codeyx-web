@@ -198,6 +198,194 @@ const syncUserUsernamesToProfile = async () => {
   }
 };
 
+const seedCustomUniversities = async () => {
+  try {
+    const { University } = require('../models/university.model');
+    const { normalizeUniversityName } = require('../controllers/university.controller');
+
+    const customUniversities = [
+      // Gujarat
+      "Gujarat Technological University",
+      "Gati Shakti Vishwavidyalaya",
+      "Dhirubhai Ambani Institute of Information and Communication Technology",
+      "Institute of Infrastructure Technology Research and Management",
+      "Pandit Deendayal Energy University",
+      "Nirma University",
+      "Charotar University of Science and Technology",
+      "Dharmsinh Desai University",
+      // Maharashtra
+      "Dr. Babasaheb Ambedkar Technological University (DBATU)",
+      "Dr. Babasaheb Ambedkar Technological University",
+      "COEP Technological University",
+      "Indian Institute of Technology Bombay",
+      "Visvesvaraya National Institute of Technology",
+      "MIT World Peace University",
+      "Symbiosis Skills and Professional University",
+      "Bharati Vidyapeeth Deemed University",
+      "D Y Patil International University",
+      "D Y Patil University",
+      "Sandip University",
+      "MIT Art Design and Technology University",
+      // Rajasthan
+      "Rajasthan Technical University",
+      "Birla Institute of Technology and Science Pilani",
+      "Malaviya National Institute of Technology Jaipur",
+      "Indian Institute of Technology Jodhpur",
+      "JK Lakshmipat University",
+      "Manipal University Jaipur",
+      "Poornima University",
+      "Mody University of Science and Technology",
+      "Mewar University",
+      "Career Point University",
+      // Karnataka
+      "Visvesvaraya Technological University (VTU)",
+      "Visvesvaraya Technological University",
+      "Indian Institute of Science (IISc)",
+      "Indian Institute of Science",
+      "National Institute of Technology Karnataka (NITK)",
+      "National Institute of Technology Karnataka",
+      "Indian Institute of Technology Dharwad",
+      "International Institute of Information Technology Bangalore (IIIT-B)",
+      "International Institute of Information Technology Bangalore",
+      "PES University",
+      "RV University",
+      "REVA University",
+      "Jain University",
+      "Dayananda Sagar University",
+      "CMR University",
+      "Presidency University",
+      "KLE Technological University",
+      "BMS University of Applied Sciences",
+      // Tamil Nadu
+      "Anna University",
+      "Indian Institute of Technology Madras",
+      "National Institute of Technology Tiruchirappalli",
+      "Vellore Institute of Technology",
+      "SRM Institute of Science and Technology",
+      "SRM IST",
+      "SASTRA",
+      "SSN",
+      "Hindustan Institute of Technology & Science",
+      "Vel Tech",
+      "Karunya University",
+      "Amrita Vishwa Vidyapeetham",
+      // Telangana
+      "Jawaharlal Nehru Technological University Hyderabad",
+      "Indian Institute of Technology Hyderabad",
+      "International Institute of Information Technology Hyderabad",
+      // Andhra Pradesh
+      "Jawaharlal Nehru Technological University Anantapur",
+      "Jawaharlal Nehru Technological University Kakinada",
+      "VIT-AP University",
+      "SRM University AP",
+      "GITAM Deemed University",
+      // Kerala
+      "APJ Abdul Kalam Technological University",
+      "Indian Institute of Technology Palakkad",
+      "National Institute of Technology Calicut",
+      "Cochin University of Science and Technology",
+      // Uttar Pradesh
+      "Dr APJ Abdul Kalam Technical University",
+      "Indian Institute of Technology Kanpur",
+      "Indian Institute of Information Technology Allahabad",
+      "Harcourt Butler Technical University",
+      // Delhi
+      "Indian Institute of Technology Delhi",
+      "Indraprastha Institute of Information Technology Delhi",
+      "Delhi Technological University",
+      "Netaji Subhas University of Technology",
+      // Madhya Pradesh
+      "Indian Institute of Technology Indore",
+      "IIITDM Jabalpur",
+      "Rajiv Gandhi Proudyogiki Vishwavidyalaya",
+      "ABV-IIITM Gwalior",
+      // Haryana
+      "National Institute of Technology Kurukshetra",
+      "Deenbandhu Chhotu Ram University of Science and Technology",
+      "YMCA University of Science and Technology",
+      // Punjab
+      "Indian Institute of Technology Ropar",
+      "Dr BR Ambedkar National Institute of Technology Jalandhar",
+      "IK Gujral Punjab Technical University",
+      "Thapar Institute of Engineering and Technology",
+      // West Bengal
+      "Indian Institute of Technology Kharagpur",
+      "Jadavpur University",
+      "IIEST Shibpur",
+      "NIT Durgapur",
+      // Odisha
+      "Indian Institute of Technology Bhubaneswar",
+      "National Institute of Technology Rourkela",
+      "Veer Surendra Sai University of Technology",
+      "KIIT University",
+      // Bihar
+      "Indian Institute of Technology Patna",
+      "National Institute of Technology Patna",
+      "IIIT Bhagalpur",
+      // Jharkhand
+      "Indian Institute of Technology ISM Dhanbad",
+      "National Institute of Technology Jamshedpur",
+      "BIT Mesra",
+      // Chhattisgarh
+      "National Institute of Technology Raipur",
+      "IIIT Naya Raipur",
+      "Chhattisgarh Swami Vivekanand Technical University",
+      // Assam
+      "Indian Institute of Technology Guwahati",
+      "National Institute of Technology Silchar",
+      "IIIT Guwahati",
+      // Uttarakhand
+      "Indian Institute of Technology Roorkee",
+      "University of Petroleum and Energy Studies",
+      "Graphic Era University",
+      // Himachal Pradesh
+      "Indian Institute of Technology Mandi",
+      "National Institute of Technology Hamirpur",
+      // Jammu & Kashmir
+      "Indian Institute of Technology Jammu",
+      "National Institute of Technology Srinagar",
+      // North-East
+      "North Eastern Regional Institute of Science and Technology",
+      "National Institute of Technology Sikkim",
+      "National Institute of Technology Meghalaya",
+      "National Institute of Technology Manipur",
+      "IIIT Manipur",
+      "National Institute of Technology Agartala",
+      "National Institute of Technology Nagaland",
+      "National Institute of Technology Mizoram",
+      // Goa
+      "Indian Institute of Technology Goa",
+      "BITS Pilani Goa Campus"
+    ];
+
+    let addedCount = 0;
+    let skippedCount = 0;
+
+    for (const name of customUniversities) {
+      const normalizedName = normalizeUniversityName(name);
+      const exists = await University.findOne({ normalizedName });
+      if (!exists) {
+        await University.create({
+          name,
+          normalizedName,
+          country: 'India',
+          verified: true,
+          status: 'approved'
+        });
+        addedCount++;
+      } else {
+        skippedCount++;
+      }
+    }
+    const totalCount = await University.countDocuments();
+    logDebug(`[University Seed] Seeding complete. Added: ${addedCount}, Skipped: ${skippedCount}. Total universities in database: ${totalCount}`);
+    console.log(`[University Seed] Seeding complete. Added: ${addedCount}, Skipped: ${skippedCount}. Total universities in database: ${totalCount}`);
+  } catch (error) {
+    logDebug(`[University Seed] Seeding error: ${error}`);
+    console.error('[University Seed] Seeding error:', error);
+  }
+};
+
 export const connectDB = async () => {
   try {
     const connectionInstance = await mongoose.connect(process.env.MONGODB_URI as string);
@@ -206,6 +394,7 @@ export const connectDB = async () => {
     await syncProfileEmails();
     await syncProfileUsernames();
     await syncUserUsernamesToProfile();
+    await seedCustomUniversities();
   } catch (error) {
     console.error('⚠️ MONGODB connection FAILED (running without MongoDB): ', error);
   }

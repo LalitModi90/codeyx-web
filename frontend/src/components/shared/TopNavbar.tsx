@@ -27,6 +27,7 @@ const initialActiveSheets: any[] = [];
 
 export default function TopNavbar() {
   const { user, isLoaded } = useUser();
+  const { getToken } = useAuth();
   const { openUserProfile } = useClerk();
   const pathname = usePathname();
   const socket = useSocket();
@@ -68,7 +69,6 @@ export default function TopNavbar() {
 
   const [notifications, setNotifications] = React.useState<any[]>([]);
   const [popupNotification, setPopupNotification] = React.useState<any>(null);
-  const { getToken } = useAuth();
 
   const fetchNotifications = async () => {
     try {
@@ -144,12 +144,13 @@ export default function TopNavbar() {
     if (!user) return;
     setIsSyncing(true);
     try {
+      const token = await getToken();
       if (realPlatforms.length > 0) {
         await Promise.all(realPlatforms.map(p => 
-          platformService.syncPlatform(p.platform, user.id, p.platformUsername)
+          platformService.syncPlatform(p.platform, user.id, p.platformUsername, token)
         ));
       }
-      const res: any = await platformService.getAllPlatformStats(user.id);
+      const res: any = await platformService.getAllPlatformStats(user.id, token);
       const platformsArray = Array.isArray(res) ? res : (Array.isArray(res.data) ? res.data : (res.data?.data || []));
       if (platformsArray && platformsArray.length > 0) {
         setRealPlatforms(platformsArray);
@@ -169,7 +170,8 @@ export default function TopNavbar() {
     if (isLoaded && user) {
       const fetchPlatforms = async () => {
         try {
-          const res: any = await platformService.getAllPlatformStats(user.id);
+          const token = await getToken();
+          const res: any = await platformService.getAllPlatformStats(user.id, token);
           // With interceptor, res is the actual payload: { statusCode, data, message }
           // Or if no interceptor, it's { data: { data } }
           const platformsArray = Array.isArray(res) ? res : (Array.isArray(res.data) ? res.data : (res.data?.data || []));
@@ -748,7 +750,6 @@ export default function TopNavbar() {
           </motion.div>
         )}
       </AnimatePresence>
-
       {/* GLOBAL MODAL FOR CONNECTING PLATFORMS */}
       {showConnectModal && isLoaded && user && hasCheckedPlatforms && realPlatforms.filter(p => p.platform !== 'codeyx').length === 0 && !pathname.startsWith('/settings') && (
         <div className="fixed inset-0 z-[9999999] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
@@ -758,15 +759,6 @@ export default function TopNavbar() {
             className="bg-[#111216] border border-[#FF8A00]/20 rounded-2xl p-8 shadow-[0_0_50px_rgba(255,138,0,0.15)] max-w-md w-full text-center relative overflow-hidden"
           >
             <div className="absolute top-0 right-0 w-32 h-32 bg-[#FF8A00]/10 rounded-full blur-2xl pointer-events-none" />
-            
-            {/* Close button (X) */}
-            <button 
-              onClick={handleDismissModal}
-              className="absolute top-4 right-4 text-gray-500 hover:text-white transition-colors cursor-pointer"
-              aria-label="Close"
-            >
-              <X size={18} />
-            </button>
 
             <div className="w-16 h-16 bg-[#FF8A00]/10 border border-[#FF8A00]/20 rounded-full flex items-center justify-center mx-auto mb-6 text-[#FF8A00]">
               <Globe size={32} />
@@ -783,12 +775,6 @@ export default function TopNavbar() {
                   Connect Platform Now
                 </button>
               </Link>
-              <button 
-                onClick={handleDismissModal}
-                className="w-full bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white font-bold py-2.5 px-6 rounded-xl text-xs transition-all cursor-pointer"
-              >
-                Maybe Later
-              </button>
             </div>
           </motion.div>
         </div>

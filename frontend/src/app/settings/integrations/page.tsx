@@ -4,7 +4,7 @@ import React, { useEffect, useState } from 'react';
 import TopNavbar from '@/components/shared/TopNavbar';
 import { Settings, Link2, ExternalLink, CheckCircle2, RefreshCw, ShieldAlert, Trash2, Lock, EyeOff } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useUser, useClerk } from '@clerk/nextjs';
+import { useUser, useClerk, useAuth } from '@clerk/nextjs';
 import { platformService } from '@/services/platform.service';
 
 const AVAILABLE_PLATFORMS = [
@@ -20,6 +20,7 @@ const AVAILABLE_PLATFORMS = [
 export default function IntegrationsSettings() {
   const { user, isLoaded } = useUser();
   const { openUserProfile } = useClerk();
+  const { getToken } = useAuth();
   const [activeTab, setActiveTab] = useState<'integrations' | 'privacy'>('integrations');
   const [connectedPlatforms, setConnectedPlatforms] = useState<any[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -35,14 +36,20 @@ export default function IntegrationsSettings() {
 
   useEffect(() => {
     if (user?.id) {
-      setIsLoading(true);
-      platformService.getAllPlatformStats(user.id)
-        .then((res: any) => {
+      const fetchConnected = async () => {
+        setIsLoading(true);
+        try {
+          const token = await getToken();
+          const res: any = await platformService.getAllPlatformStats(user.id, token);
           const platformsArray = Array.isArray(res) ? res : (Array.isArray(res.data) ? res.data : (res.data?.data || []));
           setConnectedPlatforms(platformsArray);
-        })
-        .catch(console.error)
-        .finally(() => setIsLoading(false));
+        } catch (e) {
+          console.error(e);
+        } finally {
+          setIsLoading(false);
+        }
+      };
+      fetchConnected();
     }
   }, [user?.id]);
 
@@ -77,8 +84,9 @@ export default function IntegrationsSettings() {
     const finalUsername = extractUsername(platformUsername);
 
     try {
-      await platformService.syncPlatform(activeModal, user.id, finalUsername);
-      const res: any = await platformService.getAllPlatformStats(user.id);
+      const token = await getToken();
+      await platformService.syncPlatform(activeModal, user.id, finalUsername, token);
+      const res: any = await platformService.getAllPlatformStats(user.id, token);
       const platformsArray = Array.isArray(res) ? res : (Array.isArray(res.data) ? res.data : (res.data?.data || []));
       setConnectedPlatforms(platformsArray);
       
@@ -113,9 +121,10 @@ export default function IntegrationsSettings() {
     setSuccessMsg("");
     
     try {
-      await platformService.disconnectPlatform(disconnectModal, user.id);
+      const token = await getToken();
+      await platformService.disconnectPlatform(disconnectModal, user.id, token);
       
-      const res: any = await platformService.getAllPlatformStats(user.id);
+      const res: any = await platformService.getAllPlatformStats(user.id, token);
       const platformsArray = Array.isArray(res) ? res : (Array.isArray(res.data) ? res.data : (res.data?.data || []));
       setConnectedPlatforms(platformsArray);
       

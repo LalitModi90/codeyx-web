@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import { Search, Filter, ShieldBan, ExternalLink, ShieldCheck, RefreshCw, Send, X, CheckSquare, Square } from "lucide-react";
 import Link from "next/link";
 import { useAuth } from "@clerk/nextjs";
+import { API_BASE_URL, MAIN_APP_URL } from "@/lib/api";
 
 export default function UsersPage() {
   const [searchTerm, setSearchTerm] = useState("");
@@ -25,7 +26,7 @@ export default function UsersPage() {
     setIsLoading(true);
     try {
       // Fetching from leaderboard with ?all=true to get ALL users including inactive ones
-      const res = await fetch("http://localhost:5005/api/leaderboard?all=true");
+      const res = await fetch(`${API_BASE_URL}/leaderboard?all=true`);
       const data = await res.json();
       if (data.success) {
         // Backend returns the array directly in data.data
@@ -58,7 +59,7 @@ export default function UsersPage() {
 
     try {
       const token = await getToken();
-      const res = await fetch("http://localhost:5005/api/admin/ban-user", {
+      const res = await fetch(`${API_BASE_URL}/admin/ban-user`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -111,7 +112,7 @@ export default function UsersPage() {
     setIsSending(true);
     try {
       const token = await getToken();
-      const res = await fetch(`http://localhost:5005/api/admin/notify`, {
+      const res = await fetch(`${API_BASE_URL}/admin/notify`, {
         method: "POST",
         headers: { 
           "Content-Type": "application/json",
@@ -273,7 +274,7 @@ export default function UsersPage() {
                           View Details
                         </Link>
                         <a 
-                          href={`http://localhost:3000/portfolio/${user.username}`} 
+                          href={`${MAIN_APP_URL}/portfolio/${user.username}`} 
                           target="_blank"
                           className="p-2 text-muted-foreground hover:text-primary hover:bg-primary/10 rounded-lg transition-colors" 
                           title="View Public Profile"

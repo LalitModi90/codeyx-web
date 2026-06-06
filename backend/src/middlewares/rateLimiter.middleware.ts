@@ -23,3 +23,11 @@ export const extensionSyncLimiter = rateLimit({
   legacyHeaders: false,
   message: { success: false, message: 'Too many extension synchronization requests. Please try again later.' }
 });
+
+export const aggregationLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutes window
+  max: 60, // max 60 aggregation queries per 15 minutes
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { success: false, message: 'Too many profile aggregation requests. Please try again later.' }
+});

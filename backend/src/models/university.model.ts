@@ -8,6 +8,8 @@ export interface IUniversity extends Document {
   state?: string;
   country: string;
   verified: boolean;
+  officialDomains: string[];
+  status: 'approved' | 'pending_review' | 'rejected';
   createdBy?: mongoose.Types.ObjectId | string;
   createdAt: Date;
   updatedAt: Date;
@@ -46,6 +48,16 @@ const universitySchema = new Schema<IUniversity>({
   verified: {
     type: Boolean,
     default: false,
+    index: true,
+  },
+  officialDomains: {
+    type: [String],
+    default: [],
+  },
+  status: {
+    type: String,
+    enum: ['approved', 'pending_review', 'rejected'],
+    default: 'approved',
     index: true,
   },
   createdBy: {

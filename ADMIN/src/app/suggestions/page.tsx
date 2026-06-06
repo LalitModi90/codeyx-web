@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { MessageSquare, ThumbsUp, ChevronDown, Check, Clock, X, RefreshCw } from "lucide-react";
 import { useAuth } from "@clerk/nextjs";
+import { API_BASE_URL } from "@/lib/api";
 
 export default function SuggestionsPage() {
   const { getToken } = useAuth();
@@ -13,7 +14,7 @@ export default function SuggestionsPage() {
     setIsLoading(true);
     try {
       const token = await getToken();
-      const res = await fetch("http://localhost:5005/api/feedback", {
+      const res = await fetch(`${API_BASE_URL}/feedback`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       const data = await res.json();
@@ -34,7 +35,7 @@ export default function SuggestionsPage() {
   const updateStatus = async (id: string, status: string) => {
     try {
       const token = await getToken();
-      const res = await fetch(`http://localhost:5005/api/feedback/${id}/status`, {
+      const res = await fetch(`${API_BASE_URL}/feedback/${id}/status`, {
         method: 'PATCH',
         headers: { 
           'Content-Type': 'application/json',

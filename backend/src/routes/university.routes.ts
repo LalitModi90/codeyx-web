@@ -1,5 +1,11 @@
 import { Router } from 'express';
-import { getUniversities, addUniversity, verifyUniversity, updateUniversity, deleteUniversity } from '../controllers/university.controller';
+import { 
+  getUniversities, 
+  addUniversity, 
+  verifyUniversity, 
+  updateUniversity, 
+  deleteUniversity
+} from '../controllers/university.controller';
 import { protectRoute } from '../middlewares/clerk.middleware';
 import { requireAdmin } from '../middlewares/admin.middleware';
 

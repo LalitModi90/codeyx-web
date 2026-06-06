@@ -19,5 +19,15 @@ export const profileService = {
   // Get Projects
   getProjects: async (userId: string) => {
     return api.get(`/projects/${userId}`);
+  },
+
+  // Send Verification OTP
+  sendVerificationOtp: async (studentEmail: string, universityId?: string, universityName?: string) => {
+    return api.post('/universities/verify/send-otp', { studentEmail, universityId, universityName });
+  },
+
+  // Verify Verification OTP
+  verifyVerificationOtp: async (otp: string, studentEmail: string, universityId: string) => {
+    return api.post('/universities/verify/verify-otp', { otp, studentEmail, universityId });
   }
 };

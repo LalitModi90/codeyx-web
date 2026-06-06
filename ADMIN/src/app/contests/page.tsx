@@ -2,6 +2,8 @@
 
 import React, { useState, useEffect } from "react";
 import { Search, RefreshCw, Calendar, ExternalLink, ShieldCheck } from "lucide-react";
+import { API_BASE_URL } from "@/lib/api";
+import { useAuth } from "@clerk/nextjs";
 
 export default function ContestsPage() {
   const [searchTerm, setSearchTerm] = useState("");
@@ -9,10 +11,15 @@ export default function ContestsPage() {
   const [contests, setContests] = useState<any[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
+  const { getToken } = useAuth();
+
   const fetchContests = async () => {
     setIsLoading(true);
     try {
-      const res = await fetch("http://localhost:5005/api/contests");
+      const token = await getToken();
+      const res = await fetch(`${API_BASE_URL}/contests`, {
+        headers: token ? { Authorization: `Bearer ${token}` } : {}
+      });
       const data = await res.json();
       if (data.success && data.data) {
         setContests(data.data);

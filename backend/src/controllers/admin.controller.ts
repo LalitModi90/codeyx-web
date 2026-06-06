@@ -10,27 +10,93 @@ import { User } from '../models/user.model';
 import { PlatformStats } from '../models/platformStats.model';
 import { ApiResponse } from '../utils/ApiResponse';
 import { Notification } from '../models/notification.model';
-// ⚠️ ADMIN WHITELIST — Only this email can access admin APIs
-const ADMIN_EMAIL_WHITELIST = ['lalitkumargeloth16@gmail.com'];
-
 const isAdmin = async (userId: string): Promise<boolean> => {
   try {
     const user = await User.findOne({ clerkUserId: userId });
-    if (!user) return false;
-
-    // Double security: email must be in whitelist AND role must be 'admin'
-    const isWhitelisted = ADMIN_EMAIL_WHITELIST.includes(user.email?.toLowerCase());
-    if (!isWhitelisted) return false;
-
-    // Auto-set role to admin if whitelisted (one-time self-healing)
-    if (user.role !== 'admin') {
-      user.role = 'admin';
-      await user.save();
-    }
-
-    return true;
+    return !!(user && (user.role === 'admin' || user.role === 'super_admin'));
   } catch {
     return false;
+  }
+};
+
+const isSuperAdmin = async (userId: string): Promise<boolean> => {
+  try {
+    const user = await User.findOne({ clerkUserId: userId });
+    return !!(user && user.role === 'super_admin');
+  } catch {
+    return false;
+  }
+};
+
+export const checkRole = async (req: Request, res: Response) => {
+  try {
+    const userId = (req as any).auth?.userId;
+    console.log('[checkRole DEBUG] Authenticated Clerk userId:', userId);
+    
+    if (!userId) {
+      console.log('[checkRole DEBUG] No userId found in req.auth');
+      return res.status(401).json({ success: false, message: 'Unauthorized' });
+    }
+    
+    let user = await User.findOne({ clerkUserId: userId });
+    console.log('[checkRole DEBUG] User found in MongoDB:', user ? { email: user.email, role: user.role } : 'null');
+
+    if (!user) {
+      try {
+        console.log('[checkRole DEBUG] User not in DB. Fetching from Clerk API...');
+        const clerkUser = await clerkClient.users.getUser(userId);
+        const email = clerkUser.emailAddresses?.[0]?.emailAddress?.toLowerCase()?.trim();
+        console.log('[checkRole DEBUG] Clerk user details fetched:', { email, firstName: clerkUser.firstName });
+        if (email) {
+          user = await User.create({
+            clerkUserId: userId,
+            email,
+            firstName: clerkUser.firstName || '',
+            lastName: clerkUser.lastName || '',
+            username: clerkUser.username || undefined,
+            avatarUrl: clerkUser.imageUrl || '',
+            role: 'user', // Default
+          });
+          console.log('[checkRole DEBUG] User created in DB:', { email: user.email, role: user.role });
+        }
+      } catch (err: any) {
+        console.error(`[AdminGuard] Error syncing user in checkRole:`, err.message);
+      }
+    }
+
+    if (!user) {
+      console.log('[checkRole DEBUG] User still null after sync attempt');
+      return res.status(404).json({ success: false, message: 'User not found' });
+    }
+
+    // Self-healing: auto-promote emails to their respective admin roles
+    const userEmail = user.email?.toLowerCase()?.trim();
+    let updated = false;
+    if (userEmail === 'codeyx6@gmail.com' && user.role !== 'super_admin') {
+      user.role = 'super_admin';
+      updated = true;
+      console.log(`[AdminGuard] [checkRole DEBUG] Auto-promoting ${userEmail} to super_admin`);
+    } else if (userEmail === 'lalitkumargeloth16@gmail.com' && user.role !== 'admin' && user.role !== 'super_admin') {
+      user.role = 'admin';
+      updated = true;
+      console.log(`[AdminGuard] [checkRole DEBUG] Auto-promoting ${userEmail} to admin`);
+    }
+    if (updated) {
+      await user.save();
+      console.log(`[AdminGuard] [checkRole DEBUG] Saved promoted user ${userEmail} in MongoDB`);
+    }
+
+    console.log(`[checkRole DEBUG] Final response for ${userEmail}: success=true, role=${user.role}, isAdmin=${user.role === 'admin' || user.role === 'super_admin'}`);
+
+    return res.status(200).json({ 
+      success: true, 
+      role: user.role || 'user', 
+      isAdmin: user.role === 'admin' || user.role === 'super_admin',
+      isSuperAdmin: user.role === 'super_admin'
+    });
+  } catch (error: any) {
+    console.error('[checkRole DEBUG] Error in checkRole controller:', error);
+    return res.status(500).json({ success: false, message: error.message });
   }
 };
 

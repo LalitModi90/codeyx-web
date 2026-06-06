@@ -228,3 +228,45 @@ export const sendUniversityRejectionEmail = async (email: string, name: string, 
     return null;
   }
 };
+
+export const sendVerificationOtpEmail = async (email: string, name: string, otp: string) => {
+  try {
+    const htmlTemplate = `
+      <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; background-color: #050816; color: #ffffff; padding: 30px; border-radius: 10px; border: 1px solid #333;">
+        <h2 style="color: #FF8A00; text-align: center; margin-bottom: 20px;">Codeyx Student Verification</h2>
+        
+        <p style="font-size: 16px; color: #e5e7eb;">Hi ${name || 'Developer'},</p>
+        
+        <p style="font-size: 16px; color: #e5e7eb; line-height: 1.5;">
+          Please use the following One-Time Password (OTP) to verify your student email address on Codeyx. This OTP is valid for 10 minutes.
+        </p>
+
+        <div style="background-color: #101014; padding: 20px; text-align: center; border-radius: 8px; border: 1px solid #333; margin: 25px 0;">
+          <span style="font-size: 32px; font-weight: bold; letter-spacing: 5px; color: #FF8A00;">${otp}</span>
+        </div>
+
+        <p style="font-size: 14px; color: #a1a1aa; text-align: center;">
+          If you didn't request this verification, please ignore this email.
+        </p>
+
+        <p style="text-align: center; color: #6b7280; font-size: 12px; margin-top: 40px;">
+          © 2026 Codeyx Platform. Built for developers, by developers.
+        </p>
+      </div>
+    `;
+
+    const mailOptions = {
+      from: `"Codeyx" <${process.env.EMAIL_USER}>`,
+      to: email,
+      subject: `Codeyx Student Verification OTP: ${otp}`,
+      html: htmlTemplate,
+    };
+
+    const info = await transporter.sendMail(mailOptions);
+    console.log(`[Verification OTP Email] Sent successfully to ${email}`);
+    return info;
+  } catch (error) {
+    console.error('Error sending verification OTP email:', error);
+    return null;
+  }
+};

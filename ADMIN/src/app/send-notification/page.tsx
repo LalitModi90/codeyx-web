@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { Send, Search, CheckSquare, Square, RefreshCw, Users, Bell } from "lucide-react";
 import { useAuth } from "@clerk/nextjs";
+import { API_BASE_URL } from "@/lib/api";
 
 export default function SendNotificationPage() {
   const [users, setUsers] = useState<any[]>([]);
@@ -29,7 +30,7 @@ export default function SendNotificationPage() {
   const fetchUsers = async () => {
     setIsLoading(true);
     try {
-      const res = await fetch("http://localhost:5005/api/leaderboard?all=true");
+      const res = await fetch(`${API_BASE_URL}/leaderboard?all=true`);
       const data = await res.json();
       if (data.success) {
         setUsers(data.data || []);
@@ -66,7 +67,7 @@ export default function SendNotificationPage() {
     setIsSending(true);
     try {
       const token = await getToken();
-      const res = await fetch(`http://localhost:5005/api/admin/notify`, {
+      const res = await fetch(`${API_BASE_URL}/admin/notify`, {
         method: "POST",
         headers: { 
           "Content-Type": "application/json",
@@ -103,7 +104,7 @@ export default function SendNotificationPage() {
     setIsSending(true);
     try {
       const token = await getToken();
-      const res = await fetch(`http://localhost:5005/api/admin/notify`, {
+      const res = await fetch(`${API_BASE_URL}/admin/notify`, {
         method: "POST",
         headers: { 
           "Content-Type": "application/json",

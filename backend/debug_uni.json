@@ -1,0 +1,18 @@
+[
+  {
+    "officialDomains": [],
+    "status": "approved",
+    "_id": "6a194ae2264d3d02e9b9f302",
+    "name": "Parul University",
+    "normalizedName": "parul university",
+    "shortName": "PU",
+    "city": "Vadodara",
+    "state": "Gujarat",
+    "country": "India",
+    "verified": true,
+    "createdBy": "system",
+    "createdAt": "2026-05-29T08:14:26.882Z",
+    "updatedAt": "2026-05-29T08:14:26.882Z",
+    "__v": 0
+  }
+]

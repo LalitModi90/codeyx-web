@@ -524,6 +524,11 @@ export const addProjectRating = async (req: Request, res: Response) => {
       return res.status(404).json({ success: false, message: 'Project not found' });
     }
 
+    // Block users from rating their own project
+    if (project.userId === userId) {
+      return res.status(403).json({ success: false, message: 'You cannot rate your own project' });
+    }
+
     // Initialize ratings array if it doesn't exist
     if (!project.ratings) {
       project.ratings = [];

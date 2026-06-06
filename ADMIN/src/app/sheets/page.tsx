@@ -2,16 +2,23 @@
 
 import React, { useState, useEffect } from "react";
 import { Search, Plus, Edit2, Trash2, BookOpen, Layers, RefreshCw } from "lucide-react";
+import { API_BASE_URL } from "@/lib/api";
+import { useAuth } from "@clerk/nextjs";
 
 export default function DSASheetsPage() {
   const [searchTerm, setSearchTerm] = useState("");
   const [sheets, setSheets] = useState<any[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
+  const { getToken } = useAuth();
+
   const fetchSheets = async () => {
     setIsLoading(true);
     try {
-      const res = await fetch("http://localhost:5005/api/sheets");
+      const token = await getToken();
+      const res = await fetch(`${API_BASE_URL}/sheets`, {
+        headers: token ? { Authorization: `Bearer ${token}` } : {}
+      });
       const data = await res.json();
       if (data.success) {
         setSheets(data.data);

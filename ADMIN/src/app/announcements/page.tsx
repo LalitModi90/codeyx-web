@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { Bell, Send, Megaphone, Trash2, RefreshCw } from "lucide-react";
 import { useAuth } from "@clerk/nextjs";
+import { API_BASE_URL } from "@/lib/api";
 
 const initialAnnouncements = [
   { id: 1, title: "Platform Maintenance", content: "Codeyx will be down for maintenance this Sunday from 2 AM to 4 AM IST.", date: "May 30, 2026", audience: "All Users" },
@@ -24,7 +25,7 @@ export default function AnnouncementsPage() {
     setIsSending(true);
     try {
       const token = await getToken();
-      const res = await fetch(`http://localhost:5005/api/admin/notify`, {
+      const res = await fetch(`${API_BASE_URL}/admin/notify`, {
         method: "POST",
         headers: { 
           "Content-Type": "application/json",

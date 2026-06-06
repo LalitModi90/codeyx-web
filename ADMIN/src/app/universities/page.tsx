@@ -3,8 +3,9 @@
 import React, { useState, useEffect } from "react";
 import { Building2, Search, CheckCircle, XCircle, MapPin, Trash2, Edit, RefreshCw, AlertTriangle } from "lucide-react";
 import { useAuth } from "@clerk/nextjs";
+import { API_BASE_URL } from "@/lib/api";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5005/api';
+const API_BASE = API_BASE_URL;
 
 export default function UniversitiesPage() {
   const { getToken } = useAuth();
@@ -20,7 +21,10 @@ export default function UniversitiesPage() {
   const fetchUniversities = async () => {
     setIsLoading(true);
     try {
-      const res = await fetch(`${API_BASE}/universities?all=true`);
+      const token = await getToken();
+      const res = await fetch(`${API_BASE}/universities?all=true`, {
+        headers: token ? { Authorization: `Bearer ${token}` } : {}
+      });
       const data = await res.json();
       if (data.success) {
         setUniversities(data.data);
