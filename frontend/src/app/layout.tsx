@@ -7,6 +7,7 @@ import { OnboardingProvider } from "../components/OnboardingProvider";
 import ReactQueryProvider from "../providers/ReactQueryProvider";
 import FeedbackButton from "../components/FeedbackButton";
 import { Analytics } from "@vercel/analytics/react";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import Script from "next/script";
 import StickyBottomAd from "../components/shared/StickyBottomAd";
 
@@ -101,6 +102,7 @@ export default function RootLayout({
                 <FeedbackButton />
                 <StickyBottomAd />
                 <Analytics />
+                <SpeedInsights />
               </OnboardingProvider>
             </ReactQueryProvider>
           </ThemeProvider>
