@@ -656,7 +656,6 @@ export default function TopNavbar() {
             {isSignedIn ? (
               <div className="relative flex items-center">
                 <UserButton 
-                  afterSignOutUrl="/"
                   appearance={{
                     elements: {
                       userButtonAvatarBox: "w-9 h-9 shadow-[0_0_15px_rgba(255,138,0,0.2)] border border-white/10 hover:scale-105 transition-transform"
