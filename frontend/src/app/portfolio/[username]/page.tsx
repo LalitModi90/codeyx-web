@@ -31,8 +31,8 @@ const getHeatmapColor = (count: number) => {
   return 'bg-[#39D353] border border-[#39D353]/60 hover:scale-110';
 };
 
-export default function PortfolioPage({ params }: { params: { username: string } }) {
-  const { username } = params;
+export default function PortfolioPage({ params }: { params: Promise<{ username: string }> }) {
+  const { username } = React.use(params);
   const [data, setData] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);

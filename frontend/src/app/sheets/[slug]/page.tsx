@@ -20,8 +20,8 @@ import {
 import SolvedCheckbox from '../../../components/shared/SolvedCheckbox';
 import { useProgressSyncStore } from '../../../store/progressSync.store';
 
-export default function SheetDetailsPage({ params }: { params: { slug: string } }) {
-  const { slug } = params;
+export default function SheetDetailsPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = React.use(params);
   const { isSignedIn, isLoaded, user } = useUser();
   const canTrack = isLoaded && isSignedIn;
 

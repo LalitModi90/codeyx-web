@@ -112,8 +112,10 @@ const PLATFORM_FILTERS: PlatformFilterDef[] = [
 
 // ─── Component ────────────────────────────────────────────────────────────────
 
-export default function PatternDetailPage({ params }: { params: { patternId: string } }) {
-  const { patternId } = params;
+import React from 'react';
+
+export default function PatternDetailPage({ params }: { params: Promise<{ patternId: string }> }) {
+  const { patternId } = React.use(params);
   const { isSignedIn, isLoaded } = useUser();
   const queryClient = useQueryClient();
   const globalSync = useProgressSyncStore();

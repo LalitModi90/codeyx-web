@@ -28,8 +28,8 @@ interface ProblemItem {
 
 const allSheetProblems = striverA2ZData.roadmap.flatMap((s) => s.problems || []);
 
-export default function CustomSheetDetailPage({ params }: { params: { id: string } }) {
-  const { id } = params;
+export default function CustomSheetDetailPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = React.use(params);
   const { isSignedIn, isLoaded } = useUser();
   const router = useRouter();
   const queryClient = useQueryClient();
