@@ -2,7 +2,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Github, ExternalLink, FolderGit2, ArrowRight } from 'lucide-react';
-import { SignedIn, SignedOut } from '@clerk/nextjs';
+import { SignedIn, SignedOut } from '@clerk/react';
 import Link from 'next/link';
 
 import { projectService } from '@/services/project.service';

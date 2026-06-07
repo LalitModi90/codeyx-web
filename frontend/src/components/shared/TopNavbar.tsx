@@ -2,7 +2,8 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { useUser, useClerk, SignInButton, SignedOut, SignedIn, UserButton, useAuth } from '@clerk/nextjs';
+import { useUser, useClerk, SignInButton, UserButton, useAuth } from '@clerk/nextjs';
+import { SignedIn, SignedOut } from '@clerk/react';
 import { Search, Sun, Moon, Bell, ChevronDown, Briefcase, RefreshCw, Activity, ExternalLink, LogOut, User, Settings, Lock, Flame, Code2, Trophy, Clock, CalendarDays, Menu, X, Globe } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { usePathname } from 'next/navigation';

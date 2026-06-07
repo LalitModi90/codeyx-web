@@ -2,7 +2,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { LineChart, LayoutDashboard, Flame, Target } from 'lucide-react';
-import { SignedOut } from '@clerk/nextjs';
+import { SignedOut } from '@clerk/react';
 import Link from 'next/link';
 
 export default function AnalyticsDashboard() {

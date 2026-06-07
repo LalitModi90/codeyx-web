@@ -9,7 +9,8 @@ import {
   Filter, Star, TrendingUp, Clock, Plus, CalendarPlus, BellRing, Lock, RefreshCw
 } from 'lucide-react';
 import TopNavbar from '@/components/shared/TopNavbar';
-import { SignedIn, SignedOut, useAuth } from '@clerk/nextjs';
+import { useAuth } from '@clerk/nextjs';
+import { SignedIn, SignedOut } from '@clerk/react';
 import Link from 'next/link';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 
