@@ -11,6 +11,7 @@ import {
 import TopNavbar from '@/components/shared/TopNavbar';
 import { SignedIn, SignedOut, useAuth } from '@clerk/nextjs';
 import Link from 'next/link';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 
 const MONTHS = [
   "January", "February", "March", "April", "May", "June",
@@ -157,8 +158,7 @@ export default function ContestsPage() {
   };
 
 
-  const [contestsList, setContestsList] = useState<any[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const queryClient = useQueryClient();
   const [debugMsg, setDebugMsg] = useState('');
   const [isSyncing, setIsSyncing] = useState(false);
 
@@ -207,7 +207,7 @@ export default function ContestsPage() {
             diffColor
           };
         });
-        setContestsList(mappedData);
+        queryClient.setQueryData(['contests'], mappedData);
       }
     } catch (error: any) {
       console.error("Error refreshing contests:", error);
@@ -216,78 +216,65 @@ export default function ContestsPage() {
     }
   };
 
-  React.useEffect(() => {
-    const fetchContests = async () => {
-      setIsLoading(true);
-      try {
-        const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5005/api'}/contests`);
-        if (!response.ok) {
-          throw new Error('Failed to fetch from backend: ' + response.status);
-        }
-        const json = await response.json();
-        setDebugMsg('Fetched json: success=' + json.success + ' data.length=' + (json.data ? json.data.length : 'null'));
-        if (json.success && json.data) {
-          const mappedData = json.data.map((c: any) => {
-            const startDate = new Date(c.startTime);
-            let iconColor = 'text-gray-400';
-            let diffColor = 'text-[#FF8A00]';
-            let plat = c.site || 'Unknown';
-            
-            if (plat.toLowerCase().includes('leetcode')) { iconColor = 'text-yellow-500'; diffColor = 'text-emerald-400'; }
-            else if (plat.toLowerCase().includes('codechef')) { iconColor = 'text-[#FF8A00]'; diffColor = 'text-rose-500'; }
-            else if (plat.toLowerCase().includes('atcoder')) { iconColor = 'text-gray-300'; diffColor = 'text-[#FF8A00]'; }
-            else if (plat.toLowerCase().includes('codeforces')) { iconColor = 'text-blue-500'; diffColor = 'text-rose-500'; }
-            else if (plat.toLowerCase().includes('hacker')) { iconColor = 'text-emerald-500'; diffColor = 'text-emerald-400'; }
-
-            let status = 'Upcoming';
-            const endDate = new Date(c.endTime);
-            const currentDate = new Date();
-            
-            if (c.status === 'CODING' || (currentDate >= startDate && currentDate <= endDate)) {
-              status = 'Live';
-            }
-
-            return {
-              id: c._id,
-              name: c.name,
-              plat: plat,
-              date: startDate.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
-              time: startDate.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true }),
-              timestamp: startDate.getTime(),
-              startTime: c.startTime,
-              endTime: c.endTime,
-              url: c.url,
-              status: status,
-              iconColor,
-              diff: plat.toLowerCase().includes('leetcode') ? 'Easy' : 'Medium',
-              diffColor
-            };
-          });
-          setContestsList(mappedData);
-          setDebugMsg(prev => prev + ' | mappedData.length=' + mappedData.length);
-        } else {
-          setDebugMsg('Backend returned failure: ' + JSON.stringify(json));
-          console.error("Backend returned failure");
-        }
-      } catch (error: any) {
-        setDebugMsg('Error fetching: ' + error.message);
-        console.error("Error fetching cached contests:", error);
-      } finally {
-        setIsLoading(false);
+  const { data: contestsListPayload, isLoading: queryLoading } = useQuery({
+    queryKey: ['contests'],
+    queryFn: async () => {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5005/api'}/contests`);
+      if (!response.ok) {
+        throw new Error('Failed to fetch from backend: ' + response.status);
       }
-    };
-    
-    fetchContests();
+      const json = await response.json();
+      setDebugMsg('Fetched json: success=' + json.success + ' data.length=' + (json.data ? json.data.length : 'null'));
+      if (json.success && json.data) {
+        const mappedData = json.data.map((c: any) => {
+          const startDate = new Date(c.startTime);
+          let iconColor = 'text-gray-400';
+          let diffColor = 'text-[#FF8A00]';
+          let plat = c.site || 'Unknown';
+          
+          if (plat.toLowerCase().includes('leetcode')) { iconColor = 'text-yellow-500'; diffColor = 'text-emerald-400'; }
+          else if (plat.toLowerCase().includes('codechef')) { iconColor = 'text-[#FF8A00]'; diffColor = 'text-rose-500'; }
+          else if (plat.toLowerCase().includes('atcoder')) { iconColor = 'text-gray-300'; diffColor = 'text-[#FF8A00]'; }
+          else if (plat.toLowerCase().includes('codeforces')) { iconColor = 'text-blue-500'; diffColor = 'text-rose-500'; }
+          else if (plat.toLowerCase().includes('hacker')) { iconColor = 'text-emerald-500'; diffColor = 'text-emerald-400'; }
 
-    // Auto refresh contests data in background every 5 minutes
-    const interval = setInterval(() => {
-      fetchContests();
-    }, 1000 * 60 * 5);
+          let status = 'Upcoming';
+          const endDate = new Date(c.endTime);
+          const currentDate = new Date();
+          
+          if (c.status === 'CODING' || (currentDate >= startDate && currentDate <= endDate)) {
+            status = 'Live';
+          }
 
-    return () => clearInterval(interval);
-  }, []);
+          return {
+            id: c._id,
+            name: c.name,
+            plat: plat,
+            date: startDate.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
+            time: startDate.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true }),
+            timestamp: startDate.getTime(),
+            startTime: c.startTime,
+            endTime: c.endTime,
+            url: c.url,
+            status: status,
+            iconColor,
+            diff: plat.toLowerCase().includes('leetcode') ? 'Easy' : 'Medium',
+            diffColor
+          };
+        });
+        setDebugMsg(prev => prev + ' | mappedData.length=' + mappedData.length);
+        return mappedData;
+      }
+      throw new Error('Failed to parse backend response');
+    },
+    refetchInterval: 5 * 60 * 1000,
+    staleTime: 5 * 60 * 1000,
+  });
 
-  const filteredContests = contestsList.filter(contest => {
+  const contestsList = contestsListPayload || [];
+  const isLoading = queryLoading;
+
+  const filteredContests = contestsList.filter((contest: any) => {
     if (activeTab === 'All Contests') return true;
     if (activeTab === 'Upcoming') return contest.status === 'Upcoming';
     if (activeTab === 'Live Contests' || activeTab === 'Live') return contest.status === 'Live';
@@ -350,14 +337,14 @@ export default function ContestsPage() {
                   </div>
                 ) : (
                   filteredContests
-                    .filter(c => {
+                    .filter((c: any) => {
                       const cDate = new Date(c.timestamp);
                       const isToday = cDate.toDateString() === new Date().toDateString();
                       const isFuture = c.timestamp > Date.now();
                       const isLive = c.status === 'Live';
                       return isToday || isFuture || isLive;
                     })
-                    .sort((a, b) => {
+                    .sort((a: any, b: any) => {
                       const isTodayA = new Date(a.timestamp).toDateString() === new Date().toDateString();
                       const isTodayB = new Date(b.timestamp).toDateString() === new Date().toDateString();
                       if (isTodayA && !isTodayB) return -1;
@@ -365,7 +352,7 @@ export default function ContestsPage() {
                       return a.timestamp - b.timestamp;
                     })
                     .slice(0, 12)
-                    .map((contest, index) => {
+                    .map((contest: any, index: number) => {
                       const isToday = new Date(contest.timestamp).toDateString() === new Date().toDateString();
                       return (
                         <div key={index} className="flex flex-col gap-2">
@@ -433,8 +420,8 @@ export default function ContestsPage() {
               <div className="p-4 border-b border-white/10 flex items-center justify-between">
                 <h2 className="text-xl font-black text-white">{MONTHS[currentDate.getMonth()]} {currentDate.getFullYear()}</h2>
                 <div className="flex items-center gap-2">
-                  <button onClick={handlePrevMonth} className="p-1.5 bg-white/5 hover:bg-white/10 rounded-lg text-white transition-colors"><ChevronLeft size={16}/></button>
-                  <button onClick={handleNextMonth} className="p-1.5 bg-white/5 hover:bg-white/10 rounded-lg text-white transition-colors"><ChevronRight size={16}/></button>
+                  <button type="button" aria-label="Previous Month" onClick={handlePrevMonth} className="p-1.5 bg-white/5 hover:bg-white/10 rounded-lg text-white transition-colors"><ChevronLeft size={16}/></button>
+                  <button type="button" aria-label="Next Month" onClick={handleNextMonth} className="p-1.5 bg-white/5 hover:bg-white/10 rounded-lg text-white transition-colors"><ChevronRight size={16}/></button>
                 </div>
               </div>
               
@@ -458,7 +445,7 @@ export default function ContestsPage() {
                    const isToday = cellDate.toDateString() === new Date().toDateString();
                    
                    // Find contests for this exact date
-                   const dayContests = filteredContests.filter(c => {
+                   const dayContests = filteredContests.filter((c: any) => {
                        const cDate = new Date(c.timestamp);
                        return cDate.getDate() === cellDate.getDate() && 
                               cDate.getMonth() === cellDate.getMonth() && 
@@ -481,7 +468,7 @@ export default function ContestsPage() {
                        </div>
                        
                        <div className="flex-1 overflow-y-auto custom-scrollbar flex flex-col gap-1 pr-0.5 min-h-0">
-                         {dayContests.map((c, idx) => (
+                         {dayContests.map((c: any, idx: number) => (
                             <button 
                               key={idx} 
                               onClick={() => { setSelectedContest(c); setReminderStatusMsg(''); }} 
@@ -648,6 +635,8 @@ export default function ContestsPage() {
                   <div className="flex gap-2 items-center">
                     <div className="flex-1 relative">
                       <select 
+                        title="Reminder Time"
+                        aria-label="Reminder Time"
                         value={reminderBefore}
                         onChange={(e) => setReminderBefore(Number(e.target.value))}
                         className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2.5 text-xs text-white outline-none focus:border-[#FF8A00]/50 appearance-none cursor-pointer font-bold"

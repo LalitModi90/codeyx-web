@@ -92,6 +92,8 @@ export default function AnnouncementsPage() {
             <div>
               <label className="text-xs font-medium text-muted-foreground mb-1.5 block">Type</label>
               <select 
+                title="Announcement Type"
+                aria-label="Announcement Type"
                 value={type}
                 onChange={e => setType(e.target.value)}
                 className="w-full px-3 py-2 bg-background border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
@@ -132,6 +134,8 @@ export default function AnnouncementsPage() {
           {announcements.map((ann) => (
             <div key={ann.id} className="bg-card border border-border rounded-xl p-5 shadow-sm relative group">
               <button 
+                type="button"
+                aria-label="Delete announcement"
                 onClick={() => setAnnouncements(announcements.filter(a => a.id !== ann.id))}
                 className="absolute top-4 right-4 p-1.5 text-muted-foreground hover:text-red-500 hover:bg-red-500/10 rounded-lg opacity-0 group-hover:opacity-100 transition-all"
               >

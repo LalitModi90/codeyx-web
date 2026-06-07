@@ -1,5 +1,6 @@
 "use client";
 import { useState, useMemo, useEffect } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { useUser } from '@clerk/nextjs';
 import TopNavbar from '../../components/shared/TopNavbar';
 import {
@@ -29,65 +30,35 @@ export default function PatternsPage() {
   const [expandedCategory, setExpandedCategory] = useState<string | null>(null);
   const [difficultyFilter, setDifficultyFilter] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
-  const [categoriesData, setCategoriesData] = useState<any[]>([]);
-  const [metaData, setMetaData] = useState<any>(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const [fetchError, setFetchError] = useState('');
   const { isSignedIn, isLoaded } = useUser();
 
-  useEffect(() => {
-    if (!isLoaded) return;
-
-    let cancelled = false;
-
-    async function fetchCategories() {
-      setIsLoading(true);
-      setFetchError('');
-
-      try {
-        let result: any[] = [];
-
-        if (isSignedIn) {
-          try {
-            const response: any = await patternsService.getCategoriesWithProgress();
-            const payload = response?.data || response;
-            result = payload?.categories || (Array.isArray(payload) ? payload : []);
-            if (!cancelled && payload?.meta) setMetaData(payload.meta);
-          } catch (progressErr) {
-            console.warn('[Patterns] Progress API failed, falling back to public:', progressErr);
-            const response: any = await patternsService.getCategories();
-            const payload = response?.data || response;
-            result = payload?.categories || (Array.isArray(payload) ? payload : []);
-            if (!cancelled && payload?.meta) setMetaData(payload.meta);
-          }
-        } else {
+  const { data: patternsPayload, isLoading: queryLoading, error: queryError } = useQuery({
+    queryKey: ['patterns', isSignedIn],
+    queryFn: async () => {
+      let result;
+      if (isSignedIn) {
+        try {
+          const response: any = await patternsService.getCategoriesWithProgress();
+          result = response?.data || response;
+        } catch (progressErr) {
+          console.warn('[Patterns] Progress API failed, falling back to public:', progressErr);
           const response: any = await patternsService.getCategories();
-          const payload = response?.data || response;
-          result = payload?.categories || (Array.isArray(payload) ? payload : []);
-          if (!cancelled && payload?.meta) setMetaData(payload.meta);
+          result = response?.data || response;
         }
-
-        if (!cancelled) {
-          if (Array.isArray(result) && result.length > 0) {
-            setCategoriesData(result);
-          } else {
-            console.warn('[Patterns] API returned empty data - debugging info:');
-            console.warn('[Patterns] result type:', typeof result, 'isArray:', Array.isArray(result));
-            console.warn('[Patterns] result:', JSON.stringify(result).slice(0, 500));
-            setFetchError('API returned empty data. Verify database seeding and API connectivity.');
-          }
-        }
-      } catch (err: any) {
-        console.error('[Patterns] Fetch error:', err);
-        if (!cancelled) setFetchError(err?.message || 'Failed to load patterns');
-      } finally {
-        if (!cancelled) setIsLoading(false);
+      } else {
+        const response: any = await patternsService.getCategories();
+        result = response?.data || response;
       }
-    }
+      return result;
+    },
+    enabled: isLoaded,
+    staleTime: 5 * 60 * 1000,
+  });
 
-    fetchCategories();
-    return () => { cancelled = true; };
-  }, [isLoaded, isSignedIn]);
+  const categoriesData = patternsPayload?.categories || (Array.isArray(patternsPayload) ? patternsPayload : []);
+  const metaData = patternsPayload?.meta || null;
+  const isLoading = !isLoaded || queryLoading;
+  const fetchError = queryError ? (queryError as any).message || 'Failed to load patterns' : '';
 
   const filteredCategories = useMemo(() => {
     return categoriesData.map((cat: any) => ({

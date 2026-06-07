@@ -2,7 +2,7 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { useUser } from '@clerk/nextjs';
 import { useRouter } from 'next/navigation';
-import { useQueryClient } from '@tanstack/react-query';
+import { useQueryClient, useQuery } from '@tanstack/react-query';
 import TopNavbar from '../../../components/shared/TopNavbar';
 import { customSheetsService } from '../../../services/customSheets.service';
 import { progressService } from '../../../services/progress.service';
@@ -35,52 +35,45 @@ export default function CustomSheetDetailPage({ params }: { params: { id: string
   const queryClient = useQueryClient();
   const { isFavorited } = useFavoritesStore();
 
-  const [sheet, setSheet] = useState<any>(null);
   const [problems, setProblems] = useState<ProblemItem[]>([]);
   const [solvedIds, setSolvedIds] = useState<Set<number>>(new Set());
   const [pendingIds, setPendingIds] = useState<Set<number>>(new Set());
-  const [isLoading, setIsLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [showAddModal, setShowAddModal] = useState(false);
   const globalSync = useProgressSyncStore();
   const toggleLockRef = useRef<Set<number>>(new Set());
 
-  useEffect(() => {
-    if (isLoaded && !isSignedIn) {
-      router.push('/login');
-      return;
-    }
-    if (isSignedIn) loadSheet();
-  }, [isLoaded, isSignedIn, id]);
-
-  const loadSheet = async () => {
-    setIsLoading(true);
-    try {
-      const [sheetRes, progRes]: any[] = await Promise.all([
+  const { data: sheetPayload, isLoading: queryLoading } = useQuery({
+    queryKey: ['customSheet', id, isSignedIn],
+    queryFn: async () => {
+      const [sheetRes]: any[] = await Promise.all([
         customSheetsService.getProgress(id),
         customSheetsService.getAll(),
       ]);
-      const sheetData = sheetRes?.data || sheetRes;
-      if (sheetData?.problems) {
-        setProblems(sheetData.problems);
-        const solvedIdsFromApi: number[] = (sheetData.problems as ProblemItem[])
-          .filter((p: ProblemItem) => p.solved)
-          .map((p: ProblemItem) => p.problemId);
-        setSolvedIds(prev => {
-          const merged = new Set(solvedIdsFromApi);
-          for (const id of prev) {
-            merged.add(id);
-          }
-          return merged;
-        });
-      }
-      setSheet(sheetData);
-    } catch {
-      router.push('/my-sheets');
-    } finally {
-      setIsLoading(false);
+      return sheetRes?.data || sheetRes;
+    },
+    enabled: !!(isLoaded && isSignedIn && id),
+    staleTime: 5 * 60 * 1000,
+  });
+
+  const sheet = sheetPayload || null;
+  const problemsFromQuery = sheetPayload?.problems || [];
+
+  // Initialize state when query loads
+  useEffect(() => {
+    if (problemsFromQuery.length > 0 && problems.length === 0) {
+      setProblems(problemsFromQuery);
+      const solvedIdsFromApi = problemsFromQuery
+        .filter((p: ProblemItem) => p.solved)
+        .map((p: ProblemItem) => p.problemId);
+      setSolvedIds(new Set(solvedIdsFromApi));
+    } else if (problemsFromQuery.length === 0 && problems.length > 0) {
+      setProblems([]);
+      setSolvedIds(new Set());
     }
-  };
+  }, [problemsFromQuery]);
+
+  const isLoading = !isLoaded || queryLoading;
 
   const toggleSolve = async (problemId: number) => {
     if (toggleLockRef.current.has(problemId)) return;

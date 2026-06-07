@@ -175,11 +175,17 @@ export default function ActivityHeatmap({ submissionCalendar, activityData, them
         </h3>
         <div className="flex items-center gap-2">
           {/* Platform Switcher */}
-          <select className={`text-[10px] bg-[#161b22] border border-white/5 text-gray-300 font-semibold focus:outline-none cursor-pointer rounded-lg px-2.5 py-1`}>
+          <select 
+            title="Filter by Platform"
+            aria-label="Filter by Platform"
+            className={`text-[10px] bg-[#161b22] border border-white/5 text-gray-300 font-semibold focus:outline-none cursor-pointer rounded-lg px-2.5 py-1`}
+          >
             <option>{platformName || 'All Platforms'}</option>
           </select>
           {/* Year Switcher */}
           <select 
+            title="Select Year"
+            aria-label="Select Year"
             value={selectedYear}
             onChange={(e) => setSelectedYear(parseInt(e.target.value))}
             className="text-[10px] bg-zinc-800/40 border border-zinc-700/50 text-gray-300 font-bold focus:outline-none cursor-pointer rounded-lg px-2.5 py-1 hover:bg-zinc-800/80 hover:text-white transition-all"

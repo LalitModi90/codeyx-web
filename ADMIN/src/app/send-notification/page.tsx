@@ -195,6 +195,8 @@ export default function SendNotificationPage() {
             <div>
               <label className="text-xs font-bold text-muted-foreground uppercase mb-1.5 block">Notification Type</label>
               <select 
+                title="Notification Type"
+                aria-label="Notification Type"
                 value={type}
                 onChange={e => setType(e.target.value)}
                 className="w-full px-4 py-2.5 bg-background border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"

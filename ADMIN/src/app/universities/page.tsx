@@ -191,12 +191,15 @@ export default function UniversitiesPage() {
         </div>
         <div className="flex gap-2">
           <button 
+            type="button"
+            title="Refresh Universities"
+            aria-label="Refresh Universities"
             onClick={fetchUniversities}
             className="bg-primary/10 hover:bg-primary/20 text-primary px-4 py-2 rounded-md font-medium transition-colors flex items-center gap-2"
           >
             <RefreshCw size={18} className={isLoading ? "animate-spin" : ""} />
           </button>
-          <button onClick={openAddModal} className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 py-2 rounded-md font-medium transition-colors shadow-sm flex items-center gap-2">
+          <button type="button" onClick={openAddModal} className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 py-2 rounded-md font-medium transition-colors shadow-sm flex items-center gap-2">
             <Building2 size={18} />
             <span>Add New College</span>
           </button>
@@ -288,12 +291,16 @@ export default function UniversitiesPage() {
                         {!uni.verified && (
                           <>
                             <button 
+                              type="button"
+                              aria-label="Approve"
                               onClick={() => handleAction(uni._id, 'Approved')}
                               className="p-2 text-emerald-500 hover:bg-emerald-500/10 rounded-lg transition-colors" title="Approve"
                             >
                               <CheckCircle size={16} />
                             </button>
                             <button 
+                              type="button"
+                              aria-label="Reject"
                               onClick={() => handleAction(uni._id, 'Rejected')}
                               className="p-2 text-orange-500 hover:bg-orange-500/10 rounded-lg transition-colors" title="Reject"
                             >
@@ -301,10 +308,12 @@ export default function UniversitiesPage() {
                             </button>
                           </>
                         )}
-                        <button onClick={() => openEditModal(uni)} className="p-2 text-muted-foreground hover:text-primary hover:bg-primary/10 rounded-lg transition-colors" title="Edit">
+                        <button type="button" aria-label="Edit" onClick={() => openEditModal(uni)} className="p-2 text-muted-foreground hover:text-primary hover:bg-primary/10 rounded-lg transition-colors" title="Edit">
                           <Edit size={16} />
                         </button>
                         <button 
+                          type="button"
+                          aria-label="Delete"
                           onClick={() => handleAction(uni._id, 'Delete')}
                           className="p-2 text-muted-foreground hover:text-red-500 hover:bg-red-500/10 rounded-lg transition-colors" title="Delete"
                         >
@@ -326,8 +335,11 @@ export default function UniversitiesPage() {
             <h2 className="text-xl font-bold mb-4">{editingUni ? 'Edit University' : 'Add New College'}</h2>
             <form onSubmit={handleSave} className="space-y-4">
               <div>
-                <label className="block text-xs font-bold text-muted-foreground uppercase mb-1">University Name *</label>
+                <label htmlFor="uniName" className="block text-xs font-bold text-muted-foreground uppercase mb-1">University Name *</label>
                 <input 
+                  id="uniName"
+                  title="University Name"
+                  placeholder="University Name"
                   type="text" required
                   value={formData.name} onChange={e => setFormData({...formData, name: e.target.value})}
                   className="w-full px-3 py-2 bg-background border border-border rounded-lg"
@@ -335,16 +347,22 @@ export default function UniversitiesPage() {
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-muted-foreground uppercase mb-1">Short Name</label>
+                  <label htmlFor="uniShortName" className="block text-xs font-bold text-muted-foreground uppercase mb-1">Short Name</label>
                   <input 
+                    id="uniShortName"
+                    title="Short Name"
+                    placeholder="Short Name"
                     type="text"
                     value={formData.shortName} onChange={e => setFormData({...formData, shortName: e.target.value})}
                     className="w-full px-3 py-2 bg-background border border-border rounded-lg"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-muted-foreground uppercase mb-1">Domain</label>
+                  <label htmlFor="uniDomain" className="block text-xs font-bold text-muted-foreground uppercase mb-1">Domain</label>
                   <input 
+                    id="uniDomain"
+                    title="Domain"
+                    placeholder="Domain"
                     type="text"
                     value={formData.domain} onChange={e => setFormData({...formData, domain: e.target.value})}
                     className="w-full px-3 py-2 bg-background border border-border rounded-lg"
@@ -353,24 +371,33 @@ export default function UniversitiesPage() {
               </div>
               <div className="grid grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-muted-foreground uppercase mb-1">City</label>
+                  <label htmlFor="uniCity" className="block text-xs font-bold text-muted-foreground uppercase mb-1">City</label>
                   <input 
+                    id="uniCity"
+                    title="City"
+                    placeholder="City"
                     type="text"
                     value={formData.city} onChange={e => setFormData({...formData, city: e.target.value})}
                     className="w-full px-3 py-2 bg-background border border-border rounded-lg"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-muted-foreground uppercase mb-1">State</label>
+                  <label htmlFor="uniState" className="block text-xs font-bold text-muted-foreground uppercase mb-1">State</label>
                   <input 
+                    id="uniState"
+                    title="State"
+                    placeholder="State"
                     type="text"
                     value={formData.state} onChange={e => setFormData({...formData, state: e.target.value})}
                     className="w-full px-3 py-2 bg-background border border-border rounded-lg"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-muted-foreground uppercase mb-1">Country</label>
+                  <label htmlFor="uniCountry" className="block text-xs font-bold text-muted-foreground uppercase mb-1">Country</label>
                   <input 
+                    id="uniCountry"
+                    title="Country"
+                    placeholder="Country"
                     type="text"
                     value={formData.country} onChange={e => setFormData({...formData, country: e.target.value})}
                     className="w-full px-3 py-2 bg-background border border-border rounded-lg"

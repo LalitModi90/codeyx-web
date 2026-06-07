@@ -146,7 +146,7 @@ export default function WorkspacePage() {
                         <h3 className="font-bold text-base text-white mb-1.5 leading-tight group-hover:text-[#FF8A00] transition-colors">{sheet.title}</h3>
                       </div>
                       
-                      <button onClick={(e) => handleRemove(e, sheet.slug)} className="w-8 h-8 rounded-lg bg-red-500/10 text-red-500 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover:bg-red-500/20">
+                      <button type="button" aria-label="Remove Sheet" onClick={(e) => handleRemove(e, sheet.slug)} className="w-8 h-8 rounded-lg bg-red-500/10 text-red-500 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover:bg-red-500/20">
                         <Trash2 size={14} />
                       </button>
                     </div>
@@ -161,7 +161,7 @@ export default function WorkspacePage() {
                         <div className="h-full transition-all duration-1000 bg-gradient-to-r from-orange-600 to-[#FF8A00] shadow-[0_0_10px_#FF8A00]" style={{ width: `${sheet.progressPercentage || 0}%` }} />
                       </div>
 
-                      <button className="w-full py-3 rounded-xl bg-white/5 group-hover:bg-[#FF8A00] text-white text-xs font-bold transition-all flex items-center justify-center gap-2 group-hover:shadow-[0_0_20px_rgba(255,138,0,0.3)]">
+                      <button type="button" className="w-full py-3 rounded-xl bg-white/5 group-hover:bg-[#FF8A00] text-white text-xs font-bold transition-all flex items-center justify-center gap-2 group-hover:shadow-[0_0_20px_rgba(255,138,0,0.3)]">
                         <Play size={14} className="group-hover:fill-current" /> Continue Practice
                       </button>
                     </div>

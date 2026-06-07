@@ -1300,17 +1300,18 @@ export default function ResumeBuilderPage() {
                     <span className="h-1.5 w-1.5 rounded-full bg-[#FF8A00]" />
                     Work Experience
                   </h3>
-                  <button onClick={addExperience} className="p-1 hover:bg-white/10 rounded text-[#FF8A00]"><Plus className="h-4 w-4" /></button>
+                  <button type="button" onClick={addExperience} title="Add Experience" className="p-1 hover:bg-white/10 rounded text-[#FF8A00]"><Plus className="h-4 w-4" /></button>
                 </div>
                 <div className="space-y-4">
                   {(resume.experience || []).map((exp, idx) => (
                     <div key={idx} className="p-3 bg-[#090b11] border border-border rounded-xl space-y-2 relative">
-                      <button onClick={() => removeExperience(idx)} className="absolute right-2 top-2 p-1 text-red-500 hover:bg-white/5 rounded"><Trash className="h-3.5 w-3.5" /></button>
+                      <button type="button" onClick={() => removeExperience(idx)} title="Remove Experience" className="absolute right-2 top-2 p-1 text-red-500 hover:bg-white/5 rounded"><Trash className="h-3.5 w-3.5" /></button>
                       <div className="grid grid-cols-2 gap-2">
                         <div>
                           <label className="text-[9px] font-bold text-gray-400 block mb-0.5">Company Name</label>
                           <input 
                             type="text" 
+                            placeholder="e.g. Google"
                             value={exp.company} 
                             onChange={(e) => {
                               const updated = [...(resume.experience || [])];
@@ -1324,6 +1325,7 @@ export default function ResumeBuilderPage() {
                           <label className="text-[9px] font-bold text-gray-400 block mb-0.5">Job Title</label>
                           <input 
                             type="text" 
+                            placeholder="e.g. Software Engineer"
                             value={exp.role} 
                             onChange={(e) => {
                               const updated = [...(resume.experience || [])];
@@ -1340,6 +1342,7 @@ export default function ResumeBuilderPage() {
                           <label className="text-[9px] font-bold text-gray-400 block mb-0.5">Duration</label>
                           <input 
                             type="text" 
+                            placeholder="e.g. June 2021 - Present"
                             value={exp.duration} 
                             onChange={(e) => {
                               const updated = [...(resume.experience || [])];
@@ -1353,6 +1356,7 @@ export default function ResumeBuilderPage() {
                           <label className="text-[9px] font-bold text-gray-400 block mb-0.5">Location</label>
                           <input 
                             type="text" 
+                            placeholder="e.g. San Francisco, CA"
                             value={exp.location} 
                             onChange={(e) => {
                               const updated = [...(resume.experience || [])];
@@ -1409,6 +1413,7 @@ export default function ResumeBuilderPage() {
                     <label className="text-[10px] font-bold text-gray-400 block mb-1">Languages</label>
                     <input 
                       type="text" 
+                      placeholder="e.g. C++, Java, Python"
                       value={resume.skillsCategories.languages}
                       onChange={(e) => setResume({ ...resume, skillsCategories: { ...resume.skillsCategories, languages: e.target.value } })}
                       className="w-full px-3 py-1.5 bg-[#090b11] border border-border rounded-lg text-xs text-white focus:outline-none"
@@ -1418,6 +1423,7 @@ export default function ResumeBuilderPage() {
                     <label className="text-[10px] font-bold text-gray-400 block mb-1">Frontend</label>
                     <input 
                       type="text" 
+                      placeholder="e.g. React.js, Next.js"
                       value={resume.skillsCategories.frontend}
                       onChange={(e) => setResume({ ...resume, skillsCategories: { ...resume.skillsCategories, frontend: e.target.value } })}
                       className="w-full px-3 py-1.5 bg-[#090b11] border border-border rounded-lg text-xs text-white focus:outline-none"
@@ -1427,6 +1433,7 @@ export default function ResumeBuilderPage() {
                     <label className="text-[10px] font-bold text-gray-400 block mb-1">Backend & DB</label>
                     <input 
                       type="text" 
+                      placeholder="e.g. Node.js, Express, MongoDB"
                       value={resume.skillsCategories.backend}
                       onChange={(e) => setResume({ ...resume, skillsCategories: { ...resume.skillsCategories, backend: e.target.value } })}
                       className="w-full px-3 py-1.5 bg-[#090b11] border border-border rounded-lg text-xs text-white focus:outline-none"
@@ -1436,6 +1443,7 @@ export default function ResumeBuilderPage() {
                     <label className="text-[10px] font-bold text-gray-400 block mb-1">CS Fundamentals</label>
                     <input 
                       type="text" 
+                      placeholder="e.g. Data Structures, OS"
                       value={resume.skillsCategories.fundamentals}
                       onChange={(e) => setResume({ ...resume, skillsCategories: { ...resume.skillsCategories, fundamentals: e.target.value } })}
                       className="w-full px-3 py-1.5 bg-[#090b11] border border-border rounded-lg text-xs text-white focus:outline-none"
@@ -1445,6 +1453,7 @@ export default function ResumeBuilderPage() {
                     <label className="text-[10px] font-bold text-gray-400 block mb-1">Tools</label>
                     <input 
                       type="text" 
+                      placeholder="e.g. Git, Docker, Postman"
                       value={resume.skillsCategories.tools}
                       onChange={(e) => setResume({ ...resume, skillsCategories: { ...resume.skillsCategories, tools: e.target.value } })}
                       className="w-full px-3 py-1.5 bg-[#090b11] border border-border rounded-lg text-xs text-white focus:outline-none"
@@ -1460,15 +1469,16 @@ export default function ResumeBuilderPage() {
                     <span className="h-1.5 w-1.5 rounded-full bg-[#FF8A00]" />
                     Projects bullet points
                   </h3>
-                  <button onClick={addProject} className="p-1 hover:bg-white/10 rounded text-[#FF8A00]"><Plus className="h-4 w-4" /></button>
+                  <button type="button" onClick={addProject} title="Add Project" className="p-1 hover:bg-white/10 rounded text-[#FF8A00]"><Plus className="h-4 w-4" /></button>
                 </div>
                 <div className="space-y-4">
                   {resume.projects.map((proj, idx) => (
                     <div key={proj.id} className="p-3 bg-[#090b11] border border-border rounded-xl space-y-2 relative">
-                      <button onClick={() => removeProject(idx)} className="absolute right-2 top-2 p-1 text-red-500 hover:bg-white/5 rounded"><Trash className="h-3.5 w-3.5" /></button>
+                      <button type="button" onClick={() => removeProject(idx)} title="Remove Project" className="absolute right-2 top-2 p-1 text-red-500 hover:bg-white/5 rounded"><Trash className="h-3.5 w-3.5" /></button>
                       <div className="flex items-center gap-2 mb-1">
                         <input 
                           type="checkbox" 
+                          title="Include in Resume"
                           checked={proj.selected}
                           onChange={(e) => {
                             const updated = [...resume.projects];
@@ -1565,12 +1575,12 @@ export default function ResumeBuilderPage() {
                     <span className="h-1.5 w-1.5 rounded-full bg-[#FF8A00]" />
                     Education Entries
                   </h3>
-                  <button onClick={addEducation} className="p-1 hover:bg-white/10 rounded text-[#FF8A00]"><Plus className="h-4 w-4" /></button>
+                  <button type="button" onClick={addEducation} title="Add Education" className="p-1 hover:bg-white/10 rounded text-[#FF8A00]"><Plus className="h-4 w-4" /></button>
                 </div>
                 <div className="space-y-3">
                   {resume.education.map((edu, idx) => (
                     <div key={idx} className="p-3 bg-[#090b11] border border-border rounded-xl relative space-y-2">
-                      <button onClick={() => removeEducation(idx)} className="absolute right-2 top-2 p-1 text-red-500 hover:bg-white/5 rounded"><Trash className="h-3.5 w-3.5" /></button>
+                      <button type="button" onClick={() => removeEducation(idx)} title="Remove Education" className="absolute right-2 top-2 p-1 text-red-500 hover:bg-white/5 rounded"><Trash className="h-3.5 w-3.5" /></button>
                       <input 
                         type="text" 
                         value={edu.college} 
@@ -1640,12 +1650,12 @@ export default function ResumeBuilderPage() {
                     <span className="h-1.5 w-1.5 rounded-full bg-[#FF8A00]" />
                     Certifications & Licenses
                   </h3>
-                  <button onClick={addCertification} className="p-1 hover:bg-white/10 rounded text-[#FF8A00]"><Plus className="h-4 w-4" /></button>
+                  <button type="button" onClick={addCertification} title="Add Certification" className="p-1 hover:bg-white/10 rounded text-[#FF8A00]"><Plus className="h-4 w-4" /></button>
                 </div>
                 <div className="space-y-3">
                   {(resume.certifications || []).map((cert, idx) => (
                     <div key={idx} className="p-3 bg-[#090b11] border border-border rounded-xl relative space-y-2">
-                      <button onClick={() => removeCertification(idx)} className="absolute right-2 top-2 p-1 text-red-500 hover:bg-white/5 rounded"><Trash className="h-3.5 w-3.5" /></button>
+                      <button type="button" onClick={() => removeCertification(idx)} title="Remove Certification" className="absolute right-2 top-2 p-1 text-red-500 hover:bg-white/5 rounded"><Trash className="h-3.5 w-3.5" /></button>
                       
                       <div className="grid grid-cols-2 gap-2">
                         <div>
@@ -1720,13 +1730,14 @@ export default function ResumeBuilderPage() {
                     <span className="h-1.5 w-1.5 rounded-full bg-[#FF8A00]" />
                     Achievements
                   </h3>
-                  <button onClick={addAchievement} className="p-1 hover:bg-white/10 rounded text-[#FF8A00]"><Plus className="h-4 w-4" /></button>
+                  <button type="button" onClick={addAchievement} title="Add Achievement" className="p-1 hover:bg-white/10 rounded text-[#FF8A00]"><Plus className="h-4 w-4" /></button>
                 </div>
                 <div className="space-y-2">
                   {resume.achievements.map((ach, idx) => (
                     <div key={idx} className="flex gap-2 items-start">
                       <textarea 
                         rows={2}
+                        placeholder="e.g. Won 1st place in National Hackathon..."
                         value={ach}
                         onChange={(e) => {
                           const updated = [...resume.achievements];
@@ -1735,7 +1746,7 @@ export default function ResumeBuilderPage() {
                         }}
                         className="flex-1 p-2 bg-[#090b11] border border-border rounded text-[11px] text-white focus:outline-none resize-none"
                       />
-                      <button onClick={() => removeAchievement(idx)} className="p-1.5 text-red-500 hover:bg-white/5 rounded mt-1"><Trash className="h-3.5 w-3.5" /></button>
+                      <button type="button" onClick={() => removeAchievement(idx)} title="Remove Achievement" className="p-1.5 text-red-500 hover:bg-white/5 rounded mt-1"><Trash className="h-3.5 w-3.5" /></button>
                     </div>
                   ))}
                 </div>
@@ -1753,12 +1764,14 @@ export default function ResumeBuilderPage() {
                 <label className="text-[10px] font-bold text-gray-400 uppercase tracking-wider block mb-2">Select Execution Engine</label>
                 <div className="flex gap-2 p-1 bg-black border border-border rounded-lg">
                   <button 
+                    type="button"
                     onClick={() => setProvider('gemini')}
                     className={`flex-1 py-1.5 text-center text-xs font-semibold rounded transition-all ${provider === 'gemini' ? 'bg-[#1b253b] text-white' : 'text-gray-400 hover:text-white'}`}
                   >
                     Google Gemini
                   </button>
                   <button 
+                    type="button"
                     onClick={() => setProvider('groq')}
                     className={`flex-1 py-1.5 text-center text-xs font-semibold rounded transition-all ${provider === 'groq' ? 'bg-[#1b253b] text-white' : 'text-gray-400 hover:text-white'}`}
                   >

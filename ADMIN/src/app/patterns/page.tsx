@@ -56,6 +56,9 @@ export default function PatternsPage() {
         </div>
         <div className="flex items-center gap-2">
           <button 
+            type="button"
+            title="Refresh Patterns"
+            aria-label="Refresh Patterns"
             onClick={fetchPatterns}
             className="bg-primary/10 hover:bg-primary/20 text-primary px-4 py-2 rounded-md font-medium transition-colors flex items-center gap-2"
           >
@@ -135,10 +138,10 @@ export default function PatternsPage() {
                     </td>
                     <td className="px-6 py-4">
                       <div className="flex items-center justify-end gap-2">
-                        <button className="p-2 text-muted-foreground hover:text-primary hover:bg-primary/10 rounded-lg transition-colors" title="Edit Pattern">
+                        <button type="button" aria-label="Edit Pattern" className="p-2 text-muted-foreground hover:text-primary hover:bg-primary/10 rounded-lg transition-colors" title="Edit Pattern">
                           <Edit2 size={16} />
                         </button>
-                        <button className="p-2 text-muted-foreground hover:text-red-500 hover:bg-red-500/10 rounded-lg transition-colors" title="Delete Pattern">
+                        <button type="button" aria-label="Delete Pattern" className="p-2 text-muted-foreground hover:text-red-500 hover:bg-red-500/10 rounded-lg transition-colors" title="Delete Pattern">
                           <Trash2 size={16} />
                         </button>
                       </div>

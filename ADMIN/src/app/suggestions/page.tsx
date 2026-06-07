@@ -59,6 +59,7 @@ export default function SuggestionsPage() {
           <p className="text-muted-foreground mt-1">Review feedback and feature requests from the community.</p>
         </div>
         <button 
+          type="button"
           onClick={fetchSuggestions}
           className="bg-primary/10 hover:bg-primary/20 text-primary px-4 py-2 rounded-md font-medium transition-colors flex items-center gap-2"
         >
@@ -82,7 +83,7 @@ export default function SuggestionsPage() {
               <div className="flex gap-4">
                 {/* Upvote Column */}
                 <div className="flex flex-col items-center gap-1 min-w-[3rem]">
-                  <button className="p-1 rounded hover:bg-muted text-muted-foreground hover:text-primary transition-colors">
+                  <button type="button" aria-label="Upvote suggestion" className="p-1 rounded hover:bg-muted text-muted-foreground hover:text-primary transition-colors">
                     <ChevronDown className="rotate-180" size={24} />
                   </button>
                   <span className="font-bold text-lg text-foreground">{suggestion.upvotes || 0}</span>
@@ -109,6 +110,7 @@ export default function SuggestionsPage() {
                   <div className="mt-4 flex gap-2">
                     {suggestion.status !== 'resolved' && (
                       <button 
+                        type="button"
                         onClick={() => updateStatus(suggestion._id, 'resolved')}
                         className="text-xs flex items-center gap-1.5 px-3 py-1.5 bg-emerald-500/10 text-emerald-600 hover:bg-emerald-500/20 rounded font-medium transition-colors"
                       >
@@ -117,6 +119,7 @@ export default function SuggestionsPage() {
                     )}
                     {(!suggestion.status || suggestion.status === 'pending') && (
                       <button 
+                        type="button"
                         onClick={() => updateStatus(suggestion._id, 'in-progress')}
                         className="text-xs flex items-center gap-1.5 px-3 py-1.5 bg-blue-500/10 text-blue-600 hover:bg-blue-500/20 rounded font-medium transition-colors"
                       >
@@ -124,6 +127,7 @@ export default function SuggestionsPage() {
                       </button>
                     )}
                     <button 
+                      type="button"
                       onClick={() => updateStatus(suggestion._id, 'rejected')}
                       className="text-xs flex items-center gap-1.5 px-3 py-1.5 bg-red-500/10 text-red-600 hover:bg-red-500/20 rounded font-medium transition-colors ml-auto"
                     >

@@ -188,8 +188,10 @@ export default function AddUniversityModal({ isOpen, onClose, onSuccess, initial
                   type="text"
                   value={country}
                   onChange={(e) => setCountry(e.target.value)}
+                  placeholder="e.g. India"
+                  title="Country"
                   className="w-full bg-[#09090B] border border-white/5 text-[#FAFAFA] text-xs rounded-xl py-3 px-4 focus:border-orange-500 focus:outline-none transition-all"
-                ></input>
+                />
               </div>
 
               <div className="pt-4 border-t border-white/5">

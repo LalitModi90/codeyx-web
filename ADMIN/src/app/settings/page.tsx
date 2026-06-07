@@ -156,18 +156,18 @@ export default function SettingsPage() {
               <div className="p-6 space-y-5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
-                    <label className="text-sm font-medium text-foreground block mb-1.5">Platform Name</label>
-                    <input type="text" name="platformName" value={settings.platformName} onChange={handleChange} className="w-full px-4 py-2 bg-background border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/50" />
+                    <label htmlFor="platformName" className="text-sm font-medium text-foreground block mb-1.5">Platform Name</label>
+                    <input id="platformName" title="Platform Name" placeholder="Platform Name" type="text" name="platformName" value={settings.platformName} onChange={handleChange} className="w-full px-4 py-2 bg-background border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/50" />
                   </div>
                   <div>
-                    <label className="text-sm font-medium text-foreground block mb-1.5">Support Email</label>
-                    <input type="email" name="supportEmail" value={settings.supportEmail} onChange={handleChange} className="w-full px-4 py-2 bg-background border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/50" />
+                    <label htmlFor="supportEmail" className="text-sm font-medium text-foreground block mb-1.5">Support Email</label>
+                    <input id="supportEmail" title="Support Email" placeholder="Support Email" type="email" name="supportEmail" value={settings.supportEmail} onChange={handleChange} className="w-full px-4 py-2 bg-background border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/50" />
                   </div>
                 </div>
                 
                 <div>
-                  <label className="text-sm font-medium text-foreground block mb-1.5">Site Description (SEO)</label>
-                  <textarea rows={3} name="siteDescription" value={settings.siteDescription} onChange={handleChange} className="w-full px-4 py-2 bg-background border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 resize-none" />
+                  <label htmlFor="siteDescription" className="text-sm font-medium text-foreground block mb-1.5">Site Description (SEO)</label>
+                  <textarea id="siteDescription" title="Site Description" placeholder="Site Description" rows={3} name="siteDescription" value={settings.siteDescription} onChange={handleChange} className="w-full px-4 py-2 bg-background border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 resize-none" />
                 </div>
 
                 <div className="flex items-center justify-between p-4 bg-muted/40 rounded-lg border border-border">
@@ -176,7 +176,7 @@ export default function SettingsPage() {
                     <p className="text-xs text-muted-foreground">Disable access to the main platform for regular users.</p>
                   </div>
                   <label className="relative inline-flex items-center cursor-pointer">
-                    <input type="checkbox" name="maintenanceMode" checked={settings.maintenanceMode} onChange={handleChange} className="sr-only peer" />
+                    <input type="checkbox" title="Maintenance Mode" aria-label="Maintenance Mode" name="maintenanceMode" checked={settings.maintenanceMode} onChange={handleChange} className="sr-only peer" />
                     <div className="w-11 h-6 bg-muted-foreground/30 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-red-500"></div>
                   </label>
                 </div>
@@ -191,12 +191,12 @@ export default function SettingsPage() {
               </div>
               <div className="p-6 space-y-5">
                 <div>
-                  <label className="text-sm font-medium text-foreground block mb-1.5">Alfa LeetCode API URL</label>
-                  <input type="text" name="alfaLeetcodeUrl" value={settings.alfaLeetcodeUrl} onChange={handleChange} className="w-full px-4 py-2 bg-background border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 font-mono" />
+                  <label htmlFor="alfaLeetcodeUrl" className="text-sm font-medium text-foreground block mb-1.5">Alfa LeetCode API URL</label>
+                  <input id="alfaLeetcodeUrl" title="Alfa LeetCode API URL" placeholder="Alfa LeetCode API URL" type="text" name="alfaLeetcodeUrl" value={settings.alfaLeetcodeUrl} onChange={handleChange} className="w-full px-4 py-2 bg-background border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 font-mono" />
                 </div>
                 <div>
-                  <label className="text-sm font-medium text-foreground block mb-1.5">GitHub REST API Token (PAT)</label>
-                  <input type="password" name="githubToken" value={settings.githubToken} onChange={handleChange} placeholder="ghp_xxxxxxxxxxxxxxxxxxxxxx" className="w-full px-4 py-2 bg-background border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 font-mono" />
+                  <label htmlFor="githubToken" className="text-sm font-medium text-foreground block mb-1.5">GitHub REST API Token (PAT)</label>
+                  <input id="githubToken" title="GitHub Token" aria-label="GitHub Token" type="password" name="githubToken" value={settings.githubToken} onChange={handleChange} placeholder="ghp_xxxxxxxxxxxxxxxxxxxxxx" className="w-full px-4 py-2 bg-background border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 font-mono" />
                   <p className="text-xs text-muted-foreground mt-1">Used for syncing repositories and commits without rate limits.</p>
                 </div>
               </div>
@@ -210,9 +210,12 @@ export default function SettingsPage() {
               </div>
               <div className="p-6 space-y-5">
                 <div>
-                  <label className="text-sm font-medium text-foreground block mb-1.5">Advertisement Type</label>
+                  <label htmlFor="adType" className="text-sm font-medium text-foreground block mb-1.5">Advertisement Type</label>
                   <select 
+                    id="adType"
                     name="adType" 
+                    title="Advertisement Type"
+                    aria-label="Advertisement Type"
                     value={settings.adType} 
                     onChange={handleChange} 
                     className="w-full px-4 py-2 bg-[#090b11] text-foreground border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 cursor-pointer"
@@ -226,16 +229,16 @@ export default function SettingsPage() {
                 {settings.adType === 'google' && (
                   <div className="space-y-4 border-t border-border pt-4">
                     <div>
-                      <label className="text-sm font-medium text-foreground block mb-1.5">Google AdSense Client ID</label>
-                      <input type="text" name="googleAdClient" value={settings.googleAdClient} onChange={handleChange} placeholder="ca-pub-xxxxxxxxxxxxxxxx" className="w-full px-4 py-2 bg-background border border-border rounded-lg text-sm focus:outline-none" />
+                      <label htmlFor="googleAdClient" className="text-sm font-medium text-foreground block mb-1.5">Google AdSense Client ID</label>
+                      <input id="googleAdClient" title="Google AdSense Client ID" type="text" name="googleAdClient" value={settings.googleAdClient} onChange={handleChange} placeholder="ca-pub-xxxxxxxxxxxxxxxx" className="w-full px-4 py-2 bg-background border border-border rounded-lg text-sm focus:outline-none" />
                     </div>
                     <div>
-                      <label className="text-sm font-medium text-foreground block mb-1.5">Google AdSense Slot ID (Bottom Banner)</label>
-                      <input type="text" name="googleAdSlot" value={settings.googleAdSlot} onChange={handleChange} placeholder="4267648729" className="w-full px-4 py-2 bg-[#090b11] text-foreground border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/50" />
+                      <label htmlFor="googleAdSlot" className="text-sm font-medium text-foreground block mb-1.5">Google AdSense Slot ID (Bottom Banner)</label>
+                      <input id="googleAdSlot" title="Google AdSense Slot ID" type="text" name="googleAdSlot" value={settings.googleAdSlot} onChange={handleChange} placeholder="4267648729" className="w-full px-4 py-2 bg-[#090b11] text-foreground border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/50" />
                     </div>
                     <div>
-                      <label className="text-sm font-medium text-foreground block mb-1.5">Google AdSense Slot ID (Sidebar Card)</label>
-                      <input type="text" name="googleAdSlotSidebar" value={settings.googleAdSlotSidebar || ''} onChange={handleChange} placeholder="6235336515" className="w-full px-4 py-2 bg-[#090b11] text-foreground border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/50" />
+                      <label htmlFor="googleAdSlotSidebar" className="text-sm font-medium text-foreground block mb-1.5">Google AdSense Slot ID (Sidebar Card)</label>
+                      <input id="googleAdSlotSidebar" title="Google AdSense Slot ID" type="text" name="googleAdSlotSidebar" value={settings.googleAdSlotSidebar || ''} onChange={handleChange} placeholder="6235336515" className="w-full px-4 py-2 bg-[#090b11] text-foreground border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/50" />
                     </div>
                   </div>
                 )}
@@ -243,20 +246,20 @@ export default function SettingsPage() {
                 {settings.adType === 'custom' && (
                   <div className="space-y-4 border-t border-border pt-4">
                     <div>
-                      <label className="text-sm font-medium text-foreground block mb-1.5">Custom Ad Title</label>
-                      <input type="text" name="customAdTitle" value={settings.customAdTitle} onChange={handleChange} placeholder="Learn Web Development" className="w-full px-4 py-2 bg-background border border-border rounded-lg text-sm focus:outline-none" />
+                      <label htmlFor="customAdTitle" className="text-sm font-medium text-foreground block mb-1.5">Custom Ad Title</label>
+                      <input id="customAdTitle" title="Custom Ad Title" type="text" name="customAdTitle" value={settings.customAdTitle} onChange={handleChange} placeholder="Learn Web Development" className="w-full px-4 py-2 bg-background border border-border rounded-lg text-sm focus:outline-none" />
                     </div>
                     <div>
-                      <label className="text-sm font-medium text-foreground block mb-1.5">Custom Ad Description</label>
-                      <textarea name="customAdDescription" value={settings.customAdDescription} onChange={handleChange} placeholder="Upgrade your coding skills today..." rows={2} className="w-full px-4 py-2 bg-background border border-border rounded-lg text-sm focus:outline-none resize-none" />
+                      <label htmlFor="customAdDescription" className="text-sm font-medium text-foreground block mb-1.5">Custom Ad Description</label>
+                      <textarea id="customAdDescription" title="Custom Ad Description" name="customAdDescription" value={settings.customAdDescription} onChange={handleChange} placeholder="Upgrade your coding skills today..." rows={2} className="w-full px-4 py-2 bg-background border border-border rounded-lg text-sm focus:outline-none resize-none" />
                     </div>
                     <div>
-                      <label className="text-sm font-medium text-foreground block mb-1.5">Custom Ad Target URL (Destination Link)</label>
-                      <input type="text" name="customAdLinkUrl" value={settings.customAdLinkUrl} onChange={handleChange} placeholder="https://example.com/course" className="w-full px-4 py-2 bg-background border border-border rounded-lg text-sm focus:outline-none" />
+                      <label htmlFor="customAdLinkUrl" className="text-sm font-medium text-foreground block mb-1.5">Custom Ad Target URL (Destination Link)</label>
+                      <input id="customAdLinkUrl" title="Custom Ad Target URL" type="text" name="customAdLinkUrl" value={settings.customAdLinkUrl} onChange={handleChange} placeholder="https://example.com/course" className="w-full px-4 py-2 bg-background border border-border rounded-lg text-sm focus:outline-none" />
                     </div>
                     <div>
-                      <label className="text-sm font-medium text-foreground block mb-1.5">Custom Ad Banner Image URL (Optional)</label>
-                      <input type="text" name="customAdImageUrl" value={settings.customAdImageUrl} onChange={handleChange} placeholder="https://example.com/banner.png" className="w-full px-4 py-2 bg-background border border-border rounded-lg text-sm focus:outline-none" />
+                      <label htmlFor="customAdImageUrl" className="text-sm font-medium text-foreground block mb-1.5">Custom Ad Banner Image URL (Optional)</label>
+                      <input id="customAdImageUrl" title="Custom Ad Banner Image URL" type="text" name="customAdImageUrl" value={settings.customAdImageUrl} onChange={handleChange} placeholder="https://example.com/banner.png" className="w-full px-4 py-2 bg-background border border-border rounded-lg text-sm focus:outline-none" />
                     </div>
                   </div>
                 )}

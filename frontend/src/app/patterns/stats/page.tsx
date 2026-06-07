@@ -1,6 +1,7 @@
 "use client";
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useMemo } from 'react';
 import { useUser } from '@clerk/nextjs';
+import { useQuery } from '@tanstack/react-query';
 import TopNavbar from '../../../components/shared/TopNavbar';
 import Link from 'next/link';
 import { patternsService } from '../../../services/patterns.service';
@@ -57,24 +58,19 @@ function HeatmapCell({ count, maxCount }: { count: number; maxCount: number }) {
 
 export default function PatternAnalyticsPage() {
   const { isSignedIn, isLoaded } = useUser();
-  const [analytics, setAnalytics] = useState<any>(null);
-  const [isLoading, setIsLoading] = useState(true);
   const [patternSort, setPatternSort] = useState<'completion' | 'name' | 'remaining'>('completion');
 
-  useEffect(() => {
-    if (!isLoaded || !isSignedIn) return;
-    (async () => {
-      setIsLoading(true);
-      try {
-        const res = await patternsService.getPatternAnalytics();
-        setAnalytics(res?.data || res);
-      } catch (e) {
-        console.error('[Analytics] fetch error:', e);
-      } finally {
-        setIsLoading(false);
-      }
-    })();
-  }, [isLoaded, isSignedIn]);
+  const { data: analytics, isLoading: queryLoading } = useQuery({
+    queryKey: ['patternAnalytics', isSignedIn],
+    queryFn: async () => {
+      const res = await patternsService.getPatternAnalytics();
+      return res?.data || res;
+    },
+    enabled: !!(isLoaded && isSignedIn),
+    staleTime: 5 * 60 * 1000,
+  });
+
+  const isLoading = !isLoaded || queryLoading;
 
   const sortedPatterns = useMemo(() => {
     if (!analytics?.patternStats) return [];

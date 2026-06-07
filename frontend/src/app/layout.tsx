@@ -10,6 +10,7 @@ import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import Script from "next/script";
 import StickyBottomAd from "../components/shared/StickyBottomAd";
+import { headers } from "next/headers";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -62,6 +63,8 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const nonce = headers().get("x-nonce") || undefined;
+
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -70,6 +73,7 @@ export default function RootLayout({
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2934790485812892"
           crossOrigin="anonymous"
           strategy="lazyOnload"
+          nonce={nonce}
         />
       </head>
       <body className={inter.className}>
@@ -85,6 +89,7 @@ export default function RootLayout({
           shadow="0 0 10px #FF8A00,0 0 5px #FF8A00"
         />
         <ClerkProvider
+          nonce={nonce}
           appearance={{
             layout: {
               logoImageUrl: "/assets/logo-dark-them.png",

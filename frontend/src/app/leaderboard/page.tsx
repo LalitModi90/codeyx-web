@@ -460,7 +460,7 @@ export default function LeaderboardPage() {
                     </div>
                   </div>
                 </div>
-                <button onClick={() => setSelectedUser(null)} className="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center text-gray-400 hover:text-white transition-all shrink-0">
+                <button type="button" aria-label="Close user profile" onClick={() => setSelectedUser(null)} className="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center text-gray-400 hover:text-white transition-all shrink-0">
                   <X size={16} />
                 </button>
               </div>
@@ -733,13 +733,14 @@ export default function LeaderboardPage() {
                   <span className="text-[10px] font-bold text-gray-500">{filter.label}</span>
                   <div className="relative">
                     <select
+                      title={`Filter by ${filter.label}`}
+                      aria-label={`Filter by ${filter.label}`}
                       value={filter.value}
                       onChange={(e) => filter.onChange(e.target.value)}
-                      className="w-full border border-white/10 rounded-lg px-3 py-2.5 text-xs font-bold text-white cursor-pointer hover:border-white/20 transition-all appearance-none focus:outline-none focus:border-[#FF8A00]/50"
-                      style={{ backgroundColor: '#101014' }}
+                      className="w-full bg-[#101014] border border-white/10 rounded-lg px-3 py-2.5 text-xs font-bold text-white cursor-pointer hover:border-white/20 transition-all appearance-none focus:outline-none focus:border-[#FF8A00]/50"
                     >
                       {filter.options.map(opt => (
-                        <option key={opt} value={opt} style={{ backgroundColor: '#101014', color: '#fff' }}>
+                        <option key={opt} value={opt} className="bg-[#101014] text-white">
                           {opt}
                         </option>
                       ))}
@@ -1168,6 +1169,8 @@ export default function LeaderboardPage() {
                </div>
                <div className="flex items-center gap-2">
                  <button 
+                   type="button"
+                   aria-label="Previous page"
                    onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
                    disabled={currentPage === 1 || fullData.length === 0}
                    className={`w-8 h-8 rounded-lg flex items-center justify-center transition-colors ${currentPage === 1 || fullData.length === 0 ? 'bg-white/5 text-gray-600 cursor-not-allowed' : 'bg-white/5 hover:bg-white/10 text-gray-400'}`}
@@ -1178,6 +1181,8 @@ export default function LeaderboardPage() {
                  {Array.from({ length: totalPages }, (_, i) => i + 1).map(num => (
                    num <= totalPages && (
                      <button 
+                       type="button"
+                       aria-label={`Page ${num}`}
                        key={num}
                        onClick={() => setCurrentPage(num)}
                        className={`w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold transition-colors ${
@@ -1195,6 +1200,8 @@ export default function LeaderboardPage() {
                  
                  {false && (
                    <button 
+                     type="button"
+                     aria-label={`Page ${totalPages}`}
                      onClick={() => setCurrentPage(totalPages)}
                      className={`w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold transition-colors ${
                        currentPage === totalPages 
@@ -1207,6 +1214,8 @@ export default function LeaderboardPage() {
                  )}
                  
                  <button 
+                   type="button"
+                   aria-label="Next page"
                    onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
                    disabled={currentPage === totalPages || fullData.length === 0}
                    className={`w-8 h-8 rounded-lg flex items-center justify-center transition-colors ${currentPage === totalPages || fullData.length === 0 ? 'bg-white/5 text-gray-600 cursor-not-allowed' : 'bg-white/5 hover:bg-white/10 text-gray-400'}`}
@@ -1217,6 +1226,8 @@ export default function LeaderboardPage() {
                <div className="flex items-center gap-2 text-xs font-bold text-gray-500">
                  Rows per page: 
                  <select 
+                   title="Rows per page"
+                   aria-label="Rows per page"
                    value={rowsPerPage} 
                    onChange={(e) => { setRowsPerPage(Number(e.target.value)); setCurrentPage(1); }}
                    className="bg-white/5 border border-white/10 rounded px-2 py-1 cursor-pointer focus:outline-none text-white"

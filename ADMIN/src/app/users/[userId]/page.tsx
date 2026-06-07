@@ -145,7 +145,7 @@ export default function UserAdminProfilePage() {
         <AlertTriangle size={48} className="mb-4 text-red-500/50" />
         <h2 className="text-xl font-bold mb-2">Error</h2>
         <p>{error}</p>
-        <button onClick={() => router.back()} className="mt-6 px-4 py-2 bg-muted text-foreground rounded-lg">
+        <button type="button" onClick={() => router.back()} className="mt-6 px-4 py-2 bg-muted text-foreground rounded-lg">
           Go Back
         </button>
       </div>
@@ -159,6 +159,7 @@ export default function UserAdminProfilePage() {
       {/* Header Section */}
       <div className="flex items-center justify-between">
         <button 
+          type="button"
           onClick={() => router.back()}
           className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
         >
@@ -166,12 +167,14 @@ export default function UserAdminProfilePage() {
         </button>
         <div className="flex gap-3">
           <button 
+            type="button"
             onClick={() => setShowNotifyModal(true)}
             className="flex items-center gap-2 px-4 py-2 bg-primary/10 text-primary hover:bg-primary/20 rounded-lg font-medium transition-colors"
           >
             <Send size={18} /> Send Notification
           </button>
           <button 
+            type="button"
             onClick={handleToggleBan}
             className={`flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-colors ${
               !isBanned 
@@ -306,6 +309,8 @@ export default function UserAdminProfilePage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/80 backdrop-blur-sm">
           <div className="bg-card border border-border rounded-xl p-6 max-w-md w-full shadow-2xl relative">
             <button 
+              type="button"
+              aria-label="Close modal"
               onClick={() => setShowNotifyModal(false)}
               className="absolute top-4 right-4 text-muted-foreground hover:text-foreground"
             >
@@ -339,6 +344,8 @@ export default function UserAdminProfilePage() {
               <div>
                 <label className="block text-xs font-bold text-muted-foreground uppercase mb-1">Type</label>
                 <select 
+                  title="Notification Type"
+                  aria-label="Notification Type"
                   value={notifyData.type}
                   onChange={(e) => setNotifyData({...notifyData, type: e.target.value})}
                   className="w-full bg-background border border-border rounded-lg px-3 py-2 text-sm focus:border-primary outline-none"
@@ -350,6 +357,7 @@ export default function UserAdminProfilePage() {
                 </select>
               </div>
               <button 
+                type="button"
                 onClick={handleSendNotification}
                 disabled={isSending}
                 className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-bold py-2.5 rounded-lg flex items-center justify-center gap-2 transition-all disabled:opacity-50"

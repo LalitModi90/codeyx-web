@@ -37,7 +37,7 @@ export default function CodeyxDashboard() {
   const [colleges, setColleges] = useState<any[]>([]);
   const [loadingColleges, setLoadingColleges] = useState(false);
   const [isSavingCollege, setIsSavingCollege] = useState(false);
-  
+
   const [showAddUniModal, setShowAddUniModal] = useState(false);
   const [reqUniName, setReqUniName] = useState('');
   const [reqCity, setReqCity] = useState('');
@@ -87,7 +87,7 @@ export default function CodeyxDashboard() {
   const handleRequestUniversity = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!reqUniName.trim()) return alert("University name is required");
-    
+
     setIsSubmittingRequest(true);
     try {
       const token = await getToken();
@@ -105,7 +105,7 @@ export default function CodeyxDashboard() {
         })
       });
       const uniData = await uniRes.json();
-      
+
       if (!uniData.success) {
         alert(uniData.message || "Failed to submit request.");
         return;
@@ -114,7 +114,7 @@ export default function CodeyxDashboard() {
       // Successfully requested. Now update profile to "Pending Approval: "
       const savedName = `Pending Approval: ${uniData.data.name}`;
       await profileService.updateProfile({ college: savedName });
-      
+
       queryClient.invalidateQueries({ queryKey: ['userProfile', userId] });
       setShowAddUniModal(false);
       setReqUniName('');
@@ -229,7 +229,7 @@ export default function CodeyxDashboard() {
           const unread = data.data.find((n: any) => !n.read);
           if (unread) setAdminNotification(unread);
         }
-      } catch (err) {}
+      } catch (err) { }
     };
     if (isLoaded && user) {
       fetchAdminNotification();
@@ -323,7 +323,7 @@ export default function CodeyxDashboard() {
 
   // Compute streak from LC calendar
   const calObj: Record<string, number> = (() => { try { return JSON.parse(lcCalendar); } catch { return {}; } })();
-  
+
   // Merge exact daily tasks completion into the heatmap real-time
   const mergedCalendarObj = { ...calObj };
   const completedTasksCount = checklist.filter(t => t.done).length;
@@ -462,8 +462,8 @@ export default function CodeyxDashboard() {
                     <div className="text-center text-gray-500 text-xs py-4">No tasks for today. Add one below!</div>
                   ) : (
                     checklist.map(task => (
-                      <div 
-                        key={task.id} 
+                      <div
+                        key={task.id}
                         onClick={() => toggleTask(task.id)}
                         className="flex items-center gap-3 cursor-pointer group justify-between"
                       >
@@ -475,7 +475,9 @@ export default function CodeyxDashboard() {
                             {task.text}
                           </span>
                         </div>
-                        <button 
+                        <button
+                          type="button"
+                          aria-label="Delete Task"
                           onClick={(e) => deleteTask(task.id, e)}
                           className="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-red-500 transition-all shrink-0 p-1"
                         >
@@ -486,14 +488,14 @@ export default function CodeyxDashboard() {
                   )}
                 </div>
                 <form onSubmit={addTask} className="mt-4 flex gap-2">
-                  <input 
-                    type="text" 
+                  <input
+                    type="text"
                     value={newTaskText}
                     onChange={(e) => setNewTaskText(e.target.value)}
-                    placeholder="Add a new daily task..." 
+                    placeholder="Add a new daily task..."
                     className="flex-1 bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-xs text-white outline-none focus:border-[#FF8A00]/50 transition-all"
                   />
-                  <button type="submit" disabled={!newTaskText.trim()} className="bg-[#FF8A00] disabled:opacity-50 disabled:cursor-not-allowed hover:bg-orange-500 text-white rounded-lg w-8 h-8 flex items-center justify-center shrink-0 transition-all">
+                  <button type="submit" title="Add Task" aria-label="Add Task" disabled={!newTaskText.trim()} className="bg-[#FF8A00] disabled:opacity-50 disabled:cursor-not-allowed hover:bg-orange-500 text-white rounded-lg w-8 h-8 flex items-center justify-center shrink-0 transition-all">
                     <Plus size={14} strokeWidth={3} />
                   </button>
                 </form>
@@ -502,7 +504,7 @@ export default function CodeyxDashboard() {
 
             {/* ADMIN NOTIFICATION BANNER */}
             {adminNotification && (
-              <div 
+              <div
                 onClick={() => setSelectedNotification(adminNotification)}
                 className={`mb-6 relative overflow-hidden rounded-[24px] p-6 shadow-xl border border-[#FF8A00]/30 bg-gradient-to-r from-[#FF8A00]/10 to-[#101014] cursor-pointer hover:border-[#FF8A00]/50 hover:shadow-[0_0_20px_rgba(255,138,0,0.15)] transition-all group`}
               >
@@ -521,14 +523,14 @@ export default function CodeyxDashboard() {
                     </p>
                     <p className="text-[#FF8A00] text-xs font-bold mt-2 opacity-0 group-hover:opacity-100 transition-opacity">Click to read full message &rarr;</p>
                   </div>
-                  <button 
+                  <button
                     onClick={async (e) => {
                       e.stopPropagation();
                       setAdminNotification(null);
                       try {
                         const token = await getToken();
-                        await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5005/api'}/notifications/read`, { method: "PUT", headers: { "Authorization": `Bearer ${token}` }});
-                      } catch(err) {}
+                        await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5005/api'}/notifications/read`, { method: "PUT", headers: { "Authorization": `Bearer ${token}` } });
+                      } catch (err) { }
                     }}
                     className="shrink-0 bg-white/5 hover:bg-red-500/20 text-gray-400 hover:text-red-400 p-2 rounded-xl transition-all z-20"
                     title="Dismiss"
@@ -600,7 +602,7 @@ export default function CodeyxDashboard() {
                         <ChevronRight size={14} className="text-gray-600 group-hover:text-[#FF8A00] transition-colors" />
                       </div>
                     );
-                    
+
                     return actionItem.link ? (
                       <Link href={actionItem.link} key={i} className="block h-full">
                         {content}
@@ -805,11 +807,11 @@ export default function CodeyxDashboard() {
                 Sync submissions instantly. Install the extension to auto-track LeetCode & Codeforces.
               </p>
 
-              <button 
+              <button
                 onClick={() => {
                   setComingSoonTitle('Codeyx Chrome Extension');
                   setShowMockModal(true);
-                }} 
+                }}
                 className="w-full bg-[#FF8A00] hover:bg-orange-500 text-white rounded-xl py-2.5 text-xs font-bold flex items-center justify-center gap-2 shadow-[0_4px_15px_rgba(255,138,0,0.3)] transition-all relative z-10"
               >
                 Install Extension <MonitorSmartphone size={12} />
@@ -859,7 +861,7 @@ export default function CodeyxDashboard() {
                     <p className="text-xs text-gray-600 text-center">Leaderboard is empty right now.</p>
                   </div>
                 )}
-                
+
                 <Link href="/leaderboard" className="mt-1 bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10 rounded-xl px-4 py-2 text-xs font-bold transition-all text-center">View Full Leaderboard</Link>
               </div>
             </div>
@@ -871,7 +873,7 @@ export default function CodeyxDashboard() {
       {/* CUSTOM MODAL FOR COMING SOON */}
       {showMockModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             className="bg-[#111216] border border-white/10 rounded-2xl p-6 shadow-2xl max-w-sm w-full text-center relative overflow-hidden"
@@ -882,10 +884,10 @@ export default function CodeyxDashboard() {
             </div>
             <h3 className="text-xl font-extrabold text-white mb-2">{comingSoonTitle || 'AI Mock Interview'}</h3>
             <p className="text-sm text-gray-400 mb-6 flex flex-col items-center gap-2">
-              This feature is currently under development and will be available very soon. Stay tuned! 
+              This feature is currently under development and will be available very soon. Stay tuned!
               <Rocket size={16} className="text-cyan-400" />
             </p>
-            <button 
+            <button
               onClick={() => setShowMockModal(false)}
               className="bg-white/10 hover:bg-white/15 text-white font-bold py-2.5 px-6 rounded-xl text-sm transition-all w-full"
             >
@@ -897,13 +899,13 @@ export default function CodeyxDashboard() {
       {/* FULL ADMIN NOTIFICATION MODAL */}
       {selectedNotification && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             className="bg-[#111216] border border-[#FF8A00]/30 rounded-3xl p-8 shadow-2xl max-w-2xl w-full relative overflow-hidden"
           >
             <div className="absolute top-0 right-0 w-64 h-64 bg-[#FF8A00]/10 rounded-full blur-3xl pointer-events-none -translate-y-1/2 translate-x-1/2" />
-            
+
             <div className="flex items-center gap-4 mb-6 relative z-10">
               <div className="w-14 h-14 rounded-full bg-[#FF8A00]/20 flex items-center justify-center shrink-0 border border-[#FF8A00]/30">
                 <Bell className="text-[#FF8A00]" size={28} />
@@ -917,22 +919,22 @@ export default function CodeyxDashboard() {
                 </p>
               </div>
             </div>
-            
+
             <div className="relative z-10 bg-white/5 border border-white/10 rounded-2xl p-6 mb-8 max-h-[50vh] overflow-y-auto custom-scrollbar">
               <p className="text-gray-300 text-sm md:text-base leading-relaxed whitespace-pre-wrap">
                 {selectedNotification.message}
               </p>
             </div>
-            
+
             <div className="flex justify-end relative z-10">
-              <button 
+              <button
                 onClick={async () => {
                   setSelectedNotification(null);
                   setAdminNotification(null); // Also remove from dashboard
                   try {
                     const token = await getToken();
-                    await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5005/api'}/notifications/read`, { method: "PUT", headers: { "Authorization": `Bearer ${token}` }});
-                  } catch(e) {}
+                    await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5005/api'}/notifications/read`, { method: "PUT", headers: { "Authorization": `Bearer ${token}` } });
+                  } catch (e) { }
                 }}
                 className="bg-[#FF8A00] hover:bg-orange-500 text-black font-black uppercase py-3 px-8 rounded-xl text-xs transition-all shadow-[0_4px_15px_rgba(255,138,0,0.3)]"
               >
@@ -946,13 +948,13 @@ export default function CodeyxDashboard() {
       {/* ⚠️ REJECTED COLLEGE CORRECTION MODAL */}
       {isCollegeRejected && (
         <div className="fixed inset-0 z-[99999] flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             className="bg-[#111216] border border-red-500/30 rounded-3xl p-6 md:p-8 shadow-2xl max-w-lg w-full relative overflow-hidden"
           >
             <div className="absolute top-0 right-0 w-64 h-64 bg-red-500/5 rounded-full blur-3xl pointer-events-none -translate-y-1/2 translate-x-1/2" />
-            
+
             {!showAddUniModal ? (
               <>
                 <div className="flex items-center gap-3.5 mb-5">
@@ -967,7 +969,7 @@ export default function CodeyxDashboard() {
 
                 <div className="bg-red-500/5 border border-red-500/10 rounded-2xl p-4 mb-6">
                   <p className="text-xs text-gray-300 leading-relaxed">
-                    Your request to add <strong className="text-red-400">"{rejectedCollegeName}"</strong> was rejected by the admin. 
+                    Your request to add <strong className="text-red-400">"{rejectedCollegeName}"</strong> was rejected by the admin.
                     Please search and select a verified college below, or submit another request with corrected details.
                   </p>
                 </div>
@@ -975,7 +977,7 @@ export default function CodeyxDashboard() {
                 <div className="space-y-4">
                   <div className="relative">
                     <label className="block text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-1.5 ml-1">Select Verified College</label>
-                    <input 
+                    <input
                       type="text"
                       placeholder="Type to search verified college..."
                       value={collegeInput}
@@ -1054,7 +1056,7 @@ export default function CodeyxDashboard() {
                 <div className="space-y-3.5">
                   <div>
                     <label className="block text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-1 ml-1">University Name *</label>
-                    <input 
+                    <input
                       type="text" required
                       placeholder="e.g. Stanford University"
                       value={reqUniName}
@@ -1065,7 +1067,7 @@ export default function CodeyxDashboard() {
                   <div className="grid grid-cols-2 gap-3">
                     <div>
                       <label className="block text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-1 ml-1">City</label>
-                      <input 
+                      <input
                         type="text"
                         placeholder="e.g. Stanford"
                         value={reqCity}
@@ -1075,7 +1077,7 @@ export default function CodeyxDashboard() {
                     </div>
                     <div>
                       <label className="block text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-1 ml-1">State</label>
-                      <input 
+                      <input
                         type="text"
                         placeholder="e.g. California"
                         value={reqState}
@@ -1086,7 +1088,7 @@ export default function CodeyxDashboard() {
                   </div>
                   <div>
                     <label className="block text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-1 ml-1">Country</label>
-                    <input 
+                    <input
                       type="text"
                       placeholder="e.g. United States"
                       value={reqCountry}
@@ -1097,14 +1099,14 @@ export default function CodeyxDashboard() {
                 </div>
 
                 <div className="flex gap-3 pt-4 border-t border-white/5">
-                  <button 
-                    type="button" 
+                  <button
+                    type="button"
                     onClick={() => setShowAddUniModal(false)}
                     className="flex-1 bg-white/5 hover:bg-white/10 text-white py-3 rounded-xl text-xs font-bold transition-all"
                   >
                     Back to Search
                   </button>
-                  <button 
+                  <button
                     type="submit"
                     disabled={isSubmittingRequest}
                     className="flex-1 bg-[#FF8A00] hover:bg-orange-500 disabled:opacity-50 text-black font-black uppercase py-3 rounded-xl text-xs transition-all shadow-[0_4px_15px_rgba(255,138,0,0.3)]"

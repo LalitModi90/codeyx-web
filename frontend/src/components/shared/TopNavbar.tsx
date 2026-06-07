@@ -816,6 +816,8 @@ export default function TopNavbar() {
               </p>
             </div>
             <button 
+              type="button"
+              aria-label="Close notification"
               onClick={(e) => { e.stopPropagation(); setPopupNotification(null); }}
               className="text-gray-500 hover:text-white absolute top-3 right-3"
             >

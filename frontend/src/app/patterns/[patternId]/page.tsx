@@ -1,7 +1,7 @@
 "use client";
 import { useState, useEffect, useRef, useMemo } from 'react';
 import { useUser } from '@clerk/nextjs';
-import { useQueryClient } from '@tanstack/react-query';
+import { useQueryClient, useQuery } from '@tanstack/react-query';
 import TopNavbar from '../../../components/shared/TopNavbar';
 import {
   ArrowLeft, Target, CheckCircle2,
@@ -119,8 +119,6 @@ export default function PatternDetailPage({ params }: { params: { patternId: str
   const globalSync = useProgressSyncStore();
   const toggleLockRef = useRef<Set<number>>(new Set());
 
-  const [patternData, setPatternData] = useState<any>(null);
-  const [isLoading, setIsLoading] = useState(true);
   const [difficultyFilter, setDifficultyFilter] = useState('All');
   const [platformFilter, setPlatformFilter] = useState('all');
   const [toggleLoading, setToggleLoading] = useState<number | null>(null);
@@ -128,23 +126,17 @@ export default function PatternDetailPage({ params }: { params: { patternId: str
 
   // ─── Fetch ──────────────────────────────────────────────────────────────────
 
-  const fetchPatternDetail = async () => {
-    setIsLoading(true);
-    try {
+  const { data: patternData, isLoading: queryLoading } = useQuery({
+    queryKey: ['patternDetail', patternId, isSignedIn],
+    queryFn: async () => {
       const response: any = await patternsService.getPatternDetail(patternId);
-      const data = response?.data || response;
-      setPatternData(data);
-    } catch (err) {
-      console.error('[PatternDetail] Fetch error:', err);
-    } finally {
-      setIsLoading(false);
-    }
-  };
+      return response?.data || response;
+    },
+    enabled: isLoaded && !!patternId,
+    staleTime: 5 * 60 * 1000,
+  });
 
-  useEffect(() => {
-    if (!isLoaded || !patternId) return;
-    fetchPatternDetail();
-  }, [patternId, isLoaded, isSignedIn]);
+  const isLoading = !isLoaded || queryLoading;
 
   // ─── Filtering ──────────────────────────────────────────────────────────────
 
@@ -188,7 +180,7 @@ export default function PatternDetailPage({ params }: { params: { patternId: str
     else globalSync.markUnsolved(problemId);
 
     // Optimistic update
-    setPatternData((prev: any) => {
+    queryClient.setQueryData(['patternDetail', patternId, isSignedIn], (prev: any) => {
       if (!prev) return prev;
       const newProblems = prev.problems.map((p: any) =>
         p.problemId === problemId ? { ...p, solved: newSolved } : p
@@ -215,7 +207,7 @@ export default function PatternDetailPage({ params }: { params: { patternId: str
       // Rollback
       if (newSolved) globalSync.markUnsolved(problemId);
       else globalSync.markSolved(problemId);
-      setPatternData((prev: any) => {
+      queryClient.setQueryData(['patternDetail', patternId, isSignedIn], (prev: any) => {
         if (!prev) return prev;
         const reverted = prev.problems.map((p: any) =>
           p.problemId === problemId ? { ...p, solved: prevSolved } : p
@@ -281,11 +273,15 @@ export default function PatternDetailPage({ params }: { params: { patternId: str
           {category && (
             <>
               <span className="text-gray-600">/</span>
-              <span className="text-gray-300">{category.title}</span>
+              <Link href="/patterns" className="text-gray-300 hover:text-white transition-colors">
+                {category.title}
+              </Link>
             </>
           )}
           <span className="text-gray-600">/</span>
-          <span className="text-[#FF8A00]">{pattern?.title}</span>
+          <Link href={`/patterns/${patternId}`} className="text-[#FF8A00] hover:text-orange-400 transition-colors">
+            {pattern?.title}
+          </Link>
         </div>
 
         {/* Pattern Hero */}

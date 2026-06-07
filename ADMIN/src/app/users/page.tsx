@@ -151,6 +151,7 @@ export default function UsersPage() {
         <div className="flex gap-3">
           {selectedUsers.length > 0 && (
             <button 
+              type="button"
               onClick={() => setShowBulkNotifyModal(true)}
               className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 py-2 rounded-md font-bold transition-colors flex items-center gap-2 shadow-lg shadow-primary/20"
             >
@@ -159,6 +160,7 @@ export default function UsersPage() {
             </button>
           )}
           <button 
+            type="button"
             onClick={fetchUsers}
             className="bg-primary/10 hover:bg-primary/20 text-primary px-4 py-2 rounded-md font-medium transition-colors flex items-center gap-2"
           >
@@ -189,6 +191,8 @@ export default function UsersPage() {
                 <th className="px-6 py-4">
                   <input 
                     type="checkbox" 
+                    title="Select all users"
+                    aria-label="Select all users"
                     checked={selectedUsers.length > 0 && selectedUsers.length === filteredUsers.length}
                     onChange={toggleSelectAll}
                     className="rounded border-border bg-background text-primary focus:ring-primary/50"
@@ -221,6 +225,8 @@ export default function UsersPage() {
                     <td className="px-6 py-4">
                       <input 
                         type="checkbox" 
+                        title={`Select user ${user.username || 'Anonymous'}`}
+                        aria-label={`Select user ${user.username || 'Anonymous'}`}
                         checked={selectedUsers.includes(user.userId)}
                         onChange={() => toggleSelectUser(user.userId)}
                         className="rounded border-border bg-background text-primary focus:ring-primary/50"
@@ -282,6 +288,7 @@ export default function UsersPage() {
                           <ExternalLink size={16} />
                         </a>
                         <button 
+                          type="button"
                           onClick={() => handleToggleStatus(user.userId, user.isBanned || false)}
                           className={`p-2 rounded-lg transition-colors ${
                             !user.isBanned 
@@ -307,6 +314,8 @@ export default function UsersPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/80 backdrop-blur-sm">
           <div className="bg-card border border-border rounded-xl p-6 max-w-md w-full shadow-2xl relative">
             <button 
+              type="button"
+              aria-label="Close modal"
               onClick={() => setShowBulkNotifyModal(false)}
               className="absolute top-4 right-4 text-muted-foreground hover:text-foreground"
             >
@@ -340,6 +349,8 @@ export default function UsersPage() {
               <div>
                 <label className="block text-xs font-bold text-muted-foreground uppercase mb-1">Type</label>
                 <select 
+                  title="Notification Type"
+                  aria-label="Notification Type"
                   value={notifyData.type}
                   onChange={(e) => setNotifyData({...notifyData, type: e.target.value})}
                   className="w-full bg-background border border-border rounded-lg px-3 py-2 text-sm focus:border-primary outline-none"
@@ -351,6 +362,7 @@ export default function UsersPage() {
                 </select>
               </div>
               <button 
+                type="button"
                 onClick={handleSendBulkNotification}
                 disabled={isSending}
                 className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-bold py-2.5 rounded-lg flex items-center justify-center gap-2 transition-all disabled:opacity-50"

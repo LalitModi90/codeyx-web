@@ -47,12 +47,15 @@ export default function DSASheetsPage() {
         </div>
         <div className="flex items-center gap-2">
           <button 
+            type="button"
+            title="Refresh Sheets"
+            aria-label="Refresh Sheets"
             onClick={fetchSheets}
             className="bg-primary/10 hover:bg-primary/20 text-primary px-4 py-2 rounded-md font-medium transition-colors flex items-center gap-2"
           >
             <RefreshCw size={18} className={isLoading ? "animate-spin" : ""} />
           </button>
-          <button className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 py-2 rounded-md font-medium transition-colors shadow-sm flex items-center gap-2">
+          <button type="button" className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 py-2 rounded-md font-medium transition-colors shadow-sm flex items-center gap-2">
             <Plus size={18} />
             <span>Create New Sheet</span>
           </button>
@@ -70,7 +73,7 @@ export default function DSASheetsPage() {
             onChange={(e) => setSearchTerm(e.target.value)}
           />
         </div>
-        <button className="px-4 py-2 bg-background border border-border rounded-lg text-sm font-medium hover:bg-muted transition-colors w-full sm:w-auto">
+        <button type="button" className="px-4 py-2 bg-background border border-border rounded-lg text-sm font-medium hover:bg-muted transition-colors w-full sm:w-auto">
           Manage Master Problems
         </button>
       </div>
@@ -130,10 +133,10 @@ export default function DSASheetsPage() {
                     </td>
                     <td className="px-6 py-4">
                       <div className="flex items-center justify-end gap-2">
-                        <button className="p-2 text-muted-foreground hover:text-primary hover:bg-primary/10 rounded-lg transition-colors" title="Edit Sheet">
+                        <button type="button" aria-label="Edit Sheet" className="p-2 text-muted-foreground hover:text-primary hover:bg-primary/10 rounded-lg transition-colors" title="Edit Sheet">
                           <Edit2 size={16} />
                         </button>
-                        <button className="p-2 text-muted-foreground hover:text-red-500 hover:bg-red-500/10 rounded-lg transition-colors" title="Delete Sheet">
+                        <button type="button" aria-label="Delete Sheet" className="p-2 text-muted-foreground hover:text-red-500 hover:bg-red-500/10 rounded-lg transition-colors" title="Delete Sheet">
                           <Trash2 size={16} />
                         </button>
                       </div>
