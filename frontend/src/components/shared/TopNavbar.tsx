@@ -27,7 +27,7 @@ const initialActiveSheets: any[] = [];
 
 export default function TopNavbar() {
   const { user, isLoaded } = useUser();
-  const { getToken } = useAuth();
+  const { getToken, isSignedIn } = useAuth();
   const { openUserProfile } = useClerk();
   const pathname = usePathname();
   const socket = useSocket();
