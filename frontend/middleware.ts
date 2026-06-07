@@ -38,7 +38,7 @@ export default clerkMiddleware(async (auth, req) => {
   response.headers.set('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
   response.headers.set('Cross-Origin-Resource-Policy', 'same-origin');
 
-  if (isProtectedRoute(req)) (await auth()).protect();
+  if (isProtectedRoute(req)) await auth.protect();
 
   return response;
 });
