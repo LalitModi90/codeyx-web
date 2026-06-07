@@ -2,10 +2,11 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { LineChart, LayoutDashboard, Flame, Target } from 'lucide-react';
-import { SignedOut } from '@clerk/react';
+import { useAuth } from '@clerk/nextjs';
 import Link from 'next/link';
 
 export default function AnalyticsDashboard() {
+  const { isSignedIn } = useAuth();
   const [topUser, setTopUser] = React.useState<any>(null);
 
   React.useEffect(() => {
@@ -87,7 +88,7 @@ export default function AnalyticsDashboard() {
           </div>
         </div>
 
-        <SignedOut>
+        {!isSignedIn && (
           <div className="mt-12 max-w-3xl mx-auto text-center flex flex-col items-center justify-center p-8 border border-orange-500/20 rounded-3xl bg-orange-500/5 relative overflow-hidden group">
             <div className="absolute inset-0 bg-gradient-to-r from-orange-500/0 via-orange-500/5 to-orange-500/0 group-hover:opacity-100 opacity-0 transition-opacity duration-700"></div>
             <h3 className="text-xl md:text-2xl font-bold text-[var(--text-main)] mb-3 relative z-10">Want to see your real-time global ranking?</h3>
@@ -98,7 +99,7 @@ export default function AnalyticsDashboard() {
               </button>
             </Link>
           </div>
-        </SignedOut>
+        )}
 
       </div>
     </section>

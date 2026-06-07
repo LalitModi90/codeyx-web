@@ -2,7 +2,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Briefcase } from 'lucide-react';
-import { SignedIn, SignedOut } from '@clerk/react';
+import { useAuth } from '@clerk/nextjs';
 import Link from 'next/link';
 
 const companies = [
@@ -13,6 +13,7 @@ const companies = [
 ];
 
 export default function CompanySheets() {
+  const { isSignedIn } = useAuth();
   return (
     <section id="company-kit" className="py-20 px-4 max-w-7xl mx-auto">
       <div className="mb-12">
@@ -38,10 +39,9 @@ export default function CompanySheets() {
             </div>
             <h3 className="font-bold text-lg mb-1">{comp.name}</h3>
             <p className="text-sm text-[var(--text-muted)] mb-4">{comp.desc}</p>
-            <SignedIn>
+            {isSignedIn ? (
               <div className="text-sm font-medium text-primary group-hover:underline mt-auto">Start Preparation →</div>
-            </SignedIn>
-            <SignedOut>
+            ) : (
               <div className="mt-4 pt-4 border-t border-[var(--border-color)]">
                 <Link href="/login">
                   <button className="w-full py-2 rounded-xl bg-orange-500/10 text-orange-500 hover:bg-orange-500 hover:text-white text-sm font-bold transition-all flex items-center justify-center gap-2 border border-orange-500/20">
@@ -49,7 +49,7 @@ export default function CompanySheets() {
                   </button>
                 </Link>
               </div>
-            </SignedOut>
+            )}
           </motion.div>
         ))}
       </div>

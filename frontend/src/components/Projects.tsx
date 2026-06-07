@@ -2,12 +2,13 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Github, ExternalLink, FolderGit2, ArrowRight } from 'lucide-react';
-import { SignedIn, SignedOut } from '@clerk/react';
+import { useAuth } from '@clerk/nextjs';
 import Link from 'next/link';
 
 import { projectService } from '@/services/project.service';
 
 export default function Projects() {
+  const { isSignedIn } = useAuth();
   const [projects, setProjects] = React.useState<any[]>([]);
   
   React.useEffect(() => {
@@ -47,21 +48,22 @@ export default function Projects() {
                 <FolderGit2 size={24} />
               </div>
               <div className="flex gap-2 items-center">
-                <SignedIn>
-                  <a href={proj.githubUrl || proj.github || '#'} target="_blank" rel="noreferrer" className="p-2 rounded-full hover:bg-[var(--border-color)] transition-colors text-[var(--text-muted)] hover:text-white" title="View Source">
-                    <Github size={20} />
-                  </a>
-                  <a href={proj.liveUrl || proj.link || '#'} target="_blank" rel="noreferrer" className="p-2 rounded-full hover:bg-[var(--border-color)] transition-colors text-[var(--text-muted)] hover:text-white" title="Live Demo">
-                    <ExternalLink size={20} />
-                  </a>
-                </SignedIn>
-                <SignedOut>
+                {isSignedIn ? (
+                  <>
+                    <a href={proj.githubUrl || proj.github || '#'} target="_blank" rel="noreferrer" className="p-2 rounded-full hover:bg-[var(--border-color)] transition-colors text-[var(--text-muted)] hover:text-white" title="View Source">
+                      <Github size={20} />
+                    </a>
+                    <a href={proj.liveUrl || proj.link || '#'} target="_blank" rel="noreferrer" className="p-2 rounded-full hover:bg-[var(--border-color)] transition-colors text-[var(--text-muted)] hover:text-white" title="Live Demo">
+                      <ExternalLink size={20} />
+                    </a>
+                  </>
+                ) : (
                   <Link href="/login">
                     <button className="text-xs font-bold text-orange-500 hover:bg-orange-500/10 px-3 py-1.5 rounded-lg border border-orange-500/30 transition-colors">
                       Login to Access
                     </button>
                   </Link>
-                </SignedOut>
+                )}
               </div>
             </div>
 

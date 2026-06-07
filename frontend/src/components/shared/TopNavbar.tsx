@@ -3,7 +3,6 @@ import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useUser, useClerk, SignInButton, UserButton, useAuth } from '@clerk/nextjs';
-import { SignedIn, SignedOut } from '@clerk/react';
 import { Search, Sun, Moon, Bell, ChevronDown, Briefcase, RefreshCw, Activity, ExternalLink, LogOut, User, Settings, Lock, Flame, Code2, Trophy, Clock, CalendarDays, Menu, X, Globe } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { usePathname } from 'next/navigation';
@@ -592,7 +591,7 @@ export default function TopNavbar() {
               <button onClick={toggleTheme} aria-label="Toggle Theme" title="Toggle Theme" className={`p-2 rounded-xl border ${border} text-gray-500 dark:text-[#A1A1AA] hover:text-black dark:text-white hover:bg-black/5 dark:bg-white/5 transition-all`}>
                 {isDarkMode ? <Sun size={15} /> : <Moon size={15} />}
               </button>
-              <SignedIn>
+              {isSignedIn && (
                 <div className="relative" ref={notifRef}>
                   <button 
                     onClick={() => setShowNotifications(!showNotifications)}
@@ -607,8 +606,6 @@ export default function TopNavbar() {
                       </span>
                     )}
                   </button>
-
-                  {/* Notifications Dropdown */}
                   <AnimatePresence>
                     {showNotifications && (
                       <motion.div 
@@ -622,26 +619,14 @@ export default function TopNavbar() {
                           <h3 className="text-sm font-black text-white">Notifications</h3>
                           {notifications.length > 0 && (
                             <div className="flex items-center gap-3">
-                              <button 
-                                onClick={markAllAsRead}
-                                className="text-[10px] text-[#FF8A00] hover:text-[#FF8A00]/80 font-bold transition-colors"
-                              >
-                                Mark all as read
-                              </button>
-                              <button 
-                                onClick={clearAllNotifications}
-                                className="text-[10px] text-gray-400 hover:text-white font-bold transition-colors"
-                              >
-                                Clear all
-                              </button>
+                              <button onClick={markAllAsRead} className="text-[10px] text-[#FF8A00] hover:text-[#FF8A00]/80 font-bold transition-colors">Mark all as read</button>
+                              <button onClick={clearAllNotifications} className="text-[10px] text-gray-400 hover:text-white font-bold transition-colors">Clear all</button>
                             </div>
                           )}
                         </div>
                         <div className="max-h-[350px] overflow-y-auto custom-scrollbar">
                           {notifications.length === 0 ? (
-                            <div className="p-8 text-center text-gray-500 text-xs font-medium">
-                              No new notifications
-                            </div>
+                            <div className="p-8 text-center text-gray-500 text-xs font-medium">No new notifications</div>
                           ) : notifications.map((n) => (
                             <div key={n.id} className={`p-4 border-b border-white/5 hover:bg-white/[0.02] transition-colors cursor-pointer flex gap-3 ${!n.read ? 'bg-white/[0.03]' : ''}`}>
                               <div className="shrink-0 mt-0.5">
@@ -665,10 +650,10 @@ export default function TopNavbar() {
                     )}
                   </AnimatePresence>
                 </div>
-              </SignedIn>
+              )}
             </div>
 
-            <SignedIn>
+            {isSignedIn ? (
               <div className="relative flex items-center">
                 <UserButton 
                   afterSignOutUrl="/"
@@ -679,9 +664,7 @@ export default function TopNavbar() {
                   }}
                 />
               </div>
-            </SignedIn>
-
-            <SignedOut>
+            ) : (
               <div className="flex items-center gap-3">
                 <Link href="/login">
                   <button className="px-4 py-2 text-xs font-bold text-gray-500 hover:text-black dark:text-gray-300 dark:hover:text-white transition-colors cursor-pointer">
@@ -694,7 +677,8 @@ export default function TopNavbar() {
                   </button>
                 </Link>
               </div>
-            </SignedOut>
+            )}
+
 
             {/* Mobile Menu Toggle Button */}
             <div className="xl:hidden flex items-center">
