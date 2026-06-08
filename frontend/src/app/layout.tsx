@@ -10,10 +10,11 @@ import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import Script from "next/script";
 import StickyBottomAd from "../components/shared/StickyBottomAd";
-import { headers } from "next/headers";
+import CookieConsent from "../components/CookieConsent";
+import { headers, cookies } from "next/headers";
+import NextTopLoader from "nextjs-toploader";
 
 const inter = Inter({ subsets: ["latin"] });
-
 
 export const metadata: Metadata = {
   title: "Codeyx - Modern Coding Platform & Developer Tracker",
@@ -22,9 +23,7 @@ export const metadata: Metadata = {
   authors: [{ name: "Codeyx Team", url: "https://codeyx-web.vercel.app" }],
   creator: "Codeyx Corporation",
   metadataBase: new URL("https://codeyx-web.vercel.app"),
-  alternates: {
-    canonical: "/",
-  },
+  alternates: { canonical: "/" },
   openGraph: {
     title: "Codeyx - Modern Coding Platform & Developer Tracker",
     description: "Learn, practice, and showcase your coding skills. Access high-quality programming contests, curated coding sheets, DSA problems, and sync all your platforms in a premium developer portfolio.",
@@ -32,50 +31,43 @@ export const metadata: Metadata = {
     siteName: "Codeyx",
     locale: "en_US",
     type: "website",
-    images: [
-      {
-        url: "/assets/logo-dark-them.png",
-        width: 800,
-        height: 600,
-        alt: "Codeyx Developer Analytics Platform",
-      },
-    ],
+    images: [{ url: "/assets/logo-dark-them.png", width: 800, height: 600, alt: "Codeyx Developer Analytics Platform" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Codeyx - Modern Coding Platform & Developer Tracker",
-    description: "Learn, practice, and showcase your coding skills. Access high-quality programming contests, curated coding sheets, DSA problems, and sync all your platforms in a premium developer portfolio.",
+    description: "Learn, practice, and showcase your coding skills.",
     creator: "@codeyx",
     images: ["/assets/logo-dark-them.png"],
   },
-  icons: {
-    icon: "/favicon.svg",
-  },
-  other: {
-    "google-adsense-account": "ca-pub-2934790485812892",
-  },
+  icons: { icon: "/favicon.svg" },
+  other: { "google-adsense-account": "ca-pub-2934790485812892" },
 };
-
-import NextTopLoader from 'nextjs-toploader';
 
 export default async function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   const headerList = await headers();
   const nonce = headerList.get("x-nonce") || undefined;
+
+  // Check if user has already accepted cookies (stored as a cookie so it's server-readable)
+  const cookieStore = await cookies();
+  const consentCookie = cookieStore.get("codeyx_cookie_consent")?.value;
+  const adsenseConsented = consentCookie === "accepted";
 
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <Script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2934790485812892"
-          crossOrigin="anonymous"
-          strategy="lazyOnload"
-          nonce={nonce}
-        />
+        {/* Only inject AdSense script after explicit user consent — satisfies ePrivacy/GDPR */}
+        {adsenseConsented && (
+          <Script
+            async
+            src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2934790485812892"
+            crossOrigin="anonymous"
+            strategy="lazyOnload"
+            nonce={nonce}
+          />
+        )}
       </head>
       <body className={inter.className}>
         <NextTopLoader
@@ -94,11 +86,11 @@ export default async function RootLayout({
           appearance={{
             layout: {
               logoImageUrl: "/assets/logo-dark-them.png",
-              logoPlacement: "inside"
+              logoPlacement: "inside",
             },
             elements: {
               logoImage: "h-10 w-auto object-contain",
-            }
+            },
           }}
         >
           <ThemeProvider>
@@ -107,6 +99,8 @@ export default async function RootLayout({
                 {children}
                 <FeedbackButton />
                 <StickyBottomAd />
+                {/* Cookie consent banner — shown to first-time visitors */}
+                <CookieConsent />
                 <Analytics />
                 <SpeedInsights />
               </OnboardingProvider>

@@ -217,10 +217,14 @@ export function OnboardingProvider({ children }: { children: React.ReactNode }) 
         localStorage.setItem('coderyx_profile', savedProfile);
       }
     } else {
-      // User is signed out: Completely clear legacy/generic localStorage keys
+      // User is signed out: Completely clear all Codeyx-related keys (including lists, settings, and tokens)
       try {
-        localStorage.removeItem('codeyx_username');
-        localStorage.removeItem('coderyx_profile');
+        for (let i = localStorage.length - 1; i >= 0; i--) {
+          const key = localStorage.key(i);
+          if (key && (key.startsWith('coderyx_') || key.startsWith('codeyx_') || key === 'token')) {
+            localStorage.removeItem(key);
+          }
+        }
       } catch (e) {}
     }
   }, [user?.id, isClerkLoaded]);

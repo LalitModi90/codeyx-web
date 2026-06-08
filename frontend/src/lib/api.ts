@@ -9,23 +9,19 @@ export const api = axios.create({
   },
 });
 
-// Request Interceptor: Attach tokens if needed
+// Request Interceptor: Attach Clerk session token if available
 api.interceptors.request.use(
   async (config) => {
     let token = null;
 
-    // Try to get Clerk token if available in the browser
+    // Only source tokens from Clerk's secure in-memory session — never localStorage.
+    // Reading tokens from localStorage exposes them to XSS-based token theft.
     if (typeof window !== 'undefined' && (window as any).Clerk?.session) {
       try {
         token = await (window as any).Clerk.session.getToken();
       } catch (err) {
         console.error('Error fetching Clerk token', err);
       }
-    }
-
-    // Fallback to local storage
-    if (!token && typeof window !== 'undefined') {
-      token = localStorage.getItem('token');
     }
 
     if (token && config.headers) {

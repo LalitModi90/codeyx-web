@@ -16,7 +16,7 @@ export const useAuthStore = create<AuthState>((set) => ({
   setUser: (user) => set({ user, isAuthenticated: !!user, isLoading: false }),
   
   logout: () => {
-    localStorage.removeItem('token');
+    // Token is managed exclusively by Clerk's in-memory session — no localStorage cleanup needed.
     set({ user: null, isAuthenticated: false, isLoading: false });
   },
 }));

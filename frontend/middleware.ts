@@ -14,8 +14,8 @@ export default clerkMiddleware(async (auth, req) => {
     style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
     img-src 'self' data: blob: https://img.clerk.com https://res.cloudinary.com https://avatars.githubusercontent.com https://images.unsplash.com https://pagead2.googlesyndication.com https://adservice.google.com;
     font-src 'self' https://fonts.gstatic.com;
-    connect-src 'self' https://*.clerk.accounts.dev https://clerk.codeyx.com https://api.codeyx.com http://localhost:5005 ws://localhost:5005 wss://api.codeyx.com https://codeyx-web.onrender.com wss://codeyx-web.onrender.com https://pagead2.googlesyndication.com https://*.google.com https://vitals.vercel-insights.com;
-    frame-src 'self' https://*.clerk.accounts.dev https://clerk.codeyx.com https://googleads.g.doubleclick.net https://*.google.com https://*.googlesyndication.com;
+    connect-src 'self' https://*.clerk.accounts.dev https://clerk.codeyx.com https://api.codeyx.com http://localhost:5005 ws://localhost:5005 wss://api.codeyx.com https://codeyx-web.onrender.com wss://codeyx-web.onrender.com https://pagead2.googlesyndication.com https://adservice.google.com https://vitals.vercel-insights.com;
+    frame-src 'self' https://*.clerk.accounts.dev https://clerk.codeyx.com https://googleads.g.doubleclick.net https://tpc.googlesyndication.com;
     object-src 'none';
     base-uri 'self';
     form-action 'self';

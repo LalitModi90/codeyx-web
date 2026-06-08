@@ -222,6 +222,11 @@ app.get('/api/settings', async (req, res) => {
   }
 });
 
+// Trigger nodemon restart 18
+
+// Apply Clerk middleware globally for all subsequent routes (except webhooks which are handled above)
+app.use(withClerkAuth);
+
 // [ADMIN ONLY] Sync user usernames from Profile → User collection
 app.get('/api/sync-user-usernames', protectRoute, requireAdmin, async (req, res) => {
   try {
@@ -272,12 +277,6 @@ app.get('/api/diag-uni', protectRoute, requireAdmin, async (req, res) => {
   }
 });
 
-
-// Trigger nodemon restart 18
-
-// Apply Clerk middleware globally for all subsequent routes (except webhooks which are handled above)
-app.use(withClerkAuth);
-
 // Define API Routes here
 app.use('/api/platforms', platformRoutes);
 app.use('/api/profile', profileRoutes);
@@ -299,7 +298,11 @@ app.use('/api/feedback', feedbackRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/notifications', notificationRoutes);
 app.use('/api/resume', resumeRoutes);
-app.use('/api', swaggerRoutes);
+
+// Conditionally expose Swagger documentation (security hardening)
+if (process.env.NODE_ENV !== 'production' || process.env.ENABLE_SWAGGER === 'true') {
+  app.use('/api', swaggerRoutes);
+}
 
 // Centralized Error Handling Middleware
 app.use(errorHandler);

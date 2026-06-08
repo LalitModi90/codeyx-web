@@ -11,6 +11,20 @@ import { uploadBase64ToCloudinary } from '../utils/cloudinary';
 import sanitizeHtml from 'sanitize-html';
 
 /**
+ * URL Sanitization to prevent javascript:, data:, and vbscript: XSS payloads
+ * while allowing standard domains (even without http/https/www) and relative paths.
+ */
+const sanitizeProjectUrl = (url: any): string => {
+  if (typeof url !== 'string') return '';
+  const trimmed = url.trim();
+  // Neutralize dangerous schemes that could execute client-side scripts
+  if (/^(javascript|data|vbscript):/i.test(trimmed)) {
+    return '';
+  }
+  return trimmed;
+};
+
+/**
  * Automatically import and sync repositories as projects for a user.
  * This runs after a successful GitHub platform synchronization.
  */
@@ -52,7 +66,7 @@ export const syncGithubReposAsProjects = async (userId: string, username: string
         existing.deploymentProvider = repo.deploymentProvider || 'Source Only';
         existing.deploymentStatus = repo.hasDeployment ? 'Active' : '';
         if (!existing.liveUrl || existing.liveUrl === '') {
-          existing.liveUrl = repo.homepage || '';
+          existing.liveUrl = sanitizeProjectUrl(repo.homepage);
         }
         await existing.save();
       } else {
@@ -64,7 +78,7 @@ export const syncGithubReposAsProjects = async (userId: string, username: string
           isRepo: true,
           description: repo.description || `Public GitHub repository for ${repo.name}`,
           githubUrl: `https://github.com/${username}/${repo.name}`,
-          liveUrl: repo.homepage || '',
+          liveUrl: sanitizeProjectUrl(repo.homepage),
           techStack,
           stars: repo.stars || 0,
           forks: repo.forks || 0,
@@ -124,8 +138,8 @@ export const createProject = async (req: Request, res: Response) => {
       userId,
       title,
       description: description || '',
-      githubUrl: githubUrl || '',
-      liveUrl: liveUrl || '',
+      githubUrl: sanitizeProjectUrl(githubUrl),
+      liveUrl: sanitizeProjectUrl(liveUrl),
       techStack: Array.isArray(techStack) ? techStack : (techStack ? techStack.split(',').map((s: string) => s.trim()) : []),
       screenshotUrl: uploadedScreenshotUrl,
       galleryUrls: uploadedGalleryUrls,
@@ -226,6 +240,8 @@ export const updateProject = async (req: Request, res: Response) => {
       if (req.body[field] !== undefined) {
         if (field === 'techStack' && typeof req.body[field] === 'string') {
           project.techStack = req.body[field].split(',').map((s: string) => s.trim());
+        } else if (field === 'githubUrl' || field === 'liveUrl') {
+          (project as any)[field] = sanitizeProjectUrl(req.body[field]);
         } else {
           (project as any)[field] = req.body[field];
         }
@@ -529,7 +545,7 @@ export const addProjectRating = async (req: Request, res: Response) => {
     const finalAvatar = raterUser?.avatarUrl || '';
 
     // Prevent Stored XSS
-    const sanitizedComment = comment ? sanitizeHtml(comment, { allowedTags: [], allowedAttributes: {} }) : '';
+    const sanitizedComment = typeof comment === 'string' ? sanitizeHtml(comment, { allowedTags: [], allowedAttributes: {} }) : '';
 
     if (!rating || rating < 1 || rating > 5) {
       return res.status(400).json({ success: false, message: 'Rating must be between 1 and 5' });
