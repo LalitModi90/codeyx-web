@@ -702,7 +702,7 @@ export default function CodeyxDashboard() {
                     <ActivityHeatmap 
                       activityData={Object.entries(heatmapMap).map(([date, count]) => ({ date, count }))}
                       theme="dark"
-                      availablePlatforms={rawPlatformStats.map(p => ({ 
+                      availablePlatforms={rawPlatformStats.map((p: any) => ({ 
                         id: p.platform, 
                         name: p.platform.charAt(0).toUpperCase() + p.platform.slice(1) 
                       }))}
