@@ -960,7 +960,7 @@ export default function PublicProfilePage() {
       if (selectedHeatmapPlatform !== 'all' && platformId !== selectedHeatmapPlatform) return;
       
       const stats = pData.stats || {};
-      const hm = stats.heatmap || stats.metadata?.heatmap || [];
+      const hm = stats.heatmap || stats.metadata?.heatmap || stats.metadata?.extra?.heatmap || [];
       if (Array.isArray(hm)) {
         hm.forEach((h: any) => {
           const d = h.date;

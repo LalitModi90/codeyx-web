@@ -23,6 +23,7 @@ export default function CodeyxDashboard() {
   const [theme, setTheme] = useState('dark');
   const [comingSoonTitle, setComingSoonTitle] = useState('');
   const [showMockModal, setShowMockModal] = useState(false);
+  const [selectedHeatmapPlatform, setSelectedHeatmapPlatform] = useState('all');
   const { user, isLoaded } = useUser();
   const { getToken } = useAuth();
   const queryClient = useQueryClient();
@@ -236,6 +237,16 @@ export default function CodeyxDashboard() {
     }
   }, [isLoaded, user, getToken]);
 
+  // Fetch ALL Platform Stats for Unified Heatmap
+  const { data: allPlatformsRes, isLoading: allPlatformsLoading } = useQuery({
+    queryKey: ['allPlatformStats', userId],
+    queryFn: async () => {
+      const token = await getToken();
+      return platformService.getAllPlatformStats(userId, token);
+    },
+    enabled: !!userId,
+  });
+
   // Fetch REAL LeetCode Stats
   const { data: leetcodeRes, isLoading: lcLoading } = useQuery({
     queryKey: ['platformStats', 'leetcode', userId],
@@ -321,29 +332,52 @@ export default function CodeyxDashboard() {
   const ccRating = ccData?.rating || 0;
   const ccStars = ccData?.stats?.stars || 0;
 
-  // Compute streak from LC calendar
-  const calObj: Record<string, number> = (() => { try { return JSON.parse(lcCalendar); } catch { return {}; } })();
+  // Unified Heatmap Calculation
+  const rawPlatformStats = Array.isArray(allPlatformsRes) ? allPlatformsRes : (Array.isArray(allPlatformsRes?.data) ? allPlatformsRes.data : (allPlatformsRes?.data?.data || []));
+  const heatmapMap: Record<string, number> = {};
+  
+  rawPlatformStats.forEach((pData: any) => {
+    const platformId = pData.platform;
+    if (selectedHeatmapPlatform !== 'all' && platformId !== selectedHeatmapPlatform) return;
+    
+    const stats = pData.stats || {};
+    const hm = stats.heatmap || stats.metadata?.heatmap || stats.metadata?.extra?.heatmap || [];
+    if (Array.isArray(hm)) {
+      hm.forEach((h: any) => {
+        const d = h.date;
+        if (d) {
+          heatmapMap[d] = (heatmapMap[d] || 0) + (h.count || 1);
+        }
+      });
+    }
+  });
 
-  // Merge exact daily tasks completion into the heatmap real-time
-  const mergedCalendarObj = { ...calObj };
+  // Merge exact daily tasks completion into the heatmap real-time (Only if 'all' or 'codeyx' is selected)
   const completedTasksCount = checklist.filter(t => t.done).length;
-  if (completedTasksCount > 0) {
+  if (completedTasksCount > 0 && (selectedHeatmapPlatform === 'all' || selectedHeatmapPlatform === 'codeyx')) {
     const d = new Date();
-    // LeetCode calendar uses UTC midnight timestamps
-    const midnightUTC = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) / 1000;
-    mergedCalendarObj[midnightUTC.toString()] = (mergedCalendarObj[midnightUTC.toString()] || 0) + completedTasksCount;
+    const isoDateStr = new Date(d.getTime() - (d.getTimezoneOffset() * 60000)).toISOString().split('T')[0];
+    heatmapMap[isoDateStr] = (heatmapMap[isoDateStr] || 0) + completedTasksCount;
   }
-  const mergedCalendarStr = JSON.stringify(mergedCalendarObj);
 
-  const sortedDays = Object.keys(mergedCalendarObj).map(Number).sort((a, b) => b - a);
+  const sortedDaysStr = Object.keys(heatmapMap).sort((a, b) => new Date(b).getTime() - new Date(a).getTime());
   let streak = 0;
-  const today = Math.floor(Date.now() / 86400000);
-  for (let i = 0; i < sortedDays.length; i++) {
-    const dayDiff = today - Math.floor(sortedDays[i] / 86400);
-    if (dayDiff === i || dayDiff === i + 1) streak++;
-    else break;
+  const todayStr = new Date(new Date().getTime() - (new Date().getTimezoneOffset() * 60000)).toISOString().split('T')[0];
+  const yesterdayStr = new Date(new Date().getTime() - (new Date().getTimezoneOffset() * 60000) - 86400000).toISOString().split('T')[0];
+  
+  for (let i = 0; i < sortedDaysStr.length; i++) {
+    const dStr = sortedDaysStr[i];
+    if (i === 0 && dStr !== todayStr && dStr !== yesterdayStr) break;
+    
+    if (i > 0) {
+      const prev = new Date(sortedDaysStr[i-1]);
+      const curr = new Date(dStr);
+      const diff = Math.floor((prev.getTime() - curr.getTime()) / 86400000);
+      if (diff !== 1) break;
+    }
+    streak++;
   }
-  const totalActiveDays = Object.values(mergedCalendarObj).filter(v => v > 0).length;
+  const totalActiveDays = Object.values(heatmapMap).filter(v => v > 0).length;
 
   // Skill score: weighted avg of available ratings, fallback to problems solved
   let skillScore = 0;
@@ -665,18 +699,27 @@ export default function CodeyxDashboard() {
                   </div>
                   {/* Reuse existing component, wrap to fit styling if needed */}
                   <div className="mt-4 opacity-90 hover:opacity-100 transition-opacity">
-                    <ActivityHeatmap submissionCalendar={mergedCalendarStr} theme="dark" />
+                    <ActivityHeatmap 
+                      activityData={Object.entries(heatmapMap).map(([date, count]) => ({ date, count }))}
+                      theme="dark"
+                      availablePlatforms={rawPlatformStats.map(p => ({ 
+                        id: p.platform, 
+                        name: p.platform.charAt(0).toUpperCase() + p.platform.slice(1) 
+                      }))}
+                      selectedPlatformId={selectedHeatmapPlatform}
+                      onPlatformChange={setSelectedHeatmapPlatform}
+                    />
                   </div>
                 </div>
 
                 <div className="flex md:flex-col gap-6 md:w-32 shrink-0">
                   <div>
                     <p className="text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-1">Longest Streak</p>
-                    <p className="text-xl font-black text-[#FF8A00]">{lcLoading ? '—' : streak} <span className="text-[10px] font-bold">days</span></p>
+                    <p className="text-xl font-black text-[#FF8A00]">{allPlatformsLoading ? '—' : streak} <span className="text-[10px] font-bold">days</span></p>
                   </div>
                   <div>
                     <p className="text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-1">Total Active Days</p>
-                    <p className="text-xl font-black text-[#FF8A00]">{lcLoading ? '—' : totalActiveDays} <span className="text-[10px] font-bold">days</span></p>
+                    <p className="text-xl font-black text-[#FF8A00]">{allPlatformsLoading ? '—' : totalActiveDays} <span className="text-[10px] font-bold">days</span></p>
                   </div>
                 </div>
               </div>
