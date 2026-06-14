@@ -160,18 +160,20 @@ app.use(cors({
     allowedOrigins.push('https://codeyx-web-admin.vercel.app');
     allowedOrigins.push('https://codeyx-web.vercel.app');
 
-    const isLocal = origin.startsWith('http://localhost') || origin.startsWith('http://127.0.0.1');
+    // Whitelist-first: only allow localhost when NODE_ENV is explicitly 'development'.
+    // Previously: `!== 'production'` meant any unset/unknown NODE_ENV also allowed localhost.
+    const isLocalDev =
+      process.env.NODE_ENV === 'development' &&
+      (origin.startsWith('http://localhost') || origin.startsWith('http://127.0.0.1'));
 
-    if (
-      (isLocal && process.env.NODE_ENV !== 'production') ||
-      allowedOrigins.includes(origin)
-    ) {
+    if (isLocalDev || allowedOrigins.includes(origin)) {
       return callback(null, true);
     }
     return callback(new Error('Not allowed by CORS'));
   },
   credentials: true,
 }));
+
 
 // Basic Route (Health Check)
 app.get('/', (req, res) => {

@@ -6,7 +6,8 @@ import { feedbackLimiter } from '../middlewares/rateLimiter.middleware';
 
 const router = express.Router();
 
-router.post('/', feedbackLimiter, submitFeedback);
+router.post('/', protectRoute, feedbackLimiter, submitFeedback);
+
 router.get('/', protectRoute, requireAdmin, getFeedbacks);
 router.patch('/:id/status', protectRoute, requireAdmin, updateFeedbackStatus);
 

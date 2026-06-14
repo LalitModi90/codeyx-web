@@ -2,9 +2,7 @@ import { Router } from 'express';
 import { triggerPlatformSync, getPlatformStats, getAllPlatformStats, getPublicPlatformStats, disconnectPlatform } from '../controllers/platform.controller';
 import { protectRoute } from '../middlewares/clerk.middleware';
 import { requireAdmin } from '../middlewares/admin.middleware';
-import fs from 'fs';
-import path from 'path';
-import mongoose from 'mongoose';
+import { publicStatsLimiter } from '../middlewares/rateLimiter.middleware';
 
 const router = Router();
 
@@ -13,7 +11,8 @@ router.get('/health', (req, res) => res.json({ status: 'Platform Service Active'
 
 // Live HackerRank API test (Diagnostic - Admin Only)
 router.get('/test-hr', protectRoute, requireAdmin, async (req, res) => {
-  const username = (req.query.username as string) || 'lalitmodi7878065';
+  const username = (req.query.username as string) || '';
+  if (!username) return res.status(400).json({ success: false, message: 'username query param is required' });
   const url = `https://www.hackerrank.com/rest/contests/master/hackers/${username}/profile`;
   const badgesUrl = `https://www.hackerrank.com/rest/hackers/${username}/badges`;
 
@@ -36,32 +35,17 @@ router.get('/test-hr', protectRoute, requireAdmin, async (req, res) => {
       badges: badgesRes.data
     };
 
-    // Write to a local file in the workspace
-    fs.writeFileSync(
-      path.join('f:', 'Codeyx', 'test_hr_output.json'),
-      JSON.stringify(payload, null, 2),
-      'utf-8'
-    );
-
     return res.json(payload);
   } catch (err: any) {
-    const errPayload = {
-      success: false,
-      message: err.message,
-      stack: err.stack
-    };
-    fs.writeFileSync(
-      path.join('f:', 'Codeyx', 'test_hr_output.json'),
-      JSON.stringify(errPayload, null, 2),
-      'utf-8'
-    );
-    return res.status(500).json(errPayload);
+    console.error('[test-hr] Diagnostic error:', err.message);
+    return res.status(500).json({ success: false, message: 'Diagnostic request failed' });
   }
 });
 
 // Diagnostic route for CodeChef scraping (Admin Only)
 router.get('/test-chef', protectRoute, requireAdmin, async (req, res) => {
-  const username = (req.query.username as string) || 'lalitmodi7878';
+  const username = (req.query.username as string) || '';
+  if (!username) return res.status(400).json({ success: false, message: 'username query param is required' });
   const url = `https://www.codechef.com/users/${username}`;
   
   try {
@@ -86,8 +70,6 @@ router.get('/test-chef', protectRoute, requireAdmin, async (req, res) => {
       }
     }
 
-    // Write full html for manual inspection if needed
-    fs.writeFileSync(path.join('f:', 'Codeyx', 'test_chef_source.html'), html, 'utf-8');
 
     return res.json({
       success: true,
@@ -106,7 +88,8 @@ router.get('/stats', protectRoute, getPlatformStats);
 router.get('/all', protectRoute, getAllPlatformStats);
 
 // Public: Fetch platform stats for any user (used by profile view pages)
-router.get('/public', getPublicPlatformStats);
+// Rate-limited to prevent mass scraping of user stats
+router.get('/public', publicStatsLimiter, getPublicPlatformStats);
 
 // Sync Route (POST)
 router.post('/sync', protectRoute, triggerPlatformSync); 

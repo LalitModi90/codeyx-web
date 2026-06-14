@@ -2,12 +2,14 @@
 import React, { useState } from 'react';
 import { MessageSquare, X, Send, CheckCircle2, Loader2 } from 'lucide-react';
 import { usePathname } from 'next/navigation';
+import { useAuth } from '@clerk/nextjs';
 
 export default function FeedbackButton() {
   const [isOpen, setIsOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const pathname = usePathname();
+  const { getToken } = useAuth();
 
   // Hide on landing page
   if (pathname === '/') return null;
@@ -23,8 +25,14 @@ export default function FeedbackButton() {
     };
 
     try {
-      // Assuming frontend and backend are on same localhost or mapped correctly
-      const token = localStorage.getItem('__clerk_db_jwt') || ''; // Just fallback if not authenticated
+      // Source token from Clerk's secure in-memory session — never localStorage.
+      // Reading tokens from localStorage exposes them to XSS-based token theft.
+      let token: string | null = null;
+      try {
+        token = await getToken();
+      } catch {
+        // User may not be signed in — proceed without auth token (feedback is optional auth)
+      }
       const headers: HeadersInit = {
         'Content-Type': 'application/json'
       };

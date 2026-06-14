@@ -39,3 +39,12 @@ export const feedbackLimiter = rateLimit({
   legacyHeaders: false,
   message: { success: false, message: 'Too many feedback submissions. Please try again later.' }
 });
+
+export const publicStatsLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutes window
+  max: 60, // max 60 requests per 15 minutes per IP — generous for profile views, blocks scrapers
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { success: false, message: 'Too many requests. Please try again later.' }
+});
+
