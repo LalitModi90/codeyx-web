@@ -8,9 +8,10 @@ const run = async () => {
   console.log('EMAIL_PASS:', process.env.EMAIL_PASS ? '********' : 'NOT SET');
 
   const result = await sendUniversityRejectionEmail(
-    'lalitmodi7878065@gmail.com',
-    'Lalit Modi Test',
-    'dhopl pur test'
+    process.env.TEST_EMAIL || 'test@example.com',
+    'Test User',
+    'Test University'
+
   );
 
   if (result) {

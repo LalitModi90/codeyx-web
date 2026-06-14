@@ -29,8 +29,22 @@ dist/
 *.tsbuildinfo
 next-env.d.ts
 
+# Logs and Debug
+*.log
+error_log.txt
+debug_*.json
+debug_*.txt
+stats_*.json
+scratch_test.js
+diagnose_*.js
 
-.next/
-.env
-.env.local
-.env.*
+# Debug artifact directories
+artifacts/debug_*.json
+artifacts/stats_*.json
+
+# Scratch / local-only scripts (not for public repo)
+backend/src/scratch/
+backend/scratch/
+
+# Extension build artifacts
+extension.crx
