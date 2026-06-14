@@ -16,6 +16,7 @@ export interface IProfile extends Document {
   email: string;
   bannerUrl: string;
   skills: string[];
+  isOnboarded: boolean;
   socialLinks: {
     linkedin?: string;
     twitter?: string;
@@ -54,6 +55,7 @@ const profileSchema = new Schema<IProfile>(
     email: { type: String, default: '' },
     bannerUrl: { type: String, default: '' },
     skills: { type: [String], default: [] },
+    isOnboarded: { type: Boolean, default: false },
     socialLinks: {
       linkedin: { type: String, default: '' },
       twitter: { type: String, default: '' },

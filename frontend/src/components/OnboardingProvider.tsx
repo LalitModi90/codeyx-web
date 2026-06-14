@@ -145,7 +145,7 @@ export function OnboardingProvider({ children }: { children: React.ReactNode }) 
         
         // If the database has a profile and the user has filled details, verify them
         if (dbProfile && Object.keys(dbProfile).length > 0 && dbProfile.userId) {
-          const isComplete = !!(
+          const isLegacyComplete = !!(
             dbProfile.degree || 
             dbProfile.branch || 
             dbProfile.college || 
@@ -153,6 +153,7 @@ export function OnboardingProvider({ children }: { children: React.ReactNode }) 
             dbProfile.location || 
             (dbProfile.skills && dbProfile.skills.length > 0)
           );
+          const isComplete = dbProfile.isOnboarded === true || isLegacyComplete;
           
           const hasUsername = !!(dbProfile.username && dbProfile.username.trim().length > 0);
           
@@ -166,6 +167,13 @@ export function OnboardingProvider({ children }: { children: React.ReactNode }) 
               isOnboarded: true,
               step1Complete: true
             });
+
+            // Auto-migrate legacy onboarded users in DB to have isOnboarded: true
+            if (dbProfile.isOnboarded !== true) {
+              profileService.updateProfile({ isOnboarded: true }).catch(err => {
+                console.error('Failed to migrate legacy profile to isOnboarded: true', err.response?.data || err.message || err);
+              });
+            }
           } else {
             // Brand-new user with incomplete details: force onboarding
             updateProfile({
@@ -279,12 +287,18 @@ export function OnboardingProvider({ children }: { children: React.ReactNode }) 
     if (!isInitialized) return;
     if (user?.id && !isDbVerified) return; // Wait for DB sync to finish to prevent layout flash/shifts
 
+    const isProtectedRoute = pathname.startsWith('/dashboard') || 
+                             pathname.startsWith('/workspace') || 
+                             pathname.startsWith('/my-sheets') || 
+                             pathname.startsWith('/settings');
     const isOnboardingRoute = pathname === '/dashboard/onboarding';
 
     // Only enforce redirect if the user is actually logged in
     if (user?.id) {
-      if (!profile.isOnboarded && !isOnboardingRoute) {
-        router.push('/dashboard/onboarding');
+      if (isProtectedRoute) {
+        if (!profile.isOnboarded && !isOnboardingRoute) {
+          router.push('/dashboard/onboarding');
+        }
       } else if (profile.isOnboarded && isOnboardingRoute) {
         router.push('/dashboard');
       }

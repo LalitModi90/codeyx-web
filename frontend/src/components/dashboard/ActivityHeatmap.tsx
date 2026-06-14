@@ -7,9 +7,12 @@ interface Props {
   activityData?: { date: string; count: number }[];
   theme: 'dark' | 'light';
   platformName?: string;
+  availablePlatforms?: { id: string, name: string }[];
+  selectedPlatformId?: string;
+  onPlatformChange?: (id: string) => void;
 }
 
-export default function ActivityHeatmap({ submissionCalendar, activityData, theme, platformName }: Props) {
+export default function ActivityHeatmap({ submissionCalendar, activityData, theme, platformName, availablePlatforms, selectedPlatformId, onPlatformChange }: Props) {
   const isDark = theme === 'dark';
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   
@@ -178,9 +181,21 @@ export default function ActivityHeatmap({ submissionCalendar, activityData, them
           <select 
             title="Filter by Platform"
             aria-label="Filter by Platform"
-            className={`text-[10px] bg-[#161b22] border border-white/5 text-gray-300 font-semibold focus:outline-none cursor-pointer rounded-lg px-2.5 py-1`}
+            value={selectedPlatformId || 'all'}
+            onChange={(e) => onPlatformChange && onPlatformChange(e.target.value)}
+            disabled={!availablePlatforms || availablePlatforms.length === 0}
+            className={`text-[10px] bg-[#161b22] border border-white/5 text-gray-300 font-semibold focus:outline-none ${availablePlatforms && availablePlatforms.length > 0 ? 'cursor-pointer hover:bg-zinc-800/80 hover:text-white' : 'cursor-not-allowed opacity-70'} rounded-lg px-2.5 py-1 transition-all`}
           >
-            <option>{platformName || 'All Platforms'}</option>
+            {availablePlatforms && availablePlatforms.length > 0 ? (
+              <>
+                <option value="all">All Platforms</option>
+                {availablePlatforms.map(p => (
+                  <option key={p.id} value={p.id} className="bg-[#0f1419] text-white">{p.name}</option>
+                ))}
+              </>
+            ) : (
+              <option value="all">{platformName || 'All Platforms'}</option>
+            )}
           </select>
           {/* Year Switcher */}
           <select 

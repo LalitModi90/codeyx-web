@@ -1,0 +1,18 @@
+  copilot/vscode-mpjuh2kk-tsck                                [m c6c599c Checkpoint from VS Code for cloud agent session
+  dependabot/npm_and_yarn/ADMIN/eslint-10.4.1                 [m 769119c chore(deps-dev): bump eslint from 8.57.1 to 10.4.1 in /ADMIN
+  dependabot/npm_and_yarn/ADMIN/eslint-config-next-16.2.7     [m 88c8419 chore(deps-dev): bump eslint-config-next from 14.2.3 to 16.2.7 in /ADMIN
+  dependabot/npm_and_yarn/ADMIN/multi-3d3f0671f1              [m a619ce2 chore(deps): bump react-dom and @types/react-dom in /ADMIN
+  dependabot/npm_and_yarn/ADMIN/next-16.2.7                   [m 714ae53 chore(deps): bump next from 14.2.3 to 16.2.7 in /ADMIN
+  dependabot/npm_and_yarn/ADMIN/types/node-25.9.1             [m 06ad03c chore(deps-dev): bump @types/node from 20.19.41 to 25.9.1 in /ADMIN
+  dependabot/npm_and_yarn/backend/clerk/nextjs-7.4.3          [m f5b01d9 chore(deps): bump @clerk/nextjs from 7.3.5 to 7.4.3 in /backend
+  dependabot/npm_and_yarn/backend/express-rate-limit-8.5.2    [m e810342 chore(deps): bump express-rate-limit from 7.5.1 to 8.5.2 in /backend
+  dependabot/npm_and_yarn/backend/fuse.js-7.4.1               [m d48021c chore(deps): bump fuse.js from 7.3.0 to 7.4.1 in /backend
+  dependabot/npm_and_yarn/backend/morgan-1.11.0               [m 9050638 chore(deps): bump morgan from 1.10.1 to 1.11.0 in /backend
+  dependabot/npm_and_yarn/backend/tanstack/react-query-5.101.0[m d61e473 chore(deps): bump @tanstack/react-query in /backend
+  dependabot/npm_and_yarn/frontend/axios-1.17.0               [m 2e229c4 chore(deps): bump axios from 1.16.1 to 1.17.0 in /frontend
+  dependabot/npm_and_yarn/frontend/clerk/nextjs-7.4.3         [m 2bf28d6 chore(deps): bump @clerk/nextjs from 5.7.6 to 7.4.3 in /frontend
+  dependabot/npm_and_yarn/frontend/multi-3d3f0671f1           [m 1a71ad5 chore(deps): bump react-dom and @types/react-dom in /frontend
+  dependabot/npm_and_yarn/frontend/next-16.2.7                [m f52b46e chore(deps): bump next from 14.2.3 to 16.2.7 in /frontend
+  dependabot/npm_and_yarn/frontend/tailwindcss-4.3.0          [m 681d8b7 chore(deps-dev): bump tailwindcss from 3.4.19 to 4.3.0 in /frontend
+* [32mmain                                                        [m 19b24b2 security: fix F-02, F-03, F-04, F-05, F-06, F-12 from deep audit
+  next15-migration                                            [m 95461ec security: fix access control IDORs and update Clerk imports

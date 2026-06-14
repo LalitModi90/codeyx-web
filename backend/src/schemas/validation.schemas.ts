@@ -96,4 +96,5 @@ export const profileUpdateSchema = z.object({
   socialLinks:    socialLinksSchema,
   publicSettings: z.object({ isPublic: z.boolean() }).optional(),
   courses:        z.array(z.any()).max(20).optional(),
+  isOnboarded:    z.boolean().optional(),
 }).strict();

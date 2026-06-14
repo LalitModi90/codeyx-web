@@ -13,13 +13,13 @@ export const updateProfile = async (req: Request, res: Response) => {
 
     const {
       name, username, bio, about, location, college, branch, year, degree,
-      jobRole, portfolio, email, bannerUrl, skills, socialLinks, publicSettings, courses
+      jobRole, portfolio, email, bannerUrl, skills, socialLinks, publicSettings, courses, isOnboarded
     } = req.body;
 
     const updatedData: any = {};
     const allowedFields = {
       name, username, bio, about, location, college, branch, year, degree,
-      jobRole, portfolio, email, bannerUrl, skills, socialLinks, publicSettings, courses
+      jobRole, portfolio, email, bannerUrl, skills, socialLinks, publicSettings, courses, isOnboarded
     };
 
     // Only assign defined values

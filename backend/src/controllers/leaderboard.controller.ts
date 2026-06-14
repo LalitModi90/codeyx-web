@@ -3,6 +3,7 @@ import { clerkClient } from '@clerk/express';
 import { PlatformStats } from '../models/platformStats.model';
 import { Profile } from '../models/profile.model';
 import { User } from '../models/user.model';
+import { Project } from '../models/project.model';
 import { getSocketIo } from '../socket';
 
 // ╔══════════════════════════════════════════════════════════════════════════╗
@@ -12,7 +13,7 @@ import { getSocketIo } from '../socket';
 // ║  Max Raw Score = 105 pts | Final = (rawScore/105)×100 (1 decimal)       ║
 // ║  Competitive 70pts | Developer 30pts | Profile Bonus 5pts               ║
 // ╚══════════════════════════════════════════════════════════════════════════╝
-function buildUserEntry(clerkUser: any, userStats: any[], userProfile?: any) {
+function buildUserEntry(clerkUser: any, userStats: any[], userProfile?: any, userProjects: any[] = []) {
     let totalSolved = 0;
     let leetcodeRating = 0;
     let codeforcesRating = 0;
@@ -123,9 +124,22 @@ function buildUserEntry(clerkUser: any, userStats: any[], userProfile?: any) {
 
     // ── 2. DEVELOPER SCORE (0-30 pts) ────────────────────────────────────────
     const githubData = userStats.find(s => s.platform === 'github');
-    const repos = githubData?.totalSolved || githubData?.stats?.totalSolved || githubData?.stats?.metadata?.repositoriesCount || 0;
-    const stars = githubData?.stats?.starsNum || githubData?.stats?.stars || githubData?.stats?.metadata?.extra?.totalStars || 0;
-    const commits = githubData?.stats?.metadata?.extra?.commitsCount || githubData?.stats?.metadata?.extra?.totalContributions || githubData?.stats?.totalCommits || githubData?.stats?.contributions || 0;
+    const repos = Number(githubData?.totalSolved || githubData?.stats?.totalSolved || githubData?.stats?.metadata?.repositoriesCount) || 0;
+    
+    let stars = 0;
+    if (githubData?.stats) {
+        if (typeof githubData.stats.starsNum === 'number') {
+            stars = githubData.stats.starsNum;
+        } else if (typeof githubData.stats.stars === 'number') {
+            stars = githubData.stats.stars;
+        } else if (githubData.stats.extra?.totalStars !== undefined) {
+            stars = Number(githubData.stats.extra.totalStars) || 0;
+        } else if (githubData.stats.metadata?.extra?.totalStars !== undefined) {
+            stars = Number(githubData.stats.metadata.extra.totalStars) || 0;
+        }
+    }
+    
+    const commits = Number(githubData?.stats?.extra?.commitsCount || githubData?.stats?.extra?.totalContributions || githubData?.stats?.metadata?.extra?.commitsCount || githubData?.stats?.metadata?.extra?.totalContributions || githubData?.stats?.totalCommits || githubData?.stats?.contributions) || 0;
 
     // Projects: 0-15 pts — 1 pt per repo, max 15 repos needed for full score
     const projectScore = Math.min(15, repos);
@@ -134,7 +148,23 @@ function buildUserEntry(clerkUser: any, userStats: any[], userProfile?: any) {
     // Contributions: 0-10 pts (normalized over 300 commits, max 10)
     const contributionScore = Math.min(10, (commits / 300) * 10);
 
-    const developerScore = projectScore + starScore + contributionScore;
+    // ── Codeyx Showcased Projects Bonus (Max 20 pts) ──
+    let showcaseProjectPts = Math.min(5, userProjects.length); // 1 pt per showcased project, max 5
+    let showcaseRatingsPts = 0;
+    
+    userProjects.forEach((p: any) => {
+        if (p.ratings && p.ratings.length > 0) {
+            showcaseRatingsPts += p.ratings.length; // 1 pt per review received
+            const avgRating = p.ratings.reduce((acc: number, r: any) => acc + r.rating, 0) / p.ratings.length;
+            if (avgRating >= 4.0) showcaseRatingsPts += 2; // Bonus 2 pts for high average rating
+            else if (avgRating >= 3.0) showcaseRatingsPts += 1; // Bonus 1 pt for decent average rating
+        }
+    });
+    showcaseRatingsPts = Math.min(15, showcaseRatingsPts); // Max 15 pts from ratings/reviews
+
+    const showcaseScore = showcaseProjectPts + showcaseRatingsPts;
+
+    const developerScore = projectScore + starScore + contributionScore + showcaseScore;
 
     // ── 3. PROFILE BONUS (+5 pts) ───────────────────────────────────────────
     const collegeBonus = (userProfile?.college?.length || 0) > 2 ? 2 : 0;
@@ -197,6 +227,8 @@ function buildUserEntry(clerkUser: any, userStats: any[], userProfile?: any) {
         rating:    codeyxScore,
         rawCombinedRating: combinedRating,
         contestRating,
+        developerScore,
+        githubStats: { commits, stars, repos },
         problems:  totalSolved,
         streak:    highestStreak,
         contests:  contestsCount,
@@ -246,9 +278,17 @@ export const getLeaderboard = async (req: Request, res: Response) => {
             profilesByUser[p.userId] = p;
         });
 
+        // Fetch showcased projects from DB to calculate Developer Showcase score
+        const allProjects = await Project.find({ userId: { $in: clerkIds } }).lean();
+        const projectsByUser: Record<string, any[]> = {};
+        allProjects.forEach((p: any) => {
+            if (!projectsByUser[p.userId]) projectsByUser[p.userId] = [];
+            projectsByUser[p.userId].push(p);
+        });
+
         // 3. Build leaderboard entries for every Clerk user
         const rawLeaderboardData = clerkUsers.map((cu: any) =>
-            buildUserEntry(cu, statsByUser[cu.id] || [], profilesByUser[cu.id])
+            buildUserEntry(cu, statsByUser[cu.id] || [], profilesByUser[cu.id], projectsByUser[cu.id] || [])
         );
 
         // Pass 2: Finalize usernames without any automatic changing/shifting

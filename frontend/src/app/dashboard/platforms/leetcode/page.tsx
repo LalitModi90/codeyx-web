@@ -190,7 +190,8 @@ function GfgStreakCard({ monthlyScore = 0, correctSubmissions = 0, longestStreak
   );
 }
 
-export default function LeetCodePage({ platform: propPlatform }: { platform?: string }) {
+export default function LeetCodePage(props: any) {
+  const propPlatform = props?.platform;
   const { user } = useUser();
   const params = useParams();
   const routePlatform = params?.platform as string;

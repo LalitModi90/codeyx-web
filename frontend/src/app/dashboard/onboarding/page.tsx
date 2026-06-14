@@ -296,6 +296,7 @@ export default function OnboardingPage() {
             portfolio,
             location: countryInput,
             skills: selectedSkills,
+            isOnboarded: true,
             socialLinks: {
               github,
               linkedin,

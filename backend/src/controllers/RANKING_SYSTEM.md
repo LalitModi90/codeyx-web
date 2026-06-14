@@ -108,20 +108,22 @@ competitiveScore = lcScore + cfScore + ccScore + gfgScore
 
 ---
 
-## STEP 2 — DEVELOPER SCORE (Max 30 Points)
+## STEP 2 — DEVELOPER SCORE (Max 50 Points)
 
-GitHub data read from PlatformStats where platform = 'github'
+GitHub data read from PlatformStats where platform = 'github'. Showcased projects are read from Codeyx Project database.
 
-| Component     | Max Points | Formula                                      | Data Source                                         |
-|--------------|-----------|-----------------------------------------------|-----------------------------------------------------|
-| Projects     | 15 pts    | `min(15, repos)`  (1 pt per repo, max 15)     | `totalSolved` OR `stats.metadata.repositoriesCount` |
-| Stars        | 5 pts     | `min(5, stars)`   (1 pt per star, max 5)      | `stats.starsNum` OR `stats.stars`                  |
-| Contributions| 10 pts    | `min(10, (commits / 300) * 10)`               | `stats.metadata.extra.commitsCount`                 |
+| Component                 | Max Points | Formula                                                   | Data Source                                         |
+|---------------------------|-----------|-----------------------------------------------------------|-----------------------------------------------------|
+| GitHub Projects           | 15 pts    | `min(15, repos)`  (1 pt per repo, max 15)                 | `totalSolved` OR `stats.metadata.repositoriesCount` |
+| GitHub Stars              | 5 pts     | `min(5, stars)`   (1 pt per star, max 5)                  | `stats.starsNum` OR `stats.stars`                  |
+| GitHub Contributions      | 10 pts    | `min(10, (commits / 300) * 10)`                           | `stats.metadata.extra.commitsCount`                 |
+| Codeyx Showcased Projects | 5 pts     | `min(5, userProjects.length)` (1 pt per project, max 5)   | `Project.find({ userId })`                          |
+| Codeyx Project Ratings    | 15 pts    | 1 pt per review + 1-2 pts bonus for avg rating >= 3.0/4.0 | `p.ratings` array on showcased Project              |
 
 ```
-developerScore = projectScore + starScore + contributionScore
+developerScore = projectScore + starScore + contributionScore + showcaseScore
 ```
-**Max = 30 points**
+**Max = 50 points**
 
 ---
 

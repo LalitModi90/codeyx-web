@@ -2,7 +2,7 @@
 import React, { useState } from 'react';
 import {
   MapPin, Link2, Github, Twitter, Linkedin, Briefcase, Edit3,
-  Code2, Trophy, FolderGit2, Star, Target, Shield, Flame,
+  Code2, Trophy, FolderGit2, Star, Target, Shield, Flame, Crown, Gem,
   ChevronDown, ExternalLink, X, Check, CheckCircle2, Camera, Instagram, Mail, Copy, Search, Sparkles, GitFork, Layers, MessageSquare, Loader2, Zap, Rocket
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -110,6 +110,7 @@ export default function PublicProfilePage() {
 
   const [isCopied, setIsCopied] = useState(false);
   const [activeTab, setActiveTab] = useState('Overview');
+  const [selectedHeatmapPlatform, setSelectedHeatmapPlatform] = useState('all');
   const [followersSearch, setFollowersSearch] = useState('');
   const [followingSearch, setFollowingSearch] = useState('');
   const [visibleFollowers, setVisibleFollowers] = useState(6);
@@ -259,6 +260,7 @@ export default function PublicProfilePage() {
     projects: 0,
     points: 0,
     rank: 0,
+    developerRank: 0,
     percentile: '—'
   });
 
@@ -401,8 +403,86 @@ export default function PublicProfilePage() {
   const [skills, setSkills] = useState<{ name: string; level: string; color: string }[]>([]);
 
   const [achievementsList, setAchievementsList] = useState<any[]>([]);
+
+  const combinedAchievements = React.useMemo(() => {
+    const list = [...achievementsList];
+    
+    // Developer Rank Badge
+    if (overallStats.developerRank > 0) {
+      const devRank = overallStats.developerRank;
+      let devTitle = 'Developer';
+      let devDesc = `Rank #${devRank} Global Developer on Codeyx`;
+      let devColor = 'text-blue-500';
+      let devBg = 'bg-blue-500/10';
+      let devIcon = Code2;
+      if (devRank === 1) {
+        devTitle = 'Lead Architect';
+        devDesc = 'Rank #1 Global Developer on Codeyx';
+        devColor = 'text-yellow-500';
+        devBg = 'bg-yellow-500/10';
+        devIcon = Crown;
+      } else if (devRank === 2) {
+        devTitle = 'Senior Engineer';
+        devDesc = 'Rank #2 Global Developer on Codeyx';
+        devColor = 'text-purple-500';
+        devBg = 'bg-purple-500/10';
+        devIcon = Crown;
+      } else if (devRank === 3) {
+        devTitle = 'Staff Engineer';
+        devDesc = 'Rank #3 Global Developer on Codeyx';
+        devColor = 'text-[#FF8A00]';
+        devBg = 'bg-orange-500/10';
+        devIcon = Crown;
+      } else if (devRank <= 6) {
+        devTitle = 'Pro Developer';
+        devDesc = `Rank #${devRank} Global Developer on Codeyx`;
+        devColor = 'text-emerald-500';
+        devBg = 'bg-emerald-500/10';
+        devIcon = Code2;
+      }
+      list.unshift({ title: devTitle, desc: devDesc, time: 'Active', platform: 'Codeyx', icon: devIcon, bg: devBg, color: devColor });
+    }
+
+    // Coder Rank Badge
+    if (overallStats.rank > 0) {
+      const rank = overallStats.rank;
+      let title = 'Competitor';
+      let desc = `Rank #${rank} Global Coder on Codeyx`;
+      let color = 'text-blue-500';
+      let bg = 'bg-blue-500/10';
+      let icon = Shield;
+      if (rank === 1) {
+        title = 'Grandmaster';
+        desc = 'Rank #1 Global Coder on Codeyx';
+        color = 'text-yellow-500';
+        bg = 'bg-yellow-500/10';
+        icon = Crown;
+      } else if (rank === 2) {
+        title = 'Master';
+        desc = 'Rank #2 Global Coder on Codeyx';
+        color = 'text-purple-500';
+        bg = 'bg-purple-500/10';
+        icon = Crown;
+      } else if (rank === 3) {
+        title = 'Candidate Master';
+        desc = 'Rank #3 Global Coder on Codeyx';
+        color = 'text-[#FF8A00]';
+        bg = 'bg-orange-500/10';
+        icon = Crown;
+      } else if (rank <= 6) {
+        title = 'Diamond';
+        desc = `Rank #${rank} Global Coder on Codeyx`;
+        color = 'text-emerald-500';
+        bg = 'bg-emerald-500/10';
+        icon = Gem;
+      }
+      list.unshift({ title, desc, time: 'Active', platform: 'Codeyx', icon, bg, color });
+    }
+    return list;
+  }, [achievementsList, overallStats.rank, overallStats.developerRank]);
   const [topLanguagesList, setTopLanguagesList] = useState<{name: string, count: number, percent: number}[]>([]);
   const [heatmapMap, setHeatmapMap] = useState<Record<string, number>>({});
+  const [rawPlatformStats, setRawPlatformStats] = useState<any[]>([]);
   const [themeMode, setThemeMode] = useState<'dark' | 'light'>('dark');
 
   React.useEffect(() => {
@@ -594,11 +674,20 @@ export default function PublicProfilePage() {
         }));
 
         let realRank = 0;
+        let developerRank = 0;
         if (fullLeaderData.success && fullLeaderData.data) {
            const userInLeaderboard = fullLeaderData.data.find((u: any) => u.userId === targetUserId);
            if (userInLeaderboard) {
                realRank = userInLeaderboard.rank;
            }
+
+           const sortedForDev = [...fullLeaderData.data].sort((a: any, b: any) => {
+             if ((b.developerScore || 0) !== (a.developerScore || 0))
+               return (b.developerScore || 0) - (a.developerScore || 0);
+             return (b.rating || 0) - (a.rating || 0);
+           });
+           
+           developerRank = sortedForDev.findIndex((u: any) => u.userId === targetUserId) + 1;
         }
 
         setOverallStats({
@@ -607,6 +696,7 @@ export default function PublicProfilePage() {
           projects: projectsArray ? projectsArray.length : 0,
           points: Math.round((uData.rating || 0) * 10),
           rank: realRank,
+          developerRank: developerRank,
           percentile: uData.winRate ? `Top ${100 - uData.winRate}%` : 'Top 10%'
         });
 
@@ -780,17 +870,6 @@ export default function PublicProfilePage() {
           pArray.forEach((pData: any) => {
             const platformId = pData.platform;
             const stats = pData.stats || {};
-            
-            // Heatmap
-            const hm = stats.heatmap || stats.metadata?.heatmap || [];
-            if (Array.isArray(hm)) {
-              hm.forEach((h: any) => {
-                const d = h.date;
-                if (d) {
-                  aggHeatmap[d] = (aggHeatmap[d] || 0) + (h.count || 1);
-                }
-              });
-            }
 
             // Submissions & Languages
             const subs = stats.submissions || stats.metadata?.submissions || [];
@@ -861,7 +940,7 @@ export default function PublicProfilePage() {
             .sort((a, b) => b.count - a.count)
             .slice(0, 4);
 
-          setHeatmapMap(aggHeatmap);
+          setRawPlatformStats(pArray);
           setRecentActivityList(allRecent.sort((a, b) => b.timestamp - a.timestamp).slice(0, 15));
           setAchievementsList(allAchievements);
           setTopLanguagesList(topLangs);
@@ -873,6 +952,26 @@ export default function PublicProfilePage() {
 
     loadPlatformStats();
   }, [targetUserId]);
+
+  React.useEffect(() => {
+    const aggHeatmap: Record<string, number> = {};
+    rawPlatformStats.forEach((pData: any) => {
+      const platformId = pData.platform;
+      if (selectedHeatmapPlatform !== 'all' && platformId !== selectedHeatmapPlatform) return;
+      
+      const stats = pData.stats || {};
+      const hm = stats.heatmap || stats.metadata?.heatmap || [];
+      if (Array.isArray(hm)) {
+        hm.forEach((h: any) => {
+          const d = h.date;
+          if (d) {
+            aggHeatmap[d] = (aggHeatmap[d] || 0) + (h.count || 1);
+          }
+        });
+      }
+    });
+    setHeatmapMap(aggHeatmap);
+  }, [rawPlatformStats, selectedHeatmapPlatform]);
 
   if (profileLoading) {
     return (
@@ -1281,27 +1380,30 @@ export default function PublicProfilePage() {
                   <button onClick={() => setIsViewingAchievements(true)} className="text-xs font-bold text-orange-500 hover:text-orange-400">View All</button>
                 </div>
 
-                {achievementsList.length === 0 ? (
+                {combinedAchievements.length === 0 ? (
                   <div className="text-sm text-gray-500 italic py-4">
                     <span className="font-bold text-orange-500 mr-2">Tip:</span>
                     Keep coding on connected platforms to unlock badges here!
                   </div>
                 ) : (
                   <div className="flex flex-col gap-4 flex-1">
-                    {achievementsList.slice(0, 4).map((ach, i) => (
-                      <div key={i} className="flex items-center gap-4 group cursor-pointer">
-                        <div className="w-12 h-12 rounded-2xl bg-gray-100 dark:bg-[#111115] border border-gray-200 dark:border-white/5 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
-                          <Trophy className="text-yellow-500" size={20} />
+                    {combinedAchievements.slice(0, 4).map((ach, i) => {
+                      const IconComponent = ach.icon || Trophy;
+                      return (
+                        <div key={i} className="flex items-center gap-4 group cursor-pointer">
+                          <div className={`w-12 h-12 rounded-2xl ${ach.bg || 'bg-gray-100 dark:bg-[#111115]'} border border-gray-200 dark:border-white/5 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform`}>
+                            <IconComponent className={ach.color || 'text-yellow-500'} size={20} />
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <h4 className="text-sm font-bold text-black dark:text-white truncate">{ach.title}</h4>
+                            <p className="text-xs text-gray-500 truncate mt-0.5">{ach.desc}</p>
+                          </div>
+                          <div className="text-[10px] text-gray-500 font-medium shrink-0">
+                            {ach.time}
+                          </div>
                         </div>
-                        <div className="flex-1 min-w-0">
-                          <h4 className="text-sm font-bold text-black dark:text-white truncate">{ach.title}</h4>
-                          <p className="text-xs text-gray-500 truncate mt-0.5">{ach.desc}</p>
-                        </div>
-                        <div className="text-[10px] text-gray-500 font-medium shrink-0">
-                          {ach.time}
-                        </div>
-                      </div>
-                    ))}
+                      );
+                    })}
                   </div>
                 )}
               </div>
@@ -1574,6 +1676,12 @@ export default function PublicProfilePage() {
               <ActivityHeatmap 
                 activityData={Object.entries(heatmapMap).map(([date, count]) => ({ date, count }))}
                 theme={themeMode}
+                availablePlatforms={rawPlatformStats.map(p => ({ 
+                  id: p.platform, 
+                  name: p.platform.charAt(0).toUpperCase() + p.platform.slice(1) 
+                }))}
+                selectedPlatformId={selectedHeatmapPlatform}
+                onPlatformChange={setSelectedHeatmapPlatform}
               />
             </div>
 
@@ -2149,10 +2257,14 @@ export default function PublicProfilePage() {
               </div>
 
               <div className="flex-1 overflow-y-auto p-6 scrollbar-thin flex flex-col gap-4">
-                {achievementsList.map((ach, idx) => (
+                {combinedAchievements.map((ach, idx) => (
                   <div key={idx} className="flex items-center gap-4 bg-gray-50 dark:bg-[#1A1A1D] border border-gray-200 dark:border-white/5 p-4 rounded-xl hover:border-gray-300 dark:hover:border-white/10 transition-colors">
-                    <div className={`w-12 h-12 rounded-2xl ${ach.bg} border border-gray-200 dark:border-white/5 flex items-center justify-center shrink-0`}>
-                      <ach.icon className={ach.color} size={20} />
+                    <div className={`w-12 h-12 rounded-2xl ${ach.bg || 'bg-gray-100 dark:bg-[#111115]'} border border-gray-200 dark:border-white/5 flex items-center justify-center shrink-0`}>
+                      {ach.icon ? (
+                        <ach.icon className={ach.color || 'text-yellow-500'} size={20} />
+                      ) : (
+                        <Trophy className={ach.color || 'text-yellow-500'} size={20} />
+                      )}
                     </div>
                     <div className="flex-1 min-w-0">
                       <h4 className="text-sm font-bold text-black dark:text-white truncate">{ach.title}</h4>

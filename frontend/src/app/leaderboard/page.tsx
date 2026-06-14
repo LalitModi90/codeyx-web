@@ -206,6 +206,13 @@ export default function LeaderboardPage() {
         return (b.rating || 0) - (a.rating || 0);
       });
     }
+    else if (activeLeaderboard === 'Developer Leaderboard') {
+      filtered.sort((a, b) => {
+        if ((b.developerScore || 0) !== (a.developerScore || 0))
+          return (b.developerScore || 0) - (a.developerScore || 0);
+        return (b.rating || 0) - (a.rating || 0);
+      });
+    }
 
     // 2. Apply Platform filter
     if (selectedPlatform !== 'All Platforms') {
@@ -668,6 +675,7 @@ export default function LeaderboardPage() {
               { id: 'Monthly Leaderboard', icon: CalendarDays },
               { id: 'Weekly Leaderboard', icon: Calendar },
               { id: 'Contest Leaderboard', icon: Trophy },
+              { id: 'Developer Leaderboard', icon: Code2 },
               { id: 'University Leaderboard', icon: Building2 },
               { id: 'Friends Leaderboard', icon: Users },
             ].map(tab => (
@@ -802,6 +810,7 @@ export default function LeaderboardPage() {
               { id: 'Monthly Leaderboard', icon: CalendarDays },
               { id: 'Weekly Leaderboard', icon: Calendar },
               { id: 'Contest Leaderboard', icon: Trophy },
+              { id: 'Developer Leaderboard', icon: Code2 },
               { id: 'University Leaderboard', icon: Building2 },
               { id: 'Friends Leaderboard', icon: Users },
             ].map(tab => (
@@ -913,14 +922,16 @@ export default function LeaderboardPage() {
                     <span className="text-[9px] text-gray-500 font-semibold truncate">{user.college || 'No University'}</span>
                   </div>
 
-                  <div className="flex flex-col items-end shrink-0 z-10">
-                    <span className="text-sm font-black text-white">
+                  <div className="flex flex-col items-center mt-2">
+                    <span className="text-sm font-black text-white" style={{ color: user.rank === 1 ? '#eab308' : user.rank === 2 ? '#c084fc' : '#FF8A00' }}>
                       {activeLeaderboard === 'Contest Leaderboard'
                         ? (user.calculatedContestScore || 0).toLocaleString()
+                        : activeLeaderboard === 'Developer Leaderboard'
+                        ? Math.round(user.developerScore || 0).toLocaleString()
                         : `${user.rating}%`}
                     </span>
                     <span className="text-[8px] text-gray-500 font-bold uppercase tracking-widest">
-                      {activeLeaderboard === 'Contest Leaderboard' ? 'Rating' : 'Codeyx Score'}
+                      {activeLeaderboard === 'Contest Leaderboard' ? 'Rating' : activeLeaderboard === 'Developer Leaderboard' ? 'Dev Score' : 'Codeyx Score'}
                     </span>
                   </div>
                 </div>
@@ -938,7 +949,7 @@ export default function LeaderboardPage() {
                 <div className="col-span-1 text-center flex items-center justify-center">Rank</div>
                 <div className="col-span-4 flex items-center gap-2"><Star size={12}/> User</div>
                 <div className="col-span-2 flex items-center gap-1 justify-end relative group/header-score">
-                  <span className="text-[#FF8A00]/70">{activeLeaderboard === 'Contest Leaderboard' ? 'Contest' : 'Codeyx'}</span>&nbsp;{activeLeaderboard === 'Contest Leaderboard' ? 'Rating' : 'Score'}
+                  <span className="text-[#FF8A00]/70">{activeLeaderboard === 'Contest Leaderboard' ? 'Contest' : activeLeaderboard === 'Developer Leaderboard' ? 'Developer' : 'Codeyx'}</span>&nbsp;{activeLeaderboard === 'Contest Leaderboard' ? 'Rating' : 'Score'}
                   <span className="ml-1 w-3.5 h-3.5 rounded-full border border-gray-600 text-gray-600 text-[8px] flex items-center justify-center cursor-help shrink-0">?</span>
                   
                   {activeLeaderboard !== 'Contest Leaderboard' && (
@@ -956,9 +967,15 @@ export default function LeaderboardPage() {
                     </div>
                   )}
                 </div>
-                <div className="col-span-2 text-right flex items-center justify-end">Problems Solved</div>
-                <div className="col-span-1 text-right flex items-center justify-end">Contests</div>
-                <div className="col-span-1 text-right flex items-center justify-end leading-tight">Best Rating</div>
+                <div className="col-span-2 text-right flex items-center justify-end">
+                  {activeLeaderboard === 'Developer Leaderboard' ? 'Commits' : 'Problems Solved'}
+                </div>
+                <div className="col-span-1 text-right flex items-center justify-end">
+                  {activeLeaderboard === 'Developer Leaderboard' ? 'Stars' : 'Contests'}
+                </div>
+                <div className="col-span-1 text-right flex items-center justify-end leading-tight">
+                  {activeLeaderboard === 'Developer Leaderboard' ? 'Repos' : 'Best Rating'}
+                </div>
                 <div className="col-span-1 text-center flex items-center justify-center">Badge</div>
              </div>
 
@@ -1021,7 +1038,7 @@ export default function LeaderboardPage() {
                   </div>
                 ) : (
                   displayData.map((row, i) => (
-                    <div key={i} onClick={() => { setActiveRadarUser(row); openUserProfile(row); }} className={`grid grid-cols-12 gap-4 px-6 py-4 items-center border-b border-white/5 last:border-0 hover:bg-white/[0.03] transition-colors cursor-pointer group ${row.rank <= 3 ? 'bg-gradient-to-r from-transparent via-white/[0.01] to-transparent' : ''}`}>
+                    <div key={i} onClick={() => { setActiveRadarUser(row); openUserProfile(row); }} className={`relative hover:z-50 grid grid-cols-12 gap-4 px-6 py-4 items-center border-b border-white/5 last:border-0 hover:bg-white/[0.03] transition-colors cursor-pointer group ${row.rank <= 3 ? 'bg-gradient-to-r from-transparent via-white/[0.01] to-transparent' : ''}`}>
                       
                       {/* Rank Badge */}
                       <div className="col-span-1 flex justify-center">
@@ -1078,9 +1095,11 @@ export default function LeaderboardPage() {
                             <span className="font-black text-[15px] group-hover/score:text-[#FF8A00] transition-colors" style={{ color: row.rank === 1 ? '#eab308' : row.rank === 2 ? '#c084fc' : row.rank === 3 ? '#FF8A00' : '#3b82f6' }}>
                               {activeLeaderboard === 'Contest Leaderboard'
                                 ? (row.calculatedContestScore || 0).toLocaleString()
+                                : activeLeaderboard === 'Developer Leaderboard'
+                                ? Math.round(row.developerScore || 0).toLocaleString()
                                 : `${row.rating}%`}
                             </span>
-                            {activeLeaderboard !== 'Contest Leaderboard' && (
+                            {!['Contest Leaderboard', 'Developer Leaderboard'].includes(activeLeaderboard) && (
                               <div className="w-16 h-1 bg-white/10 rounded-full overflow-hidden">
                                 <div
                                   className="h-full rounded-full"
@@ -1117,7 +1136,9 @@ export default function LeaderboardPage() {
                       {/* Problems */}
                       <div className="col-span-2 flex items-center justify-end text-sm font-bold">
                         {row.hasData ? (
-                          <span className="text-gray-300">{row.problems}</span>
+                          <span className="text-gray-300">
+                            {activeLeaderboard === 'Developer Leaderboard' ? (row.githubStats?.commits || 0).toLocaleString() : row.problems}
+                          </span>
                         ) : (
                           <span className="text-gray-700 italic">—</span>
                         )}
@@ -1126,7 +1147,9 @@ export default function LeaderboardPage() {
                       {/* Contests */}
                       <div className="col-span-1 flex items-center justify-end text-sm font-bold">
                         {row.hasData ? (
-                          <span className="text-gray-300">{row.contests}</span>
+                          <span className="text-gray-300">
+                            {activeLeaderboard === 'Developer Leaderboard' ? (row.githubStats?.stars || 0).toLocaleString() : row.contests}
+                          </span>
                         ) : (
                           <span className="text-gray-700 italic">—</span>
                         )}
@@ -1134,7 +1157,9 @@ export default function LeaderboardPage() {
 
                       {/* Best Rating */}
                       <div className="col-span-1 flex items-center justify-end text-sm font-bold">
-                        {row.hasData && (row.bestRating ?? 0) > 0 ? (
+                        {activeLeaderboard === 'Developer Leaderboard' && row.hasData ? (
+                          <span className="text-purple-400">{(row.githubStats?.repos || 0).toLocaleString()}</span>
+                        ) : row.hasData && (row.bestRating ?? 0) > 0 ? (
                           <span className="text-purple-400">{(row.bestRating ?? 0).toLocaleString()}</span>
                         ) : row.hasData ? (
                           <span className="text-gray-600 text-xs font-bold">Unrated</span>
@@ -1146,11 +1171,32 @@ export default function LeaderboardPage() {
                       {/* Badge */}
                       <div className="col-span-1 flex justify-center items-center">
                         {row.hasData ? (
-                          <>
-                            {row.badge === 'crown' && <Crown size={18} className={row.badgeColor} />}
-                            {row.badge === 'diamond' && <div className={`w-3.5 h-3.5 rotate-45 border-2 border-current ${row.badgeColor}`} />}
-                            {row.badge === 'shield' && <Shield size={16} className={row.badgeColor} />}
-                          </>
+                          <div className="relative group/badge-tooltip flex justify-center items-center">
+                            <div className="cursor-help flex justify-center items-center group-hover/badge-tooltip:scale-110 transition-transform duration-200">
+                              {row.badge === 'crown' && <Crown size={18} className={row.badgeColor} />}
+                              {row.badge === 'diamond' && <div className={`w-3.5 h-3.5 rotate-45 border-2 border-current ${row.badgeColor}`} />}
+                              {row.badge === 'shield' && <Shield size={16} className={row.badgeColor} />}
+                            </div>
+
+                            {/* Badge Tooltip */}
+                            <div className="absolute bottom-full mb-2.5 right-[-10px] hidden group-hover/badge-tooltip:flex flex-col items-center bg-[#0C0C0E]/95 backdrop-blur-md border border-white/10 rounded-xl p-2.5 w-44 shadow-2xl z-50 text-center pointer-events-none scale-95 origin-bottom-right animate-in fade-in zoom-in-95 duration-150">
+                              <span className={`text-[11px] font-black uppercase tracking-wider ${row.badgeColor || 'text-white'}`}>
+                                {row.rank === 1 ? 'Grandmaster' :
+                                 row.rank === 2 ? 'Master' :
+                                 row.rank === 3 ? 'Candidate Master' :
+                                 row.rank <= 6 ? 'Diamond' : 'Competitor'}
+                              </span>
+                              <span className="text-[9px] text-gray-400 font-semibold leading-relaxed mt-1">
+                                {row.rank === 1 ? 'Rank #1 Global Coder on Codeyx' :
+                                 row.rank === 2 ? 'Rank #2 Global Coder on Codeyx' :
+                                 row.rank === 3 ? 'Rank #3 Global Coder on Codeyx' :
+                                 row.rank <= 6 ? `Rank #${row.rank} Global Coder on Codeyx` :
+                                 'Active Leaderboard Competitor'}
+                              </span>
+                              {/* Arrow */}
+                              <div className="absolute top-full right-[19px] border-4 border-transparent border-t-[#0C0C0E]/95" />
+                            </div>
+                          </div>
                         ) : (
                           <span className="text-[9px] font-bold text-gray-700 italic">New</span>
                         )}
