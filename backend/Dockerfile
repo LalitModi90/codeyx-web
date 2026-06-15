@@ -1,5 +1,6 @@
 # Build Stage
 FROM node:24-alpine AS builder
+RUN apk update && apk upgrade --no-cache
 
 WORKDIR /app
 
@@ -11,6 +12,7 @@ RUN npm run build
 
 # Production Stage
 FROM node:24-alpine AS runner
+RUN apk update && apk upgrade --no-cache
 
 WORKDIR /app
 
