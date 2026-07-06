@@ -30,5 +30,5 @@ export const setupCleanupWorker = () => {
     console.error(`[Cleanup Worker] Job ${job?.id} completely failed:`, err);
   });
 
-  console.log('👷 BullMQ Cleanup Worker initialized and listening...');
+  console.log(' BullMQ Cleanup Worker initialized and listening...');
 };

@@ -267,7 +267,7 @@ const seedDB = async () => {
       }
     }
 
-    console.log(`\n✅ Seeding Complete!`);
+    console.log(`\n Seeding Complete!`);
     console.log(`Universities Added: ${uniAddedCount} | Skipped: ${uniSkippedCount}`);
     console.log(`Branches Added: ${branchAddedCount} | Skipped: ${branchSkippedCount}`);
     process.exit(0);

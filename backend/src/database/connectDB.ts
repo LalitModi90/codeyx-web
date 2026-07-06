@@ -18,7 +18,7 @@ const logDebug = (msg: string) => {
 
 const syncAllClerkUsers = async () => {
   try {
-    logDebug('🔄 Starting Clerk to MongoDB sync...');
+    logDebug(' Starting Clerk to MongoDB sync...');
     const result = await clerkClient.users.getUserList({
       limit: 100,
     });
@@ -106,15 +106,15 @@ const syncAllClerkUsers = async () => {
       }
     }
     
-    logDebug(`✅ Clerk sync complete: imported ${createdCount} missing users to MongoDB.`);
+    logDebug(` Clerk sync complete: imported ${createdCount} missing users to MongoDB.`);
   } catch (error: any) {
-    logDebug(`⚠️ Error during Clerk to MongoDB sync: ${error.message}\nStack: ${error.stack}`);
+    logDebug(`️ Error during Clerk to MongoDB sync: ${error.message}\nStack: ${error.stack}`);
   }
 };
 
 const syncProfileEmails = async () => {
   try {
-    console.log('🔄 Starting one-time profile email synchronization migration...');
+    console.log(' Starting one-time profile email synchronization migration...');
     const profilesToUpdate = await Profile.find({
       $or: [
         { email: { $exists: false } },
@@ -136,15 +136,15 @@ const syncProfileEmails = async () => {
       }
     }
     
-    console.log(`✅ Successfully synced ${updatedCount} profiles with email addresses from User model.`);
+    console.log(` Successfully synced ${updatedCount} profiles with email addresses from User model.`);
   } catch (error) {
-    console.error('⚠️ Error during profile email migration:', error);
+    console.error('️ Error during profile email migration:', error);
   }
 };
 
 const syncProfileUsernames = async () => {
   try {
-    logDebug('🔄 Starting profile username synchronization migration...');
+    logDebug(' Starting profile username synchronization migration...');
     const testProfile = await Profile.findOne({ userId: 'user_3EeqDtUU9MIiq7YlAQILLfhZ6OV' });
     logDebug(`[Debug Profile] Profile for user_3EeqDtUU9MIiq7YlAQILLfhZ6OV: ${JSON.stringify(testProfile)}`);
     const profilesToUpdate = await Profile.find({
@@ -171,15 +171,15 @@ const syncProfileUsernames = async () => {
       }
     }
     
-    logDebug(`✅ Successfully synced ${updatedCount} profiles with usernames.`);
+    logDebug(` Successfully synced ${updatedCount} profiles with usernames.`);
   } catch (error) {
-    logDebug(`⚠️ Error during profile username migration: ${error}`);
+    logDebug(`️ Error during profile username migration: ${error}`);
   }
 };
 
 const syncUserUsernamesToProfile = async () => {
   try {
-    logDebug('🔄 Synchronizing User collection usernames to match Profile collection usernames...');
+    logDebug(' Synchronizing User collection usernames to match Profile collection usernames...');
     const profiles = await Profile.find({});
     let updatedCount = 0;
     
@@ -193,9 +193,9 @@ const syncUserUsernamesToProfile = async () => {
         updatedCount++;
       }
     }
-    logDebug(`✅ Successfully matched ${updatedCount} User usernames with their Profile usernames.`);
+    logDebug(` Successfully matched ${updatedCount} User usernames with their Profile usernames.`);
   } catch (error) {
-    logDebug(`⚠️ Error matching User usernames to Profile: ${error}`);
+    logDebug(`️ Error matching User usernames to Profile: ${error}`);
   }
 };
 
@@ -397,6 +397,6 @@ export const connectDB = async () => {
     await syncUserUsernamesToProfile();
     await seedCustomUniversities();
   } catch (error) {
-    console.error('⚠️ MONGODB connection FAILED (running without MongoDB): ', error);
+    console.error('️ MONGODB connection FAILED (running without MongoDB): ', error);
   }
 };

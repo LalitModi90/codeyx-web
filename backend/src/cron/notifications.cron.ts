@@ -77,5 +77,5 @@ export const startNotificationCron = () => {
     }
   });
 
-  console.log('⏰ Notification Email Cron Job started. Checking every minute.');
+  console.log(' Notification Email Cron Job started. Checking every minute.');
 };

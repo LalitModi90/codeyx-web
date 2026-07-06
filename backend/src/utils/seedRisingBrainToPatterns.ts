@@ -88,7 +88,7 @@ async function findOrCreateMasterProblem(title: string, difficulty: string, plat
     links,
     active: true,
   });
-  console.log(`     [SEED-RISING] ➕ Created Master Problem: "${title}" (ID: ${nextId})`);
+  console.log(`     [SEED-RISING]  Created Master Problem: "${title}" (ID: ${nextId})`);
   return mp;
 }
 
@@ -98,7 +98,7 @@ export async function runRisingBrainToPatternsSeeder() {
   // Resolve data path: backend/seed/data/risingBrain.json
   const filePath = path.join(__dirname, '..', '..', 'seed', 'data', 'risingBrain.json');
   if (!fs.existsSync(filePath)) {
-    console.error(`[SEED-RISING] ❌ data file not found at: ${filePath}`);
+    console.error(`[SEED-RISING]  data file not found at: ${filePath}`);
     return;
   }
 
@@ -118,7 +118,7 @@ export async function runRisingBrainToPatternsSeeder() {
         order: 6,
         active: true
       });
-      console.log(`[SEED-RISING] ✨ Created "Cyclic Sort" pattern under "Arrays" Category.`);
+      console.log(`[SEED-RISING]  Created "Cyclic Sort" pattern under "Arrays" Category.`);
     }
   }
 
@@ -140,7 +140,7 @@ export async function runRisingBrainToPatternsSeeder() {
       // Find the Pattern in the database
       const pattern = await Pattern.findOne({ title: finalPatternTitle });
       if (!pattern) {
-        console.warn(`[SEED-RISING] ⚠️ Pattern "${finalPatternTitle}" not found in DB! Skipping problem "${prob.title}"`);
+        console.warn(`[SEED-RISING] ️ Pattern "${finalPatternTitle}" not found in DB! Skipping problem "${prob.title}"`);
         continue;
       }
 

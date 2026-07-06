@@ -25,7 +25,7 @@ export const initializeSocket = (server: HttpServer) => {
   });
 
   io.on('connection', (socket) => {
-    console.log(`🔌 New client connected: ${socket.id}`);
+    console.log(` New client connected: ${socket.id}`);
 
     // Allow user to join a room specific to their clerkUserId
     socket.on('join_user_room', (userId) => {
@@ -34,7 +34,7 @@ export const initializeSocket = (server: HttpServer) => {
     });
 
     socket.on('disconnect', () => {
-      console.log(`🔌 Client disconnected: ${socket.id}`);
+      console.log(` Client disconnected: ${socket.id}`);
     });
   });
 

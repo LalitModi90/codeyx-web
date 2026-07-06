@@ -162,7 +162,7 @@ const seedCustomDB = async () => {
       }
     }
 
-    console.log(`\n✅ Custom Seeding Complete!`);
+    console.log(`\n Custom Seeding Complete!`);
     console.log(`Added: ${addedCount} | Skipped: ${skippedCount}`);
     process.exit(0);
   } catch (error) {

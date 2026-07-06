@@ -816,7 +816,7 @@ export default function PublicProfilePage() {
                 difficulty: { easy, medium, hard },
                 stats: [
                   { label: 'Current Rating', value: rating > 0 ? rating.toLocaleString() : '—' },
-                  { label: 'Stars', value: stats.starsNum ? `${stats.starsNum} ★` : (stats.stars ? `${stats.stars}` : '—'), color: 'text-amber-500' },
+                  { label: 'Stars', value: stats.starsNum ? `${stats.starsNum} ` : (stats.stars ? `${stats.stars}` : '—'), color: 'text-amber-500' },
                   { label: 'Global Rank', value: stats.globalRank ? `#${stats.globalRank.toLocaleString()}` : '—' },
                   { label: 'Highest Rating', value: stats.highestRating > 0 ? stats.highestRating.toString() : '—' }
                 ]
@@ -3017,7 +3017,7 @@ export default function PublicProfilePage() {
                 {!user?.id && selectedProject._id && (
                   <div className="border-t border-white/[0.05] pt-5 text-center space-y-3">
                     <p className="text-xs text-gray-400 font-medium">
-                      🔐 Sign in to leave a review and support this project showcase!
+                       Sign in to leave a review and support this project showcase!
                     </p>
                     <button
                       type="button"
@@ -3034,7 +3034,7 @@ export default function PublicProfilePage() {
         )}
       </AnimatePresence>
 
-      {/* ⚠️ REJECTED COLLEGE CORRECTION MODAL */}
+      {/* ️ REJECTED COLLEGE CORRECTION MODAL */}
       {isCollegeRejected && (
         <div className="fixed inset-0 z-[99999] flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
           <motion.div 

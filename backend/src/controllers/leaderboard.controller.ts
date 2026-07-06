@@ -7,7 +7,7 @@ import { Project } from '../models/project.model';
 import { getSocketIo } from '../socket';
 
 // ╔══════════════════════════════════════════════════════════════════════════╗
-// ║          🔒 CODEYX SCORE — LOCKED RANKING SYSTEM                        ║
+// ║           CODEYX SCORE — LOCKED RANKING SYSTEM                        ║
 // ║  DO NOT MODIFY buildUserEntry() without updating RANKING_SYSTEM.md      ║
 // ║  Full spec: src/controllers/RANKING_SYSTEM.md                           ║
 // ║  Max Raw Score = 105 pts | Final = (rawScore/105)×100 (1 decimal)       ║

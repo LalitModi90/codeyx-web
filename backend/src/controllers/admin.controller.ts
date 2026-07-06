@@ -283,7 +283,7 @@ export const forceSyncAll = async (req: Request, res: Response) => {
       }
     }
 
-    console.log(`[Admin Force Sync] ✅ Queued ${queuedCount} sync jobs by admin ${adminId}`);
+    console.log(`[Admin Force Sync]  Queued ${queuedCount} sync jobs by admin ${adminId}`);
     return res.status(200).json({
       success: true,
       message: `Force sync started! ${queuedCount} platform syncs queued.`,
@@ -291,7 +291,7 @@ export const forceSyncAll = async (req: Request, res: Response) => {
       errors: errors.length > 0 ? errors : undefined,
     });
   } catch (error: any) {
-    console.error('[Admin Force Sync] ❌ Error:', error.message);
+    console.error('[Admin Force Sync]  Error:', error.message);
     return res.status(500).json({ success: false, message: 'Failed to start force sync' });
   }
 };
@@ -339,13 +339,13 @@ export const syncOne = async (req: Request, res: Response) => {
 
     await addSyncJob(userId, platform, username);
 
-    console.log(`[Admin Sync One] ✅ Queued: ${platform}:${username} for user ${userId}`);
+    console.log(`[Admin Sync One]  Queued: ${platform}:${username} for user ${userId}`);
     return res.status(200).json({
       success: true,
       message: `Queued sync for ${platform}:${username}`,
     });
   } catch (error: any) {
-    console.error('[Admin Sync One] ❌ Error:', error.message);
+    console.error('[Admin Sync One]  Error:', error.message);
     return res.status(500).json({ success: false, message: `Sync failed: ${error.message}` });
   }
 };

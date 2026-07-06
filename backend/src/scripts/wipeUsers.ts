@@ -13,7 +13,7 @@ const wipeUserData = async () => {
 
     console.log('Connecting to MongoDB...');
     await mongoose.connect(process.env.MONGODB_URI);
-    console.log('✅ Connected.');
+    console.log(' Connected.');
 
     const collectionsToClear = [
       'users',
@@ -30,7 +30,7 @@ const wipeUserData = async () => {
       'customsheetproblems'
     ];
 
-    console.log('🧹 Clearing user data...');
+    console.log(' Clearing user data...');
     
     for (const collectionName of collectionsToClear) {
       try {
@@ -44,12 +44,12 @@ const wipeUserData = async () => {
       }
     }
 
-    console.log('✅ All user data has been successfully removed from the database!');
-    console.log('⚠️ Note: Contests and Universities data were kept safe.');
+    console.log(' All user data has been successfully removed from the database!');
+    console.log('️ Note: Contests and Universities data were kept safe.');
     
     process.exit(0);
   } catch (error) {
-    console.error('❌ Error wiping data:', error);
+    console.error(' Error wiping data:', error);
     process.exit(1);
   }
 };

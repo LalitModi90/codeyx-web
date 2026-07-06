@@ -102,7 +102,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function updateUI(stats) {
         document.getElementById('statProblems').textContent = stats.problems || 0;
         // In a real scenario, fetch streak from a specific endpoint
-        document.getElementById('statStreak').textContent = (stats.streak || 0) + ' 🔥';
+        document.getElementById('statStreak').textContent = (stats.streak || 0) + ' ';
 
         const platContainer = document.getElementById('platformBreakdownContainer');
         if (platContainer) {

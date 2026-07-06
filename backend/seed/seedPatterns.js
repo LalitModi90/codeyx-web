@@ -97,7 +97,7 @@ async function findOrCreateMasterProblem(title, difficulty) {
     link: '',
     active: true,
   });
-  console.log(`     ➕ Created master problem: "${title}" (ID: ${nextId}, ${mappedDifficulty})`);
+  console.log(`      Created master problem: "${title}" (ID: ${nextId}, ${mappedDifficulty})`);
   return mp;
 }
 
@@ -552,16 +552,16 @@ const categories = [
 ];
 
 async function main() {
-  console.log('🔌 Connecting to MongoDB...');
+  console.log(' Connecting to MongoDB...');
   await mongoose.connect(URI);
   const db = mongoose.connection.db;
-  console.log('✅ Connected\n');
+  console.log(' Connected\n');
 
   // Clean existing pattern data for re-runnability
   await db.collection('patterncategories').deleteMany({});
   await db.collection('patterns').deleteMany({});
   await db.collection('patternproblems').deleteMany({});
-  console.log('🧹 Cleaned existing pattern data');
+  console.log(' Cleaned existing pattern data');
 
   let totalPatterns = 0;
   let totalMappings = 0;
@@ -576,7 +576,7 @@ async function main() {
       order: catDef.order,
       active: true,
     });
-    console.log(`\n📁 Category (${catDef.order}/15): ${catDef.title}`);
+    console.log(`\n Category (${catDef.order}/15): ${catDef.title}`);
 
     for (const patDef of catDef.patterns) {
       const pat = await Pattern.create({
@@ -609,7 +609,7 @@ async function main() {
   }
 
   console.log(`\n═══════════════════════════════════════`);
-  console.log(`  📊 Pattern Architecture Summary`);
+  console.log(`   Pattern Architecture Summary`);
   console.log(`═══════════════════════════════════════`);
   console.log(`  Categories   : ${categories.length}`);
   console.log(`  Patterns     : ${totalPatterns}`);
@@ -618,7 +618,7 @@ async function main() {
   console.log(`═══════════════════════════════════════\n`);
 
   await mongoose.disconnect();
-  console.log('🔌 Disconnected.');
+  console.log(' Disconnected.');
 }
 
 main().catch(e => { console.error(e); process.exit(1); });

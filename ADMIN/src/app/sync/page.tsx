@@ -250,7 +250,7 @@ export default function SyncPage() {
         <div className="bg-card border border-border rounded-xl p-4 space-y-2">
           <div className="flex items-center justify-between text-sm font-semibold">
             <span className="text-foreground">
-              {isPaused ? "⏸ Paused" : `Syncing... ${totalDone} of ${entries.length}`}
+              {isPaused ? " Paused" : `Syncing... ${totalDone} of ${entries.length}`}
             </span>
             <span className="text-muted-foreground">{progress}%</span>
           </div>
@@ -261,9 +261,9 @@ export default function SyncPage() {
             />
           </div>
           <div className="flex items-center gap-4 text-xs text-muted-foreground">
-            <span className="text-emerald-500 font-bold">✅ {doneCount} done</span>
-            <span className="text-red-500 font-bold">❌ {errorCount} failed</span>
-            <span className="text-yellow-500 font-bold">⏳ {entries.length - totalDone} remaining</span>
+            <span className="text-emerald-500 font-bold"> {doneCount} done</span>
+            <span className="text-red-500 font-bold"> {errorCount} failed</span>
+            <span className="text-yellow-500 font-bold"> {entries.length - totalDone} remaining</span>
           </div>
         </div>
       )}
@@ -299,7 +299,7 @@ export default function SyncPage() {
             <p className="text-muted-foreground text-xs mt-1 font-mono max-w-md">{fetchError}</p>
             {fetchError.toLowerCase().includes("failed to fetch") && (
               <p className="text-yellow-500/80 text-[10px] mt-2 font-semibold bg-yellow-500/5 border border-yellow-500/10 rounded-lg px-3 py-1.5 max-w-sm">
-                💡 Tip: Please ensure your backend dev server is running! Run <code className="bg-black/40 px-1 py-0.5 rounded text-white font-mono text-[9px]">npm run dev</code> inside the <code className="bg-black/40 px-1 py-0.5 rounded text-white font-mono text-[9px]">backend</code> directory (Port 5005).
+                 Tip: Please ensure your backend dev server is running! Run <code className="bg-black/40 px-1 py-0.5 rounded text-white font-mono text-[9px]">npm run dev</code> inside the <code className="bg-black/40 px-1 py-0.5 rounded text-white font-mono text-[9px]">backend</code> directory (Port 5005).
               </p>
             )}
             <button

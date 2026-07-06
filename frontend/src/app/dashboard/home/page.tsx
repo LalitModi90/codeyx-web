@@ -231,7 +231,7 @@ export default function HomePage() {
                   <div className="flex justify-between items-center">
                     <span className="text-zinc-500">Location</span>
                     <span className="font-medium flex items-center gap-1">
-                      🇮🇳 India
+                       India
                     </span>
                   </div>
                   <div className="flex justify-between items-start">

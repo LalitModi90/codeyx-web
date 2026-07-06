@@ -43,8 +43,8 @@ const normalizeChefData = (s: any) => {
     || 0;
 
   const starsLabel = s.stars
-    ? (typeof s.stars === 'number' ? `${s.stars}★` : s.stars)
-    : starsNum > 0 ? `${starsNum}★` : '1★';
+    ? (typeof s.stars === 'number' ? `${s.stars}` : s.stars)
+    : starsNum > 0 ? `${starsNum}` : '1';
 
   return {
     // Identity

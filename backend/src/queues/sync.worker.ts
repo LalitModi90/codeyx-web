@@ -121,5 +121,5 @@ export const setupWorkers = () => {
     }
   });
 
-  console.log('👷 BullMQ Workers initialized and listening...');
+  console.log(' BullMQ Workers initialized and listening...');
 };

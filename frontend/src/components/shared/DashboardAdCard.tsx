@@ -31,16 +31,16 @@ export default function DashboardAdCard() {
     const fetchAdSettings = async () => {
       try {
         const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5005/api';
-        console.log('🔍 FETCHING AD SETTINGS FROM:', `${apiUrl}/settings`);
+        console.log(' FETCHING AD SETTINGS FROM:', `${apiUrl}/settings`);
         const res = await fetch(`${apiUrl}/settings`);
-        console.log('🔍 AD SETTINGS RESPONSE STATUS:', res.status);
+        console.log(' AD SETTINGS RESPONSE STATUS:', res.status);
         const data = await res.json();
-        console.log('🔍 AD SETTINGS DATA:', data);
+        console.log(' AD SETTINGS DATA:', data);
         if (data.success && data.data) {
           setAdSettings(data.data);
         }
       } catch (err) {
-        console.error('❌ Failed to load ad settings', err);
+        console.error(' Failed to load ad settings', err);
       } finally {
         setLoading(false);
       }

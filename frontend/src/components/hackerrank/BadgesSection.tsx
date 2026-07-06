@@ -59,7 +59,7 @@ export default function BadgesSection({ badges = [] }: BadgesSectionProps) {
               <div className="w-12 h-12 rounded-2xl bg-black/40 border border-white/5 flex flex-col items-center justify-center relative group-hover:border-[#00EA64]/30 transition-colors">
                 <Star className="w-6 h-6" style={{ fill: badge.color, color: badge.color }} />
                 <span className="text-[7px] font-black text-white absolute bottom-1 font-mono">
-                  {badge.stars}★
+                  {badge.stars}
                 </span>
               </div>
 

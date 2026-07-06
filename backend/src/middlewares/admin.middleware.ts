@@ -44,14 +44,14 @@ export const requireAdmin = async (req: Request, res: Response, next: NextFuncti
     }
 
     if (user.role !== 'admin' && user.role !== 'super_admin') {
-      console.warn(`[AdminGuard] ❌ User ${user.clerkUserId} (role: ${user.role}) denied access to Admin endpoint`);
+      console.warn(`[AdminGuard]  User ${user.clerkUserId} (role: ${user.role}) denied access to Admin endpoint`);
       return res.status(403).json({ success: false, message: 'Forbidden: Admin access required' });
     }
 
-    console.log(`[AdminGuard] ✅ Admin access granted to: ${user.clerkUserId} (role: ${user.role})`);
+    console.log(`[AdminGuard]  Admin access granted to: ${user.clerkUserId} (role: ${user.role})`);
     next();
   } catch (err: any) {
-    console.error('[AdminGuard] ❌ Error in requireAdmin:', err.message);
+    console.error('[AdminGuard]  Error in requireAdmin:', err.message);
     return res.status(500).json({ success: false, message: 'Internal server error during role validation' });
   }
 };
@@ -67,14 +67,14 @@ export const requireSuperAdmin = async (req: Request, res: Response, next: NextF
     }
 
     if (user.role !== 'super_admin') {
-      console.warn(`[AdminGuard] ❌ User ${user.clerkUserId} (role: ${user.role}) denied access to Super Admin endpoint`);
+      console.warn(`[AdminGuard]  User ${user.clerkUserId} (role: ${user.role}) denied access to Super Admin endpoint`);
       return res.status(403).json({ success: false, message: 'Forbidden: Super Admin access required' });
     }
 
-    console.log(`[AdminGuard] ✅ Super Admin access granted to: ${user.clerkUserId}`);
+    console.log(`[AdminGuard]  Super Admin access granted to: ${user.clerkUserId}`);
     next();
   } catch (err: any) {
-    console.error('[AdminGuard] ❌ Error in requireSuperAdmin:', err.message);
+    console.error('[AdminGuard]  Error in requireSuperAdmin:', err.message);
     return res.status(500).json({ success: false, message: 'Internal server error during role validation' });
   }
 };

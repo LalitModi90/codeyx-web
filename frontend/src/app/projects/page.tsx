@@ -222,7 +222,7 @@ export default function ProjectsPage() {
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
             <div>
               <h1 className="text-3xl font-black text-white flex items-center gap-3">
-                Project Showcase <span className="text-2xl">🚀</span>
+                Project Showcase <span className="text-2xl"></span>
               </h1>
               <p className="text-xs text-gray-400 font-semibold mt-1.5">
                 Import from GitHub, toggle public visibility, configure features, and manage your public developer portfolio.

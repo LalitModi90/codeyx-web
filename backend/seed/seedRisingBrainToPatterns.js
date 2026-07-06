@@ -161,18 +161,18 @@ async function findOrCreateMasterProblem(title, difficulty, platform, link) {
     links,
     active: true,
   });
-  console.log(`     ➕ Created Master Problem: "${title}" (ID: ${nextId})`);
+  console.log(`      Created Master Problem: "${title}" (ID: ${nextId})`);
   return mp;
 }
 
 async function main() {
-  console.log('🔌 Connecting to MongoDB...');
+  console.log(' Connecting to MongoDB...');
   await mongoose.connect(URI);
-  console.log('✅ Connected.');
+  console.log(' Connected.');
 
   const filePath = path.join(__dirname, 'data', 'risingBrain.json');
   if (!fs.existsSync(filePath)) {
-    console.error(`❌ RisingBrain data file not found at: ${filePath}`);
+    console.error(` RisingBrain data file not found at: ${filePath}`);
     process.exit(1);
   }
 
@@ -192,7 +192,7 @@ async function main() {
         order: 6,
         active: true
       });
-      console.log(`✨ Created "Cyclic Sort" pattern under "Arrays" Category.`);
+      console.log(` Created "Cyclic Sort" pattern under "Arrays" Category.`);
     }
   }
 
@@ -217,7 +217,7 @@ async function main() {
       // Find the Pattern in the database
       const pattern = await Pattern.findOne({ title: finalPatternTitle });
       if (!pattern) {
-        console.warn(`⚠️ Pattern "${finalPatternTitle}" not found in DB! Skipping problem "${prob.title}"`);
+        console.warn(`️ Pattern "${finalPatternTitle}" not found in DB! Skipping problem "${prob.title}"`);
         continue;
       }
 
@@ -247,14 +247,14 @@ async function main() {
   }
 
   console.log(`\n═══════════════════════════════════════`);
-  console.log(`  📊 Import Summary`);
+  console.log(`   Import Summary`);
   console.log(`═══════════════════════════════════════`);
   console.log(`  New Mappings Created : ${totalMappingsCreated}`);
   console.log(`  Existing (Skipped)   : ${totalMappingsSkipped}`);
   console.log(`═══════════════════════════════════════\n`);
 
   await mongoose.disconnect();
-  console.log('🔌 Disconnected.');
+  console.log(' Disconnected.');
 }
 
 main().catch(e => {

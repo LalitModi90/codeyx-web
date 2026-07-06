@@ -21,7 +21,7 @@ const runSync = async () => {
       if (!profile.userId) continue;
       const user = await User.findOne({ clerkUserId: profile.userId });
       if (!user) {
-        console.log(`⚠️ User not found for profile.userId: ${profile.userId}`);
+        console.log(`️ User not found for profile.userId: ${profile.userId}`);
         continue;
       }
 
@@ -47,7 +47,7 @@ const runSync = async () => {
       }
     }
 
-    console.log(`✅ Done! Updated ${updatedUsers} Users and ${updatedProfiles} Profiles.`);
+    console.log(` Done! Updated ${updatedUsers} Users and ${updatedProfiles} Profiles.`);
     await mongoose.disconnect();
   } catch (error) {
     console.error('Error during runSync:', error);

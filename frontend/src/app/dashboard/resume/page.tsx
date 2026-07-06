@@ -424,7 +424,7 @@ export default function ResumeBuilderPage() {
           certifications: resume.certifications
         });
 
-        showToast('Resume auto-tailored successfully! Check the preview. ✓');
+        showToast('Resume auto-tailored successfully! Check the preview. ');
       }
     } catch (err: any) {
       setErrorModal({
@@ -1018,19 +1018,19 @@ export default function ResumeBuilderPage() {
               onClick={() => setResumeStyle('formatted')}
               className={`px-3 py-1.5 rounded flex items-center gap-1.5 ${resumeStyle === 'formatted' ? 'bg-[#FF8A00] text-black font-extrabold' : 'text-gray-400 hover:text-white'}`}
             >
-              📄 Format 1
+              Format 1
             </button>
             <button
               onClick={() => setResumeStyle('ats')}
               className={`px-3 py-1.5 rounded flex items-center gap-1.5 ${resumeStyle === 'ats' ? 'bg-green-500 text-black font-extrabold' : 'text-gray-400 hover:text-white'}`}
             >
-              🤖 Format 2
+              Format 2
             </button>
             <button
               onClick={() => setResumeStyle('latex')}
               className={`px-3 py-1.5 rounded flex items-center gap-1.5 ${resumeStyle === 'latex' ? 'bg-purple-500 text-black font-extrabold' : 'text-gray-400 hover:text-white'}`}
             >
-              🎓 Format 3
+              Format 3
             </button>
           </div>
 
@@ -2292,7 +2292,7 @@ export default function ResumeBuilderPage() {
                   <div className="flex flex-wrap gap-1">
                     {aiFeedback.matchingKeywords.map((kw, idx) => (
                       <span key={idx} className="text-[9px] px-2 py-0.5 bg-green-500/10 border border-green-500/20 text-green-400 rounded-md font-semibold">
-                        ✓ {kw}
+                         {kw}
                       </span>
                     ))}
                     {aiFeedback.missingKeywords.map((kw, idx) => {
@@ -2326,7 +2326,7 @@ export default function ResumeBuilderPage() {
                               : 'bg-red-500/10 border-red-500/20 text-red-400 hover:bg-red-500/20 hover:border-red-400 cursor-pointer active:scale-95'
                           }`}
                         >
-                          {alreadyAdded ? `✓ ${kw}` : `+ ${kw}`}
+                          {alreadyAdded ? ` ${kw}` : `+ ${kw}`}
                         </button>
                       );
                     })}
@@ -2480,14 +2480,14 @@ export default function ResumeBuilderPage() {
             }`}
           >
             <span className={`text-xl ${toast.type === 'success' ? 'text-green-400' : 'text-red-400'}`}>
-              {toast.type === 'success' ? '✓' : '✕'}
+              {toast.type === 'success' ? '' : ''}
             </span>
             <span>{toast.message}</span>
             <button
               onClick={() => setToast(null)}
               className="ml-2 opacity-50 hover:opacity-100 text-xs transition-opacity"
             >
-              ✕
+              
             </button>
           </motion.div>
         )}

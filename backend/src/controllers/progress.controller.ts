@@ -781,12 +781,12 @@ export const extensionSync = async (req: Request, res: Response) => {
     const { slug, platform } = req.body;
     
     if (!userId) {
-      console.warn('[ExtensionSync] ❌ Attempted sync without authenticated Clerk session.');
+      console.warn('[ExtensionSync]  Attempted sync without authenticated Clerk session.');
       return res.status(401).json({ success: false, message: 'Unauthorized: Missing authenticated session' });
     }
 
     if (!slug || typeof slug !== 'string' || !platform || typeof platform !== 'string') {
-      console.warn(`[ExtensionSync] ⚠️ Invalid payload from user ${userId}. slug: ${slug}, platform: ${platform}`);
+      console.warn(`[ExtensionSync] ️ Invalid payload from user ${userId}. slug: ${slug}, platform: ${platform}`);
       return res.status(400).json({ success: false, message: 'Invalid payload: Missing or malformed slug or platform' });
     }
 

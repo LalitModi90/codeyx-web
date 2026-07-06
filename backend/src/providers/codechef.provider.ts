@@ -100,7 +100,7 @@ export class CodeChefProvider implements IProfileProvider {
     const globalRank   = parseInt(d.globalRank)     || 0;
     const countryRank  = parseInt(d.countryRank)    || 0;
     const starsNum     = parseInt(String(d.stars).replace(/[^0-9]/g, '')) || 0;
-    const starsStr     = d.stars || `${starsNum}★`;
+    const starsStr     = d.stars || `${starsNum}`;
 
     return this._build(username, {
       name:             d.name        || username,
@@ -166,12 +166,12 @@ export class CodeChefProvider implements IProfileProvider {
     const rating = parseInt(ratingText) || 0;
 
     // ── Stars ─────────────────────────────────────────────────────────────
-    // CodeChef renders stars as repeated ★ characters
+    // CodeChef renders stars as repeated  characters
     const starContainer = $('.rating-star').first().text().trim() ||
                           $('[class*="rating-star"]').first().text().trim();
     const starsNum = (starContainer.match(/★/g) || []).length ||
                      parseInt(starContainer.replace(/[^0-9]/g, '')) || 0;
-    const stars = starsNum > 0 ? `${starsNum}★` : (rating >= 1800 ? '5★' : rating >= 1600 ? '4★' : rating >= 1400 ? '3★' : rating >= 1200 ? '2★' : '1★');
+    const stars = starsNum > 0 ? `${starsNum}` : (rating >= 1800 ? '5' : rating >= 1600 ? '4' : rating >= 1400 ? '3' : rating >= 1200 ? '2' : '1');
 
     // ── Highest Rating ────────────────────────────────────────────────────
     const highestText = $('.rating-header small, .rating-body small, [class*="highest-rating"]')

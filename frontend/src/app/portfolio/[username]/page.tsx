@@ -281,7 +281,7 @@ export default function PortfolioPage({ params }: { params: Promise<{ username: 
                       <div>
                         <h3 className="font-black text-lg text-white group-hover:text-orange-400 transition-colors">{proj.title}</h3>
                         <span className="text-[8px] font-black uppercase tracking-widest text-orange-400 px-1.5 py-0.5 rounded bg-orange-500/10 border border-orange-500/20">
-                          ⭐ Featured
+                           Featured
                         </span>
                       </div>
                     </div>

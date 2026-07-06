@@ -38,7 +38,7 @@ export default function ProfileHeader({
   username,
   realName = "CodeChef Competitor",
   avatarUrl,
-  stars = "3★",
+  stars = "3",
   rating = 0,
   highestRating = 0,
   globalRank = 0,
@@ -191,10 +191,10 @@ export default function ProfileHeader({
               <span>AI Analysis</span>
             </span>
             <span className="text-[12px] font-black text-emerald-400 tracking-wide uppercase mt-1.5 truncate" title={`Strongest Domain: ${strongTopic}`}>
-              💪 {strongTopic}
+               {strongTopic}
             </span>
             <span className="text-[8px] font-extrabold text-red-400 mt-1 truncate" title={`Needs Practice: ${weakTopic}`}>
-              ⚠️ Weak: {weakTopic}
+              ️ Weak: {weakTopic}
             </span>
           </div>
 

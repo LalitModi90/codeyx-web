@@ -958,11 +958,11 @@ export default function LeaderboardPage() {
                         Codeyx Score Formula
                       </div>
                       <div className="flex flex-col gap-1">
-                        <div className="flex justify-between"><span>🧩 Problem Solving (DSA):</span> <span className="text-white">30%</span></div>
-                        <div className="flex justify-between"><span>🏆 Contest Rating:</span> <span className="text-white">25%</span></div>
-                        <div className="flex justify-between"><span>🎯 Accuracy Rate:</span> <span className="text-white">20%</span></div>
-                        <div className="flex justify-between"><span>🔥 Consistency:</span> <span className="text-white">15%</span></div>
-                        <div className="flex justify-between"><span>⚡ Speed Factor:</span> <span className="text-white">10%</span></div>
+                        <div className="flex justify-between"><span> Problem Solving (DSA):</span> <span className="text-white">30%</span></div>
+                        <div className="flex justify-between"><span> Contest Rating:</span> <span className="text-white">25%</span></div>
+                        <div className="flex justify-between"><span> Accuracy Rate:</span> <span className="text-white">20%</span></div>
+                        <div className="flex justify-between"><span> Consistency:</span> <span className="text-white">15%</span></div>
+                        <div className="flex justify-between"><span> Speed Factor:</span> <span className="text-white">10%</span></div>
                       </div>
                     </div>
                   )}
@@ -1119,11 +1119,11 @@ export default function LeaderboardPage() {
                                   <span className="text-[#FF8A00]">{row.rating}%</span>
                                 </div>
                                 <div className="flex flex-col gap-1 font-semibold normal-case">
-                                  <div className="flex justify-between"><span>🧩 Problem Solving (DSA):</span> <span className="text-white">30%</span></div>
-                                  <div className="flex justify-between"><span>🏆 Contest Rating:</span> <span className="text-white">25%</span></div>
-                                  <div className="flex justify-between"><span>🎯 Accuracy Rate:</span> <span className="text-white">20%</span></div>
-                                  <div className="flex justify-between"><span>🔥 Consistency:</span> <span className="text-white">15%</span></div>
-                                  <div className="flex justify-between"><span>⚡ Speed Factor:</span> <span className="text-white">10%</span></div>
+                                  <div className="flex justify-between"><span> Problem Solving (DSA):</span> <span className="text-white">30%</span></div>
+                                  <div className="flex justify-between"><span> Contest Rating:</span> <span className="text-white">25%</span></div>
+                                  <div className="flex justify-between"><span> Accuracy Rate:</span> <span className="text-white">20%</span></div>
+                                  <div className="flex justify-between"><span> Consistency:</span> <span className="text-white">15%</span></div>
+                                  <div className="flex justify-between"><span> Speed Factor:</span> <span className="text-white">10%</span></div>
                                 </div>
                               </div>
                             )}

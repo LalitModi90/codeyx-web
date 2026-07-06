@@ -17,19 +17,19 @@ export const useSocket = () => {
     });
 
     socketInstance.on('connect', () => {
-      console.log('🔗 Connected to Realtime Server');
+      console.log(' Connected to Realtime Server');
       // Tell server which user room to join
       socketInstance.emit('join_user_room', userId);
     });
 
     socketInstance.on('SYNC_COMPLETE', (data) => {
-      console.log('✅ Realtime Sync Complete:', data);
+      console.log(' Realtime Sync Complete:', data);
       // Here you would typically show a toast notification
       // and invalidate React Query cache to auto-refresh UI
     });
 
     socketInstance.on('SYNC_FAILED', (data) => {
-      console.error('❌ Realtime Sync Failed:', data);
+      console.error(' Realtime Sync Failed:', data);
     });
 
     setSocket(socketInstance);

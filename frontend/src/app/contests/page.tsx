@@ -104,6 +104,7 @@ export default function ContestsPage() {
   const { userId, getToken } = useAuth();
   const [activeTab, setActiveTab] = useState('All Contests');
   const [openCalendarId, setOpenCalendarId] = useState<number | null>(null);
+  const [showComingSoon, setShowComingSoon] = useState(false);
   
   // Interactive Modal for Reminder/Calendar integrations
   const [selectedContest, setSelectedContest] = useState<any | null>(null);
@@ -125,7 +126,7 @@ export default function ContestsPage() {
   const handleSetReminder = async () => {
     if (!selectedContest) return;
     if (!userId) {
-      setReminderStatusMsg('🔒 Please sign in to set reminders.');
+      setReminderStatusMsg(' Please sign in to set reminders.');
       return;
     }
     setIsReminderSubmitting(true);
@@ -146,12 +147,12 @@ export default function ContestsPage() {
       });
       const data = await res.json();
       if (res.ok) {
-        setReminderStatusMsg('✅ Real-time reminder scheduled successfully!');
+        setReminderStatusMsg(' Real-time reminder scheduled successfully!');
       } else {
-        setReminderStatusMsg(`❌ ${data.message || 'Failed to schedule reminder.'}`);
+        setReminderStatusMsg(` ${data.message || 'Failed to schedule reminder.'}`);
       }
     } catch (err: any) {
-      setReminderStatusMsg('❌ Network error. Please try again.');
+      setReminderStatusMsg(' Network error. Please try again.');
     } finally {
       setIsReminderSubmitting(false);
     }
@@ -187,7 +188,9 @@ export default function ContestsPage() {
           const endDate = new Date(c.endTime);
           const currentDate = new Date();
           
-          if (c.status === 'CODING' || (currentDate >= startDate && currentDate <= endDate)) {
+          if (currentDate > endDate) {
+            status = 'Past';
+          } else if (c.status === 'CODING' || (currentDate >= startDate && currentDate <= endDate)) {
             status = 'Live';
           }
 
@@ -242,7 +245,9 @@ export default function ContestsPage() {
           const endDate = new Date(c.endTime);
           const currentDate = new Date();
           
-          if (c.status === 'CODING' || (currentDate >= startDate && currentDate <= endDate)) {
+          if (currentDate > endDate) {
+            status = 'Past';
+          } else if (c.status === 'CODING' || (currentDate >= startDate && currentDate <= endDate)) {
             status = 'Live';
           }
 
@@ -366,11 +371,19 @@ export default function ContestsPage() {
                             )}
                           </div>
                                           <div 
-                            onClick={() => { setSelectedContest(contest); setReminderStatusMsg(''); }}
-                            className={`rounded-xl p-4 flex flex-col gap-2.5 transition-all duration-300 cursor-pointer group/card ${
-                              isToday 
-                                ? 'bg-[#FF8A00]/5 border border-[#FF8A00]/30 shadow-[0_0_15px_rgba(255,138,0,0.1)] hover:border-[#FF8A00]/50 hover:bg-[#FF8A00]/10 hover:scale-[1.015]' 
-                                : 'bg-[#18181f] border border-white/5 hover:border-[#FF8A00]/30 hover:bg-[#20202a] hover:scale-[1.015]'
+                            onClick={() => {
+                              if (contest.status !== 'Past') {
+                                setSelectedContest(contest); 
+                                setReminderStatusMsg(''); 
+                              }
+                            }}
+                            className={`rounded-xl p-4 flex flex-col gap-2.5 transition-all duration-300 group/card ${
+                              contest.status === 'Past'
+                                ? 'bg-[#101014] border border-white/5 opacity-50 cursor-not-allowed grayscale'
+                                : `cursor-pointer ${isToday 
+                                    ? 'bg-[#FF8A00]/5 border border-[#FF8A00]/30 shadow-[0_0_15px_rgba(255,138,0,0.1)] hover:border-[#FF8A00]/50 hover:bg-[#FF8A00]/10 hover:scale-[1.015]' 
+                                    : 'bg-[#18181f] border border-white/5 hover:border-[#FF8A00]/30 hover:bg-[#20202a] hover:scale-[1.015]'
+                                  }`
                             }`}
                           >
                             <div className="flex items-center justify-between">
@@ -469,16 +482,25 @@ export default function ContestsPage() {
                        
                        <div className="flex-1 overflow-y-auto custom-scrollbar flex flex-col gap-1 pr-0.5 min-h-0">
                          {dayContests.map((c: any, idx: number) => (
-                            <button 
-                              key={idx} 
-                              onClick={() => { setSelectedContest(c); setReminderStatusMsg(''); }} 
-                              className={`px-1.5 py-1 rounded text-[9px] font-bold truncate flex items-center gap-1 transition-all duration-200 hover:scale-[1.04] cursor-pointer ${
+                           <button 
+                             key={idx} 
+                             onClick={() => {
+                               if (c.status !== 'Past') {
+                                 setSelectedContest(c); 
+                                 setReminderStatusMsg(''); 
+                               }
+                             }} 
+                             className={`px-1.5 py-1 rounded text-[9px] font-bold truncate flex items-center gap-1 transition-all duration-200 ${
+                               c.status === 'Past' ? 'opacity-50 cursor-not-allowed grayscale' : 'hover:scale-[1.04] cursor-pointer'
+                             } ${
                                c.status === 'Live' ? 'bg-red-500/20 text-red-400 border border-red-500/30 hover:bg-red-500/30' : 
+                               c.status === 'Past' ? 'bg-white/5 text-gray-500 border border-white/5' :
                                c.plat.toLowerCase().includes('codeforces') ? 'bg-blue-500/10 text-blue-400 hover:bg-blue-500/20' :
                                c.plat.toLowerCase().includes('leetcode') ? 'bg-yellow-500/10 text-yellow-400 hover:bg-yellow-500/20' :
                                'bg-white/5 text-gray-300 hover:bg-white/10 hover:text-white'
                              }`}
-                             title={`${c.name} at ${c.time} (Click to set reminder/sync)`}
+                             title={c.status === 'Past' ? `${c.name} at ${c.time} (Ended)` : `${c.name} at ${c.time} (Click to set reminder/sync)`}
+                             disabled={c.status === 'Past'}
                            >
                              <div className={`w-1.5 h-1.5 rounded-full shrink-0 ${c.status === 'Live' ? 'bg-red-400 animate-pulse' : 'bg-current'}`} />
                              {c.name}
@@ -544,7 +566,7 @@ export default function ContestsPage() {
                     className="p-2.5 text-gray-400 hover:text-white bg-white/5 hover:bg-white/10 border border-white/5 rounded-full transition-all duration-300"
                     style={{ color: '#8e8e93' }}
                   >
-                    ✕
+                    
                   </button>
                 </div>
 
@@ -615,14 +637,16 @@ export default function ContestsPage() {
                     </a>
 
                     {/* Apple / Download ICS */}
-                    <a 
-                      href={`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5005/api'}/contests/export/ics/${selectedContest.id}`}
-                      download
-                      className="flex flex-col items-center gap-1.5 py-3 px-2 bg-white/[0.02] hover:bg-white/[0.04] border border-white/5 hover:border-emerald-500/30 text-xs font-black rounded-xl transition-all duration-300 hover:-translate-y-0.5"
+                    <button 
+                      onClick={(e) => {
+                        e.preventDefault();
+                        setShowComingSoon(true);
+                      }}
+                      className="flex flex-col items-center gap-1.5 py-3 px-2 w-full bg-white/[0.02] hover:bg-white/[0.04] border border-white/5 hover:border-emerald-500/30 text-xs font-black rounded-xl transition-all duration-300 hover:-translate-y-0.5 cursor-pointer"
                     >
                       <CalendarPlus size={16} className="text-emerald-400 mb-0.5" />
                       <span className="text-[10px] font-bold text-gray-300">Apple / ICS</span>
-                    </a>
+                    </button>
                   </div>
                 </div>
 
@@ -667,7 +691,7 @@ export default function ContestsPage() {
 
                   {reminderStatusMsg && (
                     <p className={`text-[11px] font-semibold mt-1 px-3 py-2 rounded-lg border ${
-                      reminderStatusMsg.includes('✅') 
+                      reminderStatusMsg.includes('') 
                         ? 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20' 
                         : 'text-rose-400 bg-rose-500/10 border-rose-500/20'
                     }`}>
@@ -697,6 +721,35 @@ export default function ContestsPage() {
           </div>
         );
       })()}
+
+      {/* Centered Coming Soon Modal */}
+      {showComingSoon && (
+        <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm" onClick={() => setShowComingSoon(false)}>
+          <motion.div 
+            initial={{ opacity: 0, scale: 0.9, y: 10 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            className="bg-[#101014] border border-white/10 p-8 rounded-3xl shadow-2xl flex flex-col items-center gap-3 relative overflow-hidden max-w-sm w-full"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-emerald-500 to-teal-400" />
+            <div className="absolute top-0 inset-x-0 h-24 bg-emerald-500/10 blur-xl pointer-events-none" />
+            
+            <div className="w-14 h-14 rounded-full bg-emerald-500/10 flex items-center justify-center text-emerald-400 mb-2 mt-2">
+              <CalendarPlus size={28} />
+            </div>
+            <h3 className="text-xl font-black text-white text-center">Coming Soon!</h3>
+            <p className="text-xs text-gray-400 text-center max-w-[220px] leading-relaxed">
+              Apple / ICS calendar export feature is currently under development. Stay tuned!
+            </p>
+            <button 
+              onClick={() => setShowComingSoon(false)} 
+              className="mt-4 w-full py-3 bg-white/5 hover:bg-white/10 border border-white/10 text-white font-black rounded-xl text-xs transition-all duration-300"
+            >
+              Got it, thanks
+            </button>
+          </motion.div>
+        </div>
+      )}
     </div>
   );
 }

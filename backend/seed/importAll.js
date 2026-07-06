@@ -18,4 +18,4 @@ for (const file of files) {
   }
 }
 
-console.log(`\n🎉 All sheets imported successfully!`);
+console.log(`\n All sheets imported successfully!`);

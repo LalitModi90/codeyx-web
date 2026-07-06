@@ -85,7 +85,7 @@ async function run() {
     }
   }
 
-  console.log(`\n🎉 Successfully cleaned up ${cleanedCount} master problems!`);
+  console.log(`\n Successfully cleaned up ${cleanedCount} master problems!`);
   await mongoose.disconnect();
   console.log('Disconnected.');
 }

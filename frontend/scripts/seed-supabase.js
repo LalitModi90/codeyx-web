@@ -7,7 +7,7 @@ const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
 if (!supabaseUrl || !supabaseAnonKey) {
-  console.error('❌ Missing Supabase keys in .env.local');
+  console.error(' Missing Supabase keys in .env.local');
   process.exit(1);
 }
 
@@ -15,12 +15,12 @@ const supabase = createClient(supabaseUrl, supabaseAnonKey);
 
 async function seedData() {
   try {
-    console.log('📖 Reading local mock data (striver_a2z.json)...');
+    console.log(' Reading local mock data (striver_a2z.json)...');
     const dataPath = path.resolve(__dirname, '../public/data/striver_a2z.json');
     const rawData = fs.readFileSync(dataPath, 'utf-8');
     const problems = JSON.parse(rawData);
 
-    console.log(`🚀 Found ${problems.length} problems. Uploading to Supabase...`);
+    console.log(` Found ${problems.length} problems. Uploading to Supabase...`);
 
     // Clean up IDs and prepare data for insert
     const insertData = problems.map(p => ({
@@ -36,12 +36,12 @@ async function seedData() {
     const { error } = await supabase.from('problems').insert(insertData);
 
     if (error) {
-      console.error('❌ Error inserting data into Supabase:', error.message);
+      console.error(' Error inserting data into Supabase:', error.message);
     } else {
-      console.log('✅ Successfully seeded Supabase with problems data!');
+      console.log(' Successfully seeded Supabase with problems data!');
     }
   } catch (err) {
-    console.error('❌ Script failed:', err);
+    console.error(' Script failed:', err);
   }
 }
 

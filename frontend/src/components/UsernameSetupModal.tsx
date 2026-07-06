@@ -208,7 +208,7 @@ export default function UsernameSetupModal() {
                   exit={{ opacity: 0 }}
                   className="text-xs text-emerald-400 mt-1.5 ml-1 flex items-center gap-1"
                 >
-                  ✔ Username is available
+                   Username is available
                 </motion.p>
               )}
               {isAvailable === false && (
@@ -219,7 +219,7 @@ export default function UsernameSetupModal() {
                   className="mt-1.5 space-y-1.5"
                 >
                   <p className="text-xs text-red-400 ml-1 flex items-center gap-1">
-                    ✖ {error}
+                     {error}
                   </p>
                   {suggestions.length > 0 && (
                     <div className="bg-[#0b0f19]/50 border border-white/5 p-2 rounded-xl">

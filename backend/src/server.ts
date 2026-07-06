@@ -78,7 +78,7 @@ import { MasterProblem } from './models/MasterProblem';
 // Initialize UPSTASH/Mongo Cron Background Sync
 
 if (process.env.NODE_ENV === 'production') {
-  console.log('🚀 Starting background cron jobs (Production Mode)');
+  console.log(' Starting background cron jobs (Production Mode)');
   startCronJobs();
   
   // NOTE: BullMQ workers (setupWorkers, setupCleanupWorker) are disabled here 
@@ -87,7 +87,7 @@ if (process.env.NODE_ENV === 'production') {
   // setupWorkers();
   // setupCleanupWorker();
 } else {
-  console.log('⏸️ Background workers disabled (Local Mode)');
+  console.log('️ Background workers disabled (Local Mode)');
 }
 
 // IMPORTANT: Webhook routes must come BEFORE generic express.json()
@@ -311,7 +311,7 @@ app.use(errorHandler);
 
 // Start Server using httpServer instead of app
 httpServer.listen(PORT as number, '0.0.0.0', () => {
-  console.log(`🚀 Server is running on port ${PORT}`);
+  console.log(` Server is running on port ${PORT}`);
 });
 
 // Graceful Shutdown to instantly release port 5005 on Windows/Linux

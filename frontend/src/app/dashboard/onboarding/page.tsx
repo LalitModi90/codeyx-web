@@ -283,14 +283,13 @@ export default function OnboardingPage() {
       try {
         if (user?.id) {
           await profileService.updateProfile({
-            userId: user.id,
             username: profile.username,
             name: `${profile.firstName} ${profile.lastName}`.trim(),
             email: email.trim(),
             college: collegeInput,
             degree,
             branch,
-            year: `${parseInt(gradYear) - 4} - ${gradYear}`,
+            year: `${parseInt(gradYear) - 4}-${gradYear}`,
             jobRole,
             bio,
             portfolio,
@@ -322,7 +321,11 @@ export default function OnboardingPage() {
         });
       } catch (err: any) {
         console.error('Failed to save onboarding data to backend:', err);
-        const msg = err?.message || err?.data?.message || err?.response?.data?.message || (typeof err === 'string' ? err : JSON.stringify(err));
+        let msg = err?.response?.data?.message || err?.data?.message || err?.message || (typeof err === 'string' ? err : JSON.stringify(err));
+        if (err?.response?.data?.errors && Array.isArray(err.response.data.errors)) {
+          const fieldErrors = err.response.data.errors.map((e: any) => `${e.field}: ${e.message}`).join(', ');
+          if (fieldErrors) msg += ` - ${fieldErrors}`;
+        }
         setSubmitError(msg);
       } finally {
         setSubmitting(false);

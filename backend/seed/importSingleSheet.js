@@ -344,7 +344,7 @@ async function importSheet(jsonFilePath) {
 
   // ---- Validate file ----
   if (!fs.existsSync(absPath)) {
-    console.error(`\n❌ File not found: ${absPath}`);
+    console.error(`\n File not found: ${absPath}`);
     process.exit(1);
   }
 
@@ -352,7 +352,7 @@ async function importSheet(jsonFilePath) {
   try {
     sheetData = JSON.parse(fs.readFileSync(absPath, 'utf-8'));
   } catch (e) {
-    console.error(`\n❌ Invalid JSON in ${absPath}:`, e.message);
+    console.error(`\n Invalid JSON in ${absPath}:`, e.message);
     process.exit(1);
   }
 
@@ -360,13 +360,13 @@ async function importSheet(jsonFilePath) {
   const required = ['title', 'steps'];
   for (const field of required) {
     if (!sheetData[field]) {
-      console.error(`\n❌ Missing required field in JSON: "${field}"`);
+      console.error(`\n Missing required field in JSON: "${field}"`);
       process.exit(1);
     }
   }
 
   console.log('\n' + '═'.repeat(60));
-  console.log(`  📥  Importing: ${sheetData.title}`);
+  console.log(`    Importing: ${sheetData.title}`);
   console.log('═'.repeat(60));
 
   // ============================================================
@@ -394,7 +394,7 @@ async function importSheet(jsonFilePath) {
   );
 
   const isNewSheet = sheet.createdAt.getTime() === sheet.updatedAt.getTime();
-  console.log(`\n${isNewSheet ? '✅ Created' : '⚠️  Already exists'} sheet: "${sheet.title}" [${slug}]`);
+  console.log(`\n${isNewSheet ? ' Created' : '️  Already exists'} sheet: "${sheet.title}" [${slug}]`);
   console.log(`   MongoDB _id: ${sheet._id}`);
 
   // ============================================================
@@ -410,7 +410,7 @@ async function importSheet(jsonFilePath) {
     const stepNumber = stepData.stepNumber ?? stepIdx + 1;
     const rawProblems = stepData.problems || [];
 
-    process.stdout.write(`\n  📂  Step ${stepNumber}: "${stepData.title}" (${rawProblems.length} problems)`);
+    process.stdout.write(`\n    Step ${stepNumber}: "${stepData.title}" (${rawProblems.length} problems)`);
 
     // ---- Create / find DsaStep ----
     const step = await DsaStep.findOneAndUpdate(
@@ -469,7 +469,7 @@ async function importSheet(jsonFilePath) {
   // Summary
   // ============================================================
   console.log('\n' + '─'.repeat(60));
-  console.log('  📊  Import Summary');
+  console.log('    Import Summary');
   console.log('─'.repeat(60));
   console.log(`  Sheet          : ${sheetData.title}`);
   console.log(`  Steps          : ${sheetData.steps.length}`);
@@ -478,7 +478,7 @@ async function importSheet(jsonFilePath) {
   console.log(`  Reused problems: ${totalReusedProblems}  (existing problemId reused)`);
   console.log(`  Mappings made  : ${totalMappingsCreated}  (SheetProblem rows)`);
   console.log('─'.repeat(60));
-  console.log(`\n  ✅  Done! Re-run anytime — fully idempotent.\n`);
+  console.log(`\n    Done! Re-run anytime — fully idempotent.\n`);
 }
 
 // ============================================================
@@ -489,29 +489,29 @@ async function main() {
   const jsonArg = process.argv[2];
 
   if (!jsonArg) {
-    console.error('\n❌  Usage: node seed/importSingleSheet.js <path-to-sheet.json>');
+    console.error('\n  Usage: node seed/importSingleSheet.js <path-to-sheet.json>');
     console.error('    Example: node seed/importSingleSheet.js ./seed/data/striverA2Z.json\n');
     process.exit(1);
   }
 
   const mongoUri = process.env.MONGODB_URI;
   if (!mongoUri) {
-    console.error('\n❌  MONGODB_URI not set in .env');
+    console.error('\n  MONGODB_URI not set in .env');
     process.exit(1);
   }
 
-  console.log('\n🔌  Connecting to MongoDB…');
+  console.log('\n  Connecting to MongoDB…');
   await mongoose.connect(mongoUri, { serverSelectionTimeoutMS: 10000 });
-  console.log(`✅  Connected: ${mongoose.connection.host}`);
+  console.log(`  Connected: ${mongoose.connection.host}`);
 
   try {
     await importSheet(jsonArg);
   } catch (err) {
-    console.error('\n❌  Import failed:', err);
+    console.error('\n  Import failed:', err);
     process.exit(1);
   } finally {
     await mongoose.disconnect();
-    console.log('🔌  Disconnected.\n');
+    console.log('  Disconnected.\n');
   }
 }
 

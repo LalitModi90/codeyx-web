@@ -410,10 +410,10 @@ export default function CodeyxDashboard() {
   return (
     <div className="min-h-screen bg-[#09090B] text-[#FAFAFA] font-sans overflow-x-hidden selection:bg-[#FF8A00]/30 pb-12">
 
-      {/* 📌 TOP NAVBAR */}
+      {/*  TOP NAVBAR */}
       <TopNavbar />
 
-      {/* 🏠 MAIN DASHBOARD GRID */}
+      {/*  MAIN DASHBOARD GRID */}
       <main className="max-w-[1600px] mx-auto px-6 pt-8">
         <div className="grid grid-cols-1 xl:grid-cols-4 gap-6">
 
@@ -861,7 +861,7 @@ export default function CodeyxDashboard() {
               </button>
             </div>
 
-            {/* 🔟 Leaderboard Preview */}
+            {/*  Leaderboard Preview */}
             <div className={`${cardBg} border ${border} rounded-[24px] p-6 shadow-xl`}>
               <div className="flex items-center justify-between mb-5">
                 <h3 className="font-bold text-sm text-white">Leaderboard Preview</h3>
@@ -988,7 +988,7 @@ export default function CodeyxDashboard() {
         </div>
       )}
 
-      {/* ⚠️ REJECTED COLLEGE CORRECTION MODAL */}
+      {/* ️ REJECTED COLLEGE CORRECTION MODAL */}
       {isCollegeRejected && (
         <div className="fixed inset-0 z-[99999] flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
           <motion.div

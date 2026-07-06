@@ -709,7 +709,7 @@ export default function ExploreProjectsPage() {
                   {!user?.id && (
                     <div className="border-t border-white/[0.05] pt-5 text-center space-y-3">
                       <p className="text-xs text-gray-400 font-medium">
-                        🔐 Sign in to leave a review and support this project showcase!
+                         Sign in to leave a review and support this project showcase!
                       </p>
                       <button
                         type="button"

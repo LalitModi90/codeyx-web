@@ -130,9 +130,9 @@ const seedColleges = async () => {
 
     console.log('Connecting to MongoDB...');
     await mongoose.connect(process.env.MONGODB_URI);
-    console.log('✅ Connected.');
+    console.log(' Connected.');
 
-    console.log('🎓 Seeding Top Indian Engineering Colleges...');
+    console.log(' Seeding Top Indian Engineering Colleges...');
 
     let addedCount = 0;
     
@@ -165,10 +165,10 @@ const seedColleges = async () => {
       }
     }
 
-    console.log(`\n🎉 Success! Seeded ${addedCount} new colleges to the database.`);
+    console.log(`\n Success! Seeded ${addedCount} new colleges to the database.`);
     process.exit(0);
   } catch (error) {
-    console.error('❌ Error seeding colleges:', error);
+    console.error(' Error seeding colleges:', error);
     process.exit(1);
   }
 };

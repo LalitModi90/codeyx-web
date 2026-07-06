@@ -19,7 +19,7 @@ export default function Hero() {
           transition={{ duration: 0.6 }}
         >
           <div className="inline-block mb-4 px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary text-sm font-semibold">
-            🚀 The #1 Portfolio Tracker
+             The #1 Portfolio Tracker
           </div>
           <h1 className="text-5xl lg:text-7xl font-extrabold tracking-tight mb-6 leading-tight">
             Unified <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-orange-600">Developer Portfolio</span> & Coding Tracker
@@ -68,9 +68,12 @@ export default function Hero() {
             <div className="p-4 rounded-xl border border-[var(--border-color)] bg-[var(--background)]">
               <div className="flex items-center gap-2 text-[var(--text-muted)] mb-3"><Activity size={16}/> Activity Heatmap</div>
               <div className="grid grid-cols-12 gap-1.5 opacity-80">
-                {[...Array(60)].map((_, i) => (
-                  <div key={i} className={`h-3 rounded-sm ${Math.random() > 0.6 ? 'bg-primary' : Math.random() > 0.3 ? 'bg-primary/40' : 'bg-[var(--border-color)]'}`}></div>
-                ))}
+                {[...Array(60)].map((_, i) => {
+                  // Use a deterministic pseudo-random value based on index to prevent hydration mismatch
+                  const pseudoRandom = (i * 137 + 19) % 100;
+                  const colorClass = pseudoRandom > 60 ? 'bg-primary' : pseudoRandom > 30 ? 'bg-primary/40' : 'bg-[var(--border-color)]';
+                  return <div key={i} className={`h-3 rounded-sm ${colorClass}`}></div>;
+                })}
               </div>
             </div>
           </div>

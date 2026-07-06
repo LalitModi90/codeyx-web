@@ -100,7 +100,7 @@ export default function AdminDashboardPage() {
         <div className="flex items-center gap-3">
           {syncResult && (
             <span className="text-xs font-semibold text-emerald-500 bg-emerald-500/10 border border-emerald-500/20 px-3 py-1.5 rounded-lg">
-              ✅ {syncResult}
+               {syncResult}
             </span>
           )}
           <button

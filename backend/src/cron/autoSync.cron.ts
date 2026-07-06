@@ -6,7 +6,7 @@ import { addSyncJob } from '../queues/sync.queue';
 // This cron job runs every 30 minutes
 export const initCronJobs = () => {
   cron.schedule('*/30 * * * *', async () => {
-    console.log('⏳ [CRON] Starting Auto-Sync for all users...');
+    console.log(' [CRON] Starting Auto-Sync for all users...');
 
     try {
       // 1. Fetch all users who have linked platforms
@@ -24,11 +24,11 @@ export const initCronJobs = () => {
         queuedCount++;
       }
 
-      console.log(`✅ [CRON] Queued ${queuedCount} platform syncs for background processing.`);
+      console.log(` [CRON] Queued ${queuedCount} platform syncs for background processing.`);
     } catch (error) {
-      console.error('❌ [CRON] Failed to run nightly sync:', error);
+      console.error(' [CRON] Failed to run nightly sync:', error);
     }
   });
 
-  console.log('⏰ Auto-Sync Cron Jobs Initialized.');
+  console.log(' Auto-Sync Cron Jobs Initialized.');
 };

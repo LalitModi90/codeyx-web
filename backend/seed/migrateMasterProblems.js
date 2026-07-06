@@ -48,10 +48,10 @@ const platformMap = {
 async function migrate() {
   await mongoose.connect(URI);
   const db = mongoose.connection.db;
-  console.log('✅ Connected to MongoDB');
+  console.log(' Connected to MongoDB');
 
   const problems = await db.collection('masterproblems').find({}).toArray();
-  console.log(`📊 Found ${problems.length} master problems`);
+  console.log(` Found ${problems.length} master problems`);
 
   let updated = 0;
   let skipped = 0;
@@ -150,7 +150,7 @@ async function migrate() {
         { $set: setObj }
       );
       updated++;
-      console.log(`  ✅ "${title}" — updated: ${Object.keys(setObj).join(', ')}`);
+      console.log(`   "${title}" — updated: ${Object.keys(setObj).join(', ')}`);
     } else {
       skipped++;
     }
@@ -165,7 +165,7 @@ async function migrate() {
   console.log(`═══════════════════════════════════════\n`);
 
   await mongoose.disconnect();
-  console.log('🔌 Disconnected.');
+  console.log(' Disconnected.');
 }
 
 migrate().catch(e => { console.error(e); process.exit(1); });

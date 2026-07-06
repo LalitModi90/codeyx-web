@@ -136,7 +136,7 @@ export default function ExploreSheetsPage() {
               <div className="flex items-center gap-3 mb-8">
                 <span className="px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-xs font-semibold text-gray-300">Beginner to Advanced</span>
                 <span className="px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-xs font-semibold text-gray-300">455 Problems</span>
-                <span className="px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-xs font-semibold text-gray-300 flex items-center gap-1.5">👥 125K+ Users</span>
+                <span className="px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-xs font-semibold text-gray-300 flex items-center gap-1.5"> 125K+ Users</span>
               </div>
               
               <div className="flex items-center gap-4">

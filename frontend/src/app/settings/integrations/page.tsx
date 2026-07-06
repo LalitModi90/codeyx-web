@@ -324,7 +324,7 @@ export default function IntegrationsSettings() {
               onClick={() => setActiveModal(null)}
               className="absolute top-4 right-4 text-gray-500 hover:text-white transition-colors"
             >
-              ✕
+              
             </button>
             <h3 className="text-2xl font-black text-white mb-2">Connect {AVAILABLE_PLATFORMS.find(p => p.id === activeModal)?.name}</h3>
             <p className="text-sm text-gray-400 mb-6">Enter your platform username or paste your profile URL. We'll extract what we need!</p>
@@ -352,7 +352,7 @@ export default function IntegrationsSettings() {
 
                   {error && (
                     <div className="text-xs font-semibold text-red-400 bg-red-400/10 border border-red-400/20 px-3 py-2 rounded-lg flex items-start gap-2">
-                      <span className="mt-0.5">⚠️</span>
+                      <span className="mt-0.5">️</span>
                       <span>{error}</span>
                     </div>
                   )}
@@ -382,7 +382,7 @@ export default function IntegrationsSettings() {
               onClick={() => setDisconnectModal(null)}
               className="absolute top-4 right-4 text-gray-500 hover:text-white transition-colors"
             >
-              ✕
+              
             </button>
             <h3 className="text-2xl font-black text-white mb-2">Disconnect {AVAILABLE_PLATFORMS.find(p => p.id === disconnectModal)?.name}</h3>
             <p className="text-sm text-gray-400 mb-6">Are you sure you want to disconnect this platform? You will lose real-time statistics on your Coderyx dashboard.</p>
@@ -398,7 +398,7 @@ export default function IntegrationsSettings() {
               <div className="flex flex-col gap-4">
                 {error && (
                   <div className="text-xs font-semibold text-red-400 bg-red-400/10 border border-red-400/20 px-3 py-2 rounded-lg flex items-start gap-2">
-                    <span>⚠️</span>
+                    <span>️</span>
                     <span>{error}</span>
                   </div>
                 )}

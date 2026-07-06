@@ -85,7 +85,7 @@ export default function SkillsAnalytics({ skills = [] }: SkillsAnalyticsProps) {
                   <div className="flex items-center gap-1">
                     <span className="text-[#00EA64] font-mono">{skill.score}%</span>
                     <span className="text-gray-600">|</span>
-                    <span className="text-yellow-500 font-mono">{skill.stars}★</span>
+                    <span className="text-yellow-500 font-mono">{skill.stars}</span>
                   </div>
                 </div>
                 <div className="h-1.5 rounded-full bg-white/[0.02] border border-white/[0.04] overflow-hidden">

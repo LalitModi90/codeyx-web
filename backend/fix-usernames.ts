@@ -77,7 +77,7 @@ async function fixEmptyUsernames() {
         if (isUnique) {
           profile.username = newUsername;
         } else {
-          console.log(`❌ Failed to assign unique username for user ${profile.userId}`);
+          console.log(` Failed to assign unique username for user ${profile.userId}`);
         }
       }
 
@@ -87,11 +87,11 @@ async function fixEmptyUsernames() {
       }
 
       await profile.save();
-      console.log(`✅ Updated profile for user ${profile.userId} (Name: ${profile.name}, Username: ${profile.username})`);
+      console.log(` Updated profile for user ${profile.userId} (Name: ${profile.name}, Username: ${profile.username})`);
       updatedCount++;
     }
 
-    console.log(`\n🎉 Process complete! Successfully assigned usernames to ${updatedCount} profiles.`);
+    console.log(`\n Process complete! Successfully assigned usernames to ${updatedCount} profiles.`);
   } catch (error) {
     console.error("Script error:", error);
   } finally {

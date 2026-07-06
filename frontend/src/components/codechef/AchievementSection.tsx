@@ -21,7 +21,7 @@ interface AchievementSectionProps {
 }
 
 export default function AchievementSection({
-  stars = "3★",
+  stars = "3",
   contestsCount = 0,
   streak = 0
 }: AchievementSectionProps) {
@@ -31,7 +31,7 @@ export default function AchievementSection({
     {
       id: 'star-starter',
       name: 'Star Rising',
-      desc: 'Achieved 2★ tier rank on CodeChef',
+      desc: 'Achieved 2 tier rank on CodeChef',
       icon: Star,
       color: 'text-amber-600',
       bgGlow: 'rgba(160, 90, 44, 0.2)',
@@ -40,7 +40,7 @@ export default function AchievementSection({
     {
       id: 'star-intermediate',
       name: 'Elite Competitor',
-      desc: 'Achieved 3★ tier rank on CodeChef',
+      desc: 'Achieved 3 tier rank on CodeChef',
       icon: Award,
       color: 'text-[#D4A017]',
       bgGlow: 'rgba(212, 160, 23, 0.25)',
@@ -49,7 +49,7 @@ export default function AchievementSection({
     {
       id: 'star-expert',
       name: 'Grandmaster Coder',
-      desc: 'Achieved 5★ tier rank on CodeChef',
+      desc: 'Achieved 5 tier rank on CodeChef',
       icon: Trophy,
       color: 'text-[#FFB84D]',
       bgGlow: 'rgba(255, 184, 77, 0.3)',

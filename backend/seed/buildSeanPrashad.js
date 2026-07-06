@@ -545,7 +545,7 @@ const sheet = {
 const outputPath = path.join(__dirname, 'data', 'seanPrashad.json');
 fs.writeFileSync(outputPath, JSON.stringify(sheet, null, 2));
 
-console.log(`✅ Generated ${outputPath}`);
+console.log(` Generated ${outputPath}`);
 console.log(`   Categories: ${categories.length}`);
 categories.forEach(c => console.log(`   Step ${c.stepNumber}: ${c.title} — ${c.problems.length} problems`));
 console.log(`   Total problems (with cross-step duplicates): ${totalProblems}`);
