@@ -4,7 +4,7 @@
     "@vercel/speed-insights": "^2.0.0",
     "docx": "^9.7.1",
     "file-saver": "^2.0.5",
-    "next": "^16.2.7"
+    "next": "^16.2.12"
   },
   "overrides": {
     "minimatch": "^9.0.5",
